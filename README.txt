@@ -1,4 +1,4 @@
-Flip A Verse – Pastor Insights v27
+Flip A Verse – Pastor Insights v28
 
 Contents:
 - index.html: application

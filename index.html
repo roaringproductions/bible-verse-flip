@@ -383,7 +383,7 @@ function showPastorInterpretations(){
  if(current<0){chooseVerse();return;}
  const enteringFromVerse=mode!=='interpretations';
  mode='interpretations';const v=verses[current];
- if(enteringFromVerse)$('interpretations').scrollTop=0;
+ if(enteringFromVerse){ignoreProgrammaticScrollUntil=Date.now()+250;$('interpretations').scrollTop=0;}
  $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('interpretations').classList.remove('hidden');
  $('interpretationsRef').textContent=v.ref;
  const list=$('pastorInterpretationList');
@@ -437,70 +437,65 @@ async function initialiseBible(){
 }
 function leftAction(){showPastorInterpretations();}
 function rightAction(){chooseVerse();}
-// Tilt sensitivity is intentionally conservative so ordinary hand movement does not
-// change the screen. These values can be tuned later if different phones need it.
-const TILT_TRIGGER_DEG = 22;       // Restore the deliberate threshold that worked in the earlier build.
-const TILT_RETURN_DEG = 8;         // Re-arm only after returning close to neutral.
-const TILT_HOLD_MS = 160;          // Require a purposeful, sustained movement.
-const RETURN_HOLD_MS = 320;        // Stay near neutral briefly before another action.
-const ACTION_COOLDOWN_MS = 700;    // Avoid duplicate triggers.
-const FILTER_SAMPLES = 7;          // Median filter smooths sensor noise.
-const CALIBRATION_SAMPLES = 16;    // Calibrate only after enough readings.
-const CALIBRATION_STABILITY_DEG = 4.5;
+// Tilt handling: restored to the simpler sensor logic from the earlier responsive build.
+// Only the scroll pause is new: it suppresses accidental movement while the user scrolls,
+// but it does NOT recalibrate the neutral phone angle after every scroll.
+const TILT_TRIGGER_DEG = 22;
+const TILT_RETURN_DEG = 8;
+const TILT_HOLD_MS = 140;
+const RETURN_HOLD_MS = 280;
+const ACTION_COOLDOWN_MS = 650;
+const FILTER_SAMPLES = 5;
+const CALIBRATION_SAMPLES = 8;
 let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
 let gammaSamples=[], candidateDirection=0, candidateSince=0, calibrationSamples=[];
-let calibrationStartedAt=0;
-let interpretationScrollTimer=null,scrollActiveUntil=0;
+let scrollActiveUntil=0, ignoreProgrammaticScrollUntil=0;
 function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
 function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
 function average(values){return values.reduce((sum,value)=>sum+value,0)/values.length;}
-function median(values){const a=[...values].sort((x,y)=>x-y);return a[Math.floor(a.length/2)];}
 function screenAngle(){
  const raw=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
  return ((raw%360)+360)%360;
 }
 function lateralTiltReading(e){
  const angle=screenAngle();
- // In portrait, gamma is the left/right axis. In landscape, the corresponding axis is beta.
+ // Gamma is the left/right axis in portrait. Beta is the corresponding axis in landscape.
  if(angle===90)return typeof e.beta==='number'?e.beta:e.gamma;
  if(angle===180)return typeof e.gamma==='number'?-e.gamma:e.gamma;
  if(angle===270)return typeof e.beta==='number'?-e.beta:e.gamma;
  return e.gamma;
 }
 function beginTiltCalibration(message='Hold your phone normally for a moment.'){
- baseGamma=null;gammaSamples=[];calibrationSamples=[];calibrationStartedAt=Date.now();
+ baseGamma=null;gammaSamples=[];calibrationSamples=[];
  candidateDirection=0;candidateSince=0;neutralSince=0;armed=true;
  setSensor(true,'Calibrating tilt…');
  $('status').textContent=message;
 }
 function handleOrientation(e){
  if(!enabled||!e)return;
- // Pause sensor actions while the pastor selector is open. Recalibrate when it closes.
- if($('pastorPicker')&&$('pastorPicker').open){candidateDirection=0;candidateSince=0;neutralSince=0;return;}
+ // Do not trigger while the pastor menu is open.
+ if($('pastorPicker')&&$('pastorPicker').open){candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;return;}
  const reading=lateralTiltReading(e);
  if(typeof reading!=='number'||!Number.isFinite(reading))return;
  const now=Date.now();
- if(now<scrollActiveUntil)return;
+ // Ignore sensor movement while the interpretation panel is actively scrolling.
+ // Keep the original neutral reference; do not recalibrate to a possibly tilted position.
+ if(now<scrollActiveUntil){candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;return;}
  if(baseGamma===null){
   calibrationSamples.push(reading);
-  if(calibrationSamples.length>CALIBRATION_SAMPLES)calibrationSamples.shift();
-  if(calibrationSamples.length===CALIBRATION_SAMPLES){
-   const spread=Math.max(...calibrationSamples)-Math.min(...calibrationSamples);
-   if(spread<=CALIBRATION_STABILITY_DEG&&now-calibrationStartedAt>=250){
-    baseGamma=median(calibrationSamples);gammaSamples=[];
-    setSensor(true,'Tilt active');
-    $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
-   }else{
-    // Keep the newest half and wait for the phone to become steady before calibrating.
-    calibrationSamples=calibrationSamples.slice(-8);
-   }
+  if(calibrationSamples.length>=CALIBRATION_SAMPLES){
+   baseGamma=average(calibrationSamples.slice(-CALIBRATION_SAMPLES));
+   gammaSamples=[];
+   setSensor(true,'Tilt active');
+   $('status').textContent='Tilt left for selected pastors’ interpretations. Tilt right for a new verse.';
   }
   return;
  }
  const rawDelta=normaliseAngle(reading-baseGamma);
  gammaSamples.push(rawDelta);
  if(gammaSamples.length>FILTER_SAMPLES)gammaSamples.shift();
- const delta=median(gammaSamples);
+ const delta=average(gammaSamples);
+ // Re-arm only after the phone returns near its original neutral position.
  if(Math.abs(delta)<=TILT_RETURN_DEG){
   candidateDirection=0;candidateSince=0;
   if(!neutralSince)neutralSince=now;
@@ -523,7 +518,7 @@ async function enableTilt(fromUserGesture=false){
    $('status').textContent='This browser does not provide phone orientation readings.';
    return false;
   }
-  // iOS Safari requires requestPermission() to be called directly from a user action.
+  // iOS Safari requires requestPermission() directly from a user gesture.
   if(typeof DeviceOrientationEvent.requestPermission==='function'){
    if(!fromUserGesture){
     setSensor(false,'Ready — tap anywhere once');
@@ -540,7 +535,7 @@ async function enableTilt(fromUserGesture=false){
   enabled=true;lastAction=0;
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
-  beginTiltCalibration('Hold your phone normally for a moment. Tilt right for a new verse; tilt left for selected pastors’ interpretations.');
+  beginTiltCalibration('Hold your phone in your usual upright position briefly. Tilt left for interpretations; tilt right for a new verse.');
   return true;
  }catch(err){
   setSensor(false,'Motion access needs a tap');
@@ -549,9 +544,7 @@ async function enableTilt(fromUserGesture=false){
  }
 }
 
-// Start automatically on Android and browsers that do not gate motion behind a permission prompt.
-// iOS Safari requires a real user gesture. We request permission on the first tap anywhere on
-// the app screen, so there is no separate “Enable phone flip” button.
+// Automatically start on Android; iPhone asks for its required one-time user permission.
 function startMotionOnOpen(){
  if(!('DeviceOrientationEvent' in window)){
   setSensor(false,'Motion sensor unavailable');
@@ -561,44 +554,28 @@ function startMotionOnOpen(){
  if(typeof DeviceOrientationEvent.requestPermission==='function'){
   setSensor(false,'Ready — tap anywhere once');
   $('status').textContent='On iPhone, tap once anywhere and allow motion access when prompted.';
-  const firstTap=()=>{
-   if(enabled)return;
-   enableTilt(true);
-  };
+  const firstTap=()=>{if(!enabled)enableTilt(true);};
   document.addEventListener('pointerdown',firstTap,{capture:true});
  }else{
   enableTilt(false);
  }
 }
 
-// Keep tilt usable after reading/scrolling long pastor interpretations.
-// Scrolling temporarily suppresses sensor actions; once scrolling stops, the app
-// recalibrates from the phone's current resting position without requiring a restart.
-function scheduleInterpretationScrollRecalibration(){
- if(!enabled||mode!=='interpretations')return;
- scrollActiveUntil=Date.now()+900;
+function noteInterpretationScroll(){
+ if(!enabled||mode!=='interpretations'||Date.now()<ignoreProgrammaticScrollUntil)return;
+ scrollActiveUntil=Date.now()+350;
  candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;
- if(interpretationScrollTimer)clearTimeout(interpretationScrollTimer);
- interpretationScrollTimer=setTimeout(()=>{
-  if(!enabled||mode!=='interpretations')return;
-  beginTiltCalibration('Ready to flip again. Hold your phone steady briefly, then tilt.');
- },650);
 }
 function attachTiltRecalibration(){
  const picker=$('pastorPicker');
- if(picker)picker.addEventListener('toggle',()=>{if(enabled&&!picker.open)beginTiltCalibration('Pastor selection saved. Hold your phone normally to resume tilting.');});
+ if(picker)picker.addEventListener('toggle',()=>{
+  if(enabled&&!picker.open)beginTiltCalibration('Pastor selection saved. Hold your phone normally briefly, then tilt.');
+ });
  window.addEventListener('orientationchange',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
  if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
- document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden)beginTiltCalibration('Welcome back. Hold your phone normally while tilt recalibrates.');});
+ document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden)beginTiltCalibration('Welcome back. Hold your phone normally briefly, then tilt.');});
  const panel=$('interpretations');
- if(panel){
-  panel.addEventListener('scroll',scheduleInterpretationScrollRecalibration,{passive:true});
-  panel.addEventListener('touchstart',()=>{if(enabled&&mode==='interpretations'){scrollActiveUntil=Date.now()+900;candidateDirection=0;candidateSince=0;}},{passive:true});
-  panel.addEventListener('touchend',scheduleInterpretationScrollRecalibration,{passive:true});
-  panel.addEventListener('touchcancel',scheduleInterpretationScrollRecalibration,{passive:true});
- }
- // Capture page-level scrolling too, in case the browser scrolls the document rather than the panel.
- document.addEventListener('scroll',scheduleInterpretationScrollRecalibration,{capture:true,passive:true});
+ if(panel)panel.addEventListener('scroll',noteInterpretationScroll,{passive:true});
 }
 attachTiltRecalibration();
 

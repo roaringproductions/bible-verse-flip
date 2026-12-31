@@ -52,7 +52,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .pastor-option{display:flex;align-items:flex-start;gap:7px;color:#334137;font-size:12px}
 .pastor-option input{margin:2px 0 0;accent-color:var(--green)}
 .selection-note{font:11px/1.4 system-ui,sans-serif;color:var(--muted);padding-top:8px}
-#interpretations{width:100%;max-height:65svh;overflow:auto;text-align:left}
+#interpretations{width:100%;max-height:65svh;overflow:auto;overflow-x:hidden;text-align:left;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .interpretations-title{font-size:24px;line-height:1.15;font-weight:500;margin:0 0 5px}
 .interpretations-ref{font:700 12px/1.4 system-ui,sans-serif;color:var(--green);margin-bottom:14px}
 .pastor-record{border-top:1px solid var(--line);padding:14px 0 12px}
@@ -91,8 +91,8 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   </div>
  </header>
  <section class="card" id="card" aria-live="polite">
-<p class="verse" id="verseText">Loading the first 50 indexed verses…</p>
-  <div class="reference" id="reference">First load requires an internet connection · first 50 indexed verses</div>
+<p class="verse" id="verseText">Loading verses with multiple pastor interpretations…</p>
+  <div class="reference" id="reference">First load requires an internet connection · multi-pastor verse collection</div>
   <div id="interpretations" class="hidden">
    <h2 class="interpretations-title">Pastor interpretations</h2>
    <div class="interpretations-ref" id="interpretationsRef"></div>
@@ -101,7 +101,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 </section>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
-  <div>First 50 verse references from the supplied verse index. Bible text: World English Bible Updated (WEBU).</div>
+  <div>Only verses with at least two distinct pastor interpretations are included. Bible text: World English Bible Updated (WEBU).</div>
   <div>Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations. Source timestamps are shown only where verified.</div>
   <div class="copyright">© 2026 Lion Enterprises. All rights reserved.</div>
  </footer>
@@ -115,7 +115,7 @@ const BIBLE_DATA_URLS = [
 ];
 const BIBLE_DATA_CACHE = 'flip-a-verse-bible-data-v1';
 
-// Verse-centric pilot: the first 50 references in the user's supplied popularity-ordered index.
+// Verse-centric candidate index: show only references with at least two distinct pastor contributors.
 const TOP_50_REFERENCES = [
   "Psalm 23:4",
   "Psalm 23:5",
@@ -168,9 +168,10 @@ const TOP_50_REFERENCES = [
   "2 Corinthians 5:17",
   "Isaiah 54:17"
 ];
-const TARGET_VERSE_COUNT = 50;
+const MIN_DISTINCT_PASTORS = 2;
+let qualifiedVerseReferences = [];
 const PASTOR_DATA_URL = './pastor-interpretations.json';
-const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v26';
+const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v27';
 let pastorData = null;
 let pastorInterpretations = [];
 let selectedPastors = new Set();
@@ -219,7 +220,7 @@ function normaliseBibleRows(data){
  allBibleRows=all;
  const selected=[];
  const missing=[];
- for(const ref of TOP_50_REFERENCES){
+ for(const ref of qualifiedVerseReferences){
   const m=String(ref).trim().match(/^(.*?)\s+(\d+):(\d+)$/u);
   if(!m){missing.push(ref);continue;}
   const requestedBook=normaliseBookForSelection(m[1]);
@@ -229,7 +230,7 @@ function normaliseBibleRows(data){
   selected.push({...found,ref});
  }
  if(missing.length)throw new Error(`Could not find ${missing.length} selected Bible references: ${missing.join(', ')}`);
- if(selected.length!==TARGET_VERSE_COUNT)throw new Error(`Expected ${TARGET_VERSE_COUNT} verses, found ${selected.length}.`);
+ if(!selected.length)throw new Error('No verses with two or more pastor interpretations were available in the Bible text.');
  return selected;
 }
 
@@ -238,13 +239,21 @@ async function loadPastorData(){
  if(!response.ok)throw new Error(`Pastor interpretation data could not be loaded (${response.status}).`);
  const data=await response.json();
  if(!data||!Array.isArray(data.pastors)||!Array.isArray(data.interpretations))throw new Error('Pastor data file has an unexpected format.');
- const refsWithSources=new Set(data.interpretations.map(x=>x.ref));
- const missing=TOP_50_REFERENCES.filter(ref=>!refsWithSources.has(ref));
- if(missing.length)throw new Error('Pastor-source coverage is missing for: '+missing.join(', '));
- pastorData=data;
- pastorInterpretations=data.interpretations;
+ // A verse qualifies only when at least two DIFFERENT pastors have a source record.
+ const namesByVerse=new Map();
+ for(const item of data.interpretations){
+  if(!TOP_50_REFERENCES.includes(item.ref)||!item.pastor)continue;
+  if(!namesByVerse.has(item.ref))namesByVerse.set(item.ref,new Set());
+  namesByVerse.get(item.ref).add(item.pastor);
+ }
+ qualifiedVerseReferences=TOP_50_REFERENCES.filter(ref=>(namesByVerse.get(ref)?.size||0)>=MIN_DISTINCT_PASTORS);
+ if(!qualifiedVerseReferences.length)throw new Error('No verses have at least two distinct pastor interpretations.');
+ const qualifiedSet=new Set(qualifiedVerseReferences);
+ pastorInterpretations=data.interpretations.filter(item=>qualifiedSet.has(item.ref));
+ const contributingPastors=new Set(pastorInterpretations.map(item=>item.pastor));
+ pastorData={...data,pastors:data.pastors.filter(p=>contributingPastors.has(p.name)),interpretations:pastorInterpretations};
  setupPastorMenu();
- return data;
+ return pastorData;
 }
 
 function escapeHtml(value){
@@ -372,7 +381,9 @@ function showVerse(){
 function showPastorInterpretations(){
  if(!verses.length)return;
  if(current<0){chooseVerse();return;}
+ const enteringFromVerse=mode!=='interpretations';
  mode='interpretations';const v=verses[current];
+ if(enteringFromVerse)$('interpretations').scrollTop=0;
  $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('interpretations').classList.remove('hidden');
  $('interpretationsRef').textContent=v.ref;
  const list=$('pastorInterpretationList');
@@ -409,20 +420,18 @@ function withTimestamp(value,seconds){
 
 async function initialiseBible(){
  try{
-  $('verseText').textContent='Loading the first 50 indexed Bible verses…';
+  $('verseText').textContent='Loading verses with multiple pastor interpretations…';
   $('reference').textContent='Loading Bible text and pastor sources';
   const [data]=await Promise.all([getCompleteBibleJSON(),loadPastorData()]);
   verses=normaliseBibleRows(data);
-  const missing=verses.filter(v=>!pastorInterpretations.some(item=>item.ref===v.ref));
-  if(missing.length)throw new Error('No pastor source record for: '+missing.map(v=>v.ref).join(', '));
-  $('status').textContent=`${verses.length} verses and ${pastorInterpretations.length} pastor-source records ready.`;
+  $('status').textContent=`${verses.length} eligible verses and ${pastorInterpretations.length} pastor-source records ready.`;
   chooseVerse();
  }catch(error){
   console.error('Flip A Verse could not initialise:',error);
   $('verseText').textContent='The verse library could not be loaded.';
   $('reference').textContent='Connect to the internet and reopen the app. The Bible text and pastor source list must load first.';
   $('status').textContent='The verse library or pastor source file is unavailable.';
-  const notice=document.createElement('div');notice.className='data-notice';notice.textContent='The first 50 verse collection could not load. Please check your connection and try again.';
+  const notice=document.createElement('div');notice.className='data-notice';notice.textContent='The multi-pastor verse collection could not load. Please check your connection and try again.';
   const footer=document.querySelector('.footer');if(footer&&!document.querySelector('.data-notice'))footer.parentNode.insertBefore(notice,footer);
  }
 }
@@ -441,6 +450,7 @@ const CALIBRATION_STABILITY_DEG = 4.5;
 let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
 let gammaSamples=[], candidateDirection=0, candidateSince=0, calibrationSamples=[];
 let calibrationStartedAt=0;
+let interpretationScrollTimer=null,scrollActiveUntil=0;
 function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
 function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
 function average(values){return values.reduce((sum,value)=>sum+value,0)/values.length;}
@@ -470,6 +480,7 @@ function handleOrientation(e){
  const reading=lateralTiltReading(e);
  if(typeof reading!=='number'||!Number.isFinite(reading))return;
  const now=Date.now();
+ if(now<scrollActiveUntil)return;
  if(baseGamma===null){
   calibrationSamples.push(reading);
   if(calibrationSamples.length>CALIBRATION_SAMPLES)calibrationSamples.shift();
@@ -560,13 +571,34 @@ function startMotionOnOpen(){
  }
 }
 
-// Recalibrate after the pastor menu closes, after screen rotation, and when returning to the app.
+// Keep tilt usable after reading/scrolling long pastor interpretations.
+// Scrolling temporarily suppresses sensor actions; once scrolling stops, the app
+// recalibrates from the phone's current resting position without requiring a restart.
+function scheduleInterpretationScrollRecalibration(){
+ if(!enabled||mode!=='interpretations')return;
+ scrollActiveUntil=Date.now()+900;
+ candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;
+ if(interpretationScrollTimer)clearTimeout(interpretationScrollTimer);
+ interpretationScrollTimer=setTimeout(()=>{
+  if(!enabled||mode!=='interpretations')return;
+  beginTiltCalibration('Ready to flip again. Hold your phone steady briefly, then tilt.');
+ },650);
+}
 function attachTiltRecalibration(){
  const picker=$('pastorPicker');
  if(picker)picker.addEventListener('toggle',()=>{if(enabled&&!picker.open)beginTiltCalibration('Pastor selection saved. Hold your phone normally to resume tilting.');});
  window.addEventListener('orientationchange',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
  if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
  document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden)beginTiltCalibration('Welcome back. Hold your phone normally while tilt recalibrates.');});
+ const panel=$('interpretations');
+ if(panel){
+  panel.addEventListener('scroll',scheduleInterpretationScrollRecalibration,{passive:true});
+  panel.addEventListener('touchstart',()=>{if(enabled&&mode==='interpretations'){scrollActiveUntil=Date.now()+900;candidateDirection=0;candidateSince=0;}},{passive:true});
+  panel.addEventListener('touchend',scheduleInterpretationScrollRecalibration,{passive:true});
+  panel.addEventListener('touchcancel',scheduleInterpretationScrollRecalibration,{passive:true});
+ }
+ // Capture page-level scrolling too, in case the browser scrolls the document rather than the panel.
+ document.addEventListener('scroll',scheduleInterpretationScrollRecalibration,{capture:true,passive:true});
 }
 attachTiltRecalibration();
 

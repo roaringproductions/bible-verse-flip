@@ -1,20 +1,25 @@
-Flip A Verse – Pastor Insights v26
+Flip A Verse – Pastor Insights v27
 
 Contents:
 - index.html: application
-- pastor-interpretations.json: verse-centric pastor records; multiple entries are stored and displayed when available
+- pastor-interpretations.json: attributed pastor interpretation records
 - manifest.webmanifest and service-worker.js: installable PWA/offline support
 - PNG icons
 
-Deploy every file in this folder to the ROOT of the existing GitHub repository. Do not put them in a nested folder.
+Deploy every file in this folder to the ROOT of the existing GitHub repository. Do not nest the files in another folder.
 
-App behaviour:
-- Tilt right: next verse from the 50-verse index.
-- Tilt left: every interpretation record for the current verse from selected pastors (not just the first match).
-- Pastor menu: multi-select; all pastors are selected by default on this update. The verse picker only chooses verses with at least one interpretation from the selected pastor(s).
-- Tilt sensor: starts after content loads; recalibrates after the pastor menu closes, screen rotation and app resume. It uses stable calibration and a median filter while retaining the 22-degree deliberate tilt threshold.
+Verse selection:
+- Only verse references with at least two DISTINCT pastor contributors are included.
+- The included references are drawn from the first 50 references in the user-supplied index.
+- If a user selects fewer pastors, only matching interpretations from those selected pastors are displayed.
+- All indexed records for the selected verse and selected pastors are shown separately.
+
+Tilt behaviour:
+- Tilt right: next eligible verse.
+- Tilt left: all interpretations from selected pastors for the current verse.
+- After scrolling the interpretation panel, sensor actions pause briefly and recalibrate automatically from the phone's resting position.
+- On iPhone, motion permission still requires a user gesture.
 
 Editorial note:
-- Each pastor entry is shown separately. Summaries are short paraphrases of the indexed sermon excerpts, not direct quotations or a combined theological interpretation.
-- Source pages and timestamps are listed where verified. Some source indexes note that transcript text is machine-generated; consult the recording for exact wording.
-- No missing interpretation is invented. Multiple entries are included for verses where additional sermon records were identified.
+- Each pastor entry is a concise attributed summary, not a verbatim quotation or combined theological interpretation.
+- Source types are identified honestly; non-video sources are labelled. Timestamps are included only where verified.

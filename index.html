@@ -92,8 +92,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 <div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Same verse&nbsp;&nbsp; · &nbsp;→ Choose pastors</div>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
-  <div>Only verses with at least two distinct pastor interpretations are included. Bible text: World English Bible Updated (WEBU).</div>
-  <div>Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations. Source timestamps are shown only where verified.</div>
+   <div>Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations. Source timestamps are shown only where verified.</div>
   <div class="copyright">© 2026 Lion Enterprises. All rights reserved.</div>
  </footer>
 </main>
@@ -571,48 +570,42 @@ function attachTiltRecalibration(){
 }
 
 function setupSwipeGestures(){
- const card=$('card');
  let startX=0,startY=0,startTarget=null,startTime=0;
- card.addEventListener('touchstart',event=>{
+ // Listen on the document so gestures work anywhere on the screen, not only on the verse card.
+ document.addEventListener('touchstart',event=>{
   if(event.touches.length!==1)return;
   const target=event.target;
-  if(target.closest('a,button,input,summary,details'))return;
+  if(target.closest('a,button,input,textarea,select,summary,details,[contenteditable="true"]'))return;
   startTarget=target;startX=event.touches[0].clientX;startY=event.touches[0].clientY;startTime=Date.now();
  },{passive:true});
- card.addEventListener('touchend',event=>{
+ document.addEventListener('touchend',event=>{
   if(startTarget===null||!event.changedTouches.length)return;
   const dx=event.changedTouches[0].clientX-startX;
   const dy=event.changedTouches[0].clientY-startY;
   const elapsed=Date.now()-startTime;
   const target=startTarget;startTarget=null;
   if(elapsed>900)return;
-  // The interpretations list keeps native vertical scrolling. Only a downward
-  // swipe starting at its top edge returns to the verse.
-  if(target.closest('#interpretations')){
-   if(dy>65&&Math.abs(dy)>Math.abs(dx)*1.25&&$('interpretations').scrollTop<=0){event.preventDefault();showVerse();}
-   return;
-  }
   if(Math.max(Math.abs(dx),Math.abs(dy))<65)return;
   if(Math.abs(dx)>Math.abs(dy)*1.25){
    event.preventDefault();
    if(dx<0){chooseVerse();}
-   else{ $('pastorPicker').open=true; $('pastorPicker').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+   else{$('pastorPicker').open=true;$('pastorPicker').scrollIntoView({behavior:'smooth',block:'nearest'});}
   }else if(Math.abs(dy)>Math.abs(dx)*1.25){
    if(dy<0&&mode==='verse'){event.preventDefault();showPastorInterpretations();}
    else if(dy>0&&mode==='interpretations'&&$('interpretations').scrollTop<=0){event.preventDefault();showVerse();}
   }
  },{passive:false});
- card.addEventListener('touchcancel',()=>{startTarget=null;},{passive:true});
+ document.addEventListener('touchcancel',()=>{startTarget=null;},{passive:true});
  // Desktop testing and accessibility: same gestures via pointer movement.
  let pointerStart=null;
- card.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch'||e.target.closest('a,button,input,summary,details,#interpretations'))return;
+ document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.target.closest('a,button,input,textarea,select,summary,details,[contenteditable="true"]'))return;
   pointerStart={x:e.clientX,y:e.clientY,t:Date.now()};
  });
- card.addEventListener('pointerup',e=>{
+ document.addEventListener('pointerup',e=>{
   if(!pointerStart)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;const elapsed=Date.now()-pointerStart.t;pointerStart=null;
   if(elapsed>900||Math.max(Math.abs(dx),Math.abs(dy))<65)return;
-  if(Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)chooseVerse();else $('pastorPicker').open=true;}
+  if(Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)chooseVerse();else{$('pastorPicker').open=true;$('pastorPicker').scrollIntoView({behavior:'smooth',block:'nearest'});}}
   else if(Math.abs(dy)>Math.abs(dx)*1.25){if(dy<0&&mode==='verse')showPastorInterpretations();else if(dy>0&&mode==='interpretations'&&$('interpretations').scrollTop<=0)showVerse();}
  });
 }

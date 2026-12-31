@@ -508,7 +508,7 @@ function handleOrientation(e){
  if(direction===0){candidateDirection=0;candidateSince=0;return;}
  if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
  if(now-candidateSince<TILT_HOLD_MS)return;
- if(direction===1)rightAction();else leftAction();
+ if(direction===1)leftAction();else rightAction();
  lastAction=now;armed=false;candidateDirection=0;candidateSince=0;
 }
 async function enableTilt(fromUserGesture=false){

@@ -1,4 +1,4 @@
-Flip A Verse – Pastor Insights v28
+Flip A Verse – Pastor Insights v30
 
 Contents:
 - index.html: application
@@ -15,9 +15,9 @@ Verse selection:
 - All indexed records for the selected verse and selected pastors are shown separately.
 
 Tilt behaviour:
-- Tilt right: next eligible verse.
-- Tilt left: all interpretations from selected pastors for the current verse.
-- After scrolling the interpretation panel, sensor actions pause briefly and recalibrate automatically from the phone's resting position.
+- Rotate clockwise/right: next eligible verse.
+- Rotate anticlockwise/left: all interpretations from selected pastors for the current verse.
+- After scrolling the interpretation panel, sensor actions pause briefly; the original neutral reference is retained.
 - On iPhone, motion permission still requires a user gesture.
 
 Editorial note:

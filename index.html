@@ -21,7 +21,8 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .brand-quiet{font:italic 15px/1.45 Georgia,'Times New Roman',serif;color:var(--gold);margin:0 0 10px}
 .instruction-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 0}
 .instruction{background:var(--green);color:#fff;border-radius:14px;padding:10px 9px;text-align:center;font:600 12px/1.35 system-ui,sans-serif;min-width:0}
-.instruction .direction{display:block;font-size:13px;font-weight:750;margin-bottom:2px}
+.instruction .direction{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:750;margin-bottom:2px}
+.instruction .circle-arrow{display:inline-block;color:#e8c98e;font:700 22px/1 system-ui,sans-serif;flex:0 0 auto}
 .instruction .action{display:block;font-size:11px;font-weight:500;opacity:.94}
 @media(max-width:360px){.instruction-row{gap:6px}.instruction{padding:9px 6px}.instruction .direction{font-size:12px}.instruction .action{font-size:10px}}
 
@@ -45,8 +46,8 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
   <div class="instruction-row" aria-label="Tilt instructions">
-   <div class="instruction" aria-label="Tilt left for explanation"><span class="direction">← Tilt left</span><span class="action">Explanation</span></div>
-   <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction">Tilt right →</span><span class="action">New verse</span></div>
+   <div class="instruction" aria-label="Tilt left for explanation"><span class="direction"><span class="circle-arrow" aria-hidden="true">↶</span>Tilt left</span><span class="action">Explanation</span></div>
+   <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction"><span class="circle-arrow" aria-hidden="true">↻</span>Tilt right</span><span class="action">New verse</span></div>
   </div>
  </header>
  <section class="card" id="card" aria-live="polite">

@@ -1,30 +1,27 @@
-FLIP A VERSE — NO TILT BUTTONS UPDATE
+FLIP A VERSE — CROSS-PLATFORM PWA UPDATE
 
-Upload every file in this folder to the ROOT of your existing GitHub repository:
-https://github.com/len2812/bible-verse-flip
+This update removes the separate Enable Phone Flip button and starts motion detection automatically wherever the browser permits it.
+
+IMPORTANT PLATFORM LIMITATION
+- Android browsers such as Chrome normally start Device Orientation listening when the app opens.
+- iPhone/iPad Safari requires a user gesture before it will grant motion-sensor permission. On iPhone, the app therefore requests permission on the first tap anywhere on the screen. This is an Apple/browser restriction; a website cannot silently bypass it.
+- After the iPhone permission is granted, use physical tilts only. There is no separate tilt-enable button.
+
+INSTALL / UPDATE
+1. Extract this ZIP.
+2. Open the folder named flip-a-verse-pwa.
+3. Upload every file inside that folder to the ROOT of your existing GitHub repository (the same place as index.html), replacing files with matching names.
+4. Commit the changes to the main branch.
+5. Wait for GitHub Pages to publish, then fully close and reopen the installed app or refresh the website.
+
+The service worker cache version has been raised to v5 so the updated page replaces the old cached version.
 
 Files:
-- index.html: removes New verse, Explain and Enable tilt buttons. Phone movement is the primary interaction.
-- manifest.webmanifest: standalone app name, icon and display settings
-- service-worker.js: updated cache version so installed copies refresh
-- icon-192.png, icon-512.png: app icons
-- apple-touch-icon.png: iPhone home-screen icon
+- index.html
+- manifest.webmanifest
+- service-worker.js
+- icon-192.png
+- icon-512.png
+- apple-touch-icon.png
 
-After committing the files, GitHub Pages updates the existing address:
-https://len2812.github.io/bible-verse-flip/
-
-ANDROID:
-Open the site in Chrome. Tilt listening starts automatically on browsers that do not require a permission prompt. Install from Chrome's menu if desired.
-
-IPHONE:
-iOS requires a user gesture before motion permission can be requested. There is no separate Enable Tilt button: open the page and tap the verse card once, then allow motion access if prompted. After that, use only physical phone tilts.
-
-INTERACTION:
-- Tilt right: show a new random verse.
-- Tilt left: show the explanation for the current verse.
-- Manual New verse / Explain buttons have been removed.
-- No dedicated Enable tilt button.
-
-The prototype still contains 12 sample verses. This update does not yet add the full Bible text.
-
-APP TITLE UPDATE: The browser title, home-screen name and displayed app heading have been changed to “Flip A Verse”. The service-worker cache version has also been updated so devices can fetch the new files.
+The sample verse collection remains unchanged in this update. This update only changes motion activation and cache refresh behaviour.

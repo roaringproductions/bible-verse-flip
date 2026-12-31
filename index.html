@@ -54,7 +54,7 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
   </div>
  </section>
  <button class="btn secondary hidden" id="installBtn" style="width:100%;margin-top:12px">Install app</button>
- <div class="sensor"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Waiting for tilt sensor</span></div>
+ <div class="sensor"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span></div>
  <div class="status" id="status" role="status">Tilt right for a new verse. Tilt left to explore this one.</div>
  <footer class="footer">Scripture text: <strong>World English Bible (WEB)</strong> · Explanatory notes are original study summaries, not part of the Bible text.</footer>
 </main>
@@ -99,51 +99,60 @@ function handleOrientation(e){
 }
 async function enableTilt(fromUserGesture=false){
  try{
-  if(!('DeviceOrientationEvent'in window)){
-   setSensor(false,'Tilt sensor unavailable');
-   $('status').textContent='This browser or device does not provide motion readings.';
-   return;
+  if(!('DeviceOrientationEvent' in window)){
+   setSensor(false,'Motion sensor unavailable');
+   $('status').textContent='This browser does not provide phone orientation readings.';
+   return false;
   }
-  // iOS Safari requires the permission request to happen directly in a user gesture.
+  // iOS Safari requires requestPermission() to be called directly from a user action.
   if(typeof DeviceOrientationEvent.requestPermission==='function'){
    if(!fromUserGesture){
-    setSensor(false,'One tap needed on iPhone');
-    $('status').textContent='On iPhone, tap the verse once and allow motion access. After that, use only phone tilts.';
-    return;
+    setSensor(false,'Ready — tap anywhere once');
+    $('status').textContent='On iPhone, tap anywhere once and allow motion access. This is required by iOS; there is no separate tilt button.';
+    return false;
    }
    const permission=await DeviceOrientationEvent.requestPermission();
    if(permission!=='granted'){
-    setSensor(false,'Motion permission not granted');
-    $('status').textContent='Motion access was not granted. Check Safari motion permissions and tap the verse to try again.';
-    return;
+    setSensor(false,'Motion access not granted');
+    $('status').textContent='Motion access was not granted. Tap anywhere to try again, then choose Allow.';
+    return false;
    }
   }
   enabled=true;baseGamma=null;armed=true;neutralSince=0;
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
-  setSensor(true,'Calibrating tilt');
-  $('status').textContent='Hold your phone in your normal viewing position for a moment to calibrate.';
+  setSensor(true,'Calibrating tilt…');
+  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a verse; tilt left to explore.';
+  return true;
  }catch(err){
-  setSensor(false,'Could not enable tilt');
-  $('status').textContent='Could not access motion sensors. Check browser permissions and try tapping the verse again.';
+  setSensor(false,'Motion access needs a tap');
+  $('status').textContent='Your phone requires a screen tap before motion access can start. Tap anywhere and allow access if asked.';
+  return false;
  }
 }
-// On iPhone, the verse card itself acts as the one-time user gesture needed for sensor permission.
-// There is no separate tilt button. Once permission is granted, physical tilting drives the app.
-$('card').addEventListener('click',()=>{
- if(!enabled && 'DeviceOrientationEvent'in window && typeof DeviceOrientationEvent.requestPermission==='function'){
-  enableTilt(true);
+
+// Start automatically on Android and browsers that do not gate motion behind a permission prompt.
+// iOS Safari requires a real user gesture. We request permission on the first tap anywhere on
+// the app screen, so there is no separate “Enable phone flip” button.
+function startMotionOnOpen(){
+ if(!('DeviceOrientationEvent' in window)){
+  setSensor(false,'Motion sensor unavailable');
+  $('status').textContent='This browser does not provide phone orientation readings.';
+  return;
  }
-});
-// Android and browsers that do not require a permission prompt start listening automatically.
-window.addEventListener('load',()=>{
- if('DeviceOrientationEvent'in window && typeof DeviceOrientationEvent.requestPermission!=='function'){
+ if(typeof DeviceOrientationEvent.requestPermission==='function'){
+  setSensor(false,'Ready — tap anywhere once');
+  $('status').textContent='iPhone requires one tap to allow motion access. Tap anywhere on the screen, then choose Allow.';
+  const firstTap=()=>{
+   if(enabled)return;
+   enableTilt(true);
+  };
+  document.addEventListener('pointerdown',firstTap,{capture:true});
+ }else{
   enableTilt(false);
- }else if('DeviceOrientationEvent'in window){
-  setSensor(false,'Tap verse once to allow tilt');
-  $('status').textContent='On iPhone, tap the verse once and allow motion access. After that, use only phone tilts.';
  }
-});
+}
+
 // PWA: register the service worker for offline launch after the first successful visit.
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
@@ -162,6 +171,7 @@ if(!isStandalone){
  installBtn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installBtn.classList.add('hidden');});
 }
 chooseVerse();
+startMotionOnOpen();
 </script>
 </body>
 </html>

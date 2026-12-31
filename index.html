@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17251e">
-<meta name="description" content="Tilt left for an explanation. Tilt right for a new Bible verse.">
+<meta name="description" content="Tilt right for a new Bible verse. Tilt left for an explanation.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flip A Verse">
@@ -18,8 +18,8 @@
 .app{max-width:620px;margin:0 auto;min-height:100svh;padding:env(safe-area-inset-top) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{padding:24px 4px 16px;text-align:center} 
 h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:500;letter-spacing:-.04em}
-.instructions{background:var(--green);color:#fff;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 12px/1.4 system-ui,sans-serif;margin:14px 0 0}.instructions span{display:flex;align-items:center;gap:7px;white-space:nowrap}.arrow{font-size:20px;color:#e8c98e}
-@media(max-width:360px){.instructions{padding:11px 9px;font-size:10px;gap:6px}.instructions span{gap:4px}}
+.instructions{background:var(--green);color:#fff;border-radius:16px;padding:13px 16px;text-align:center;font:600 13px/1.45 system-ui,sans-serif;margin:14px 0 0}
+.brand-quiet{font:italic 15px/1.45 Georgia,'Times New Roman',serif;color:var(--green);margin-top:7px}
 
 
 .card{background:var(--paper);border:1px solid rgba(45,65,50,.08);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,6vw,34px) clamp(19px,6vw,32px);min-height:0;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
@@ -39,6 +39,7 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
 <main class="app">
  <header>
   <h1>Flip A Verse</h1>
+  <div class="brand-quiet">A new verse. A deeper understanding.</div>
  </header>
  <section class="card" id="card" aria-live="polite">
 <p class="verse" id="verseText">Loading a verse…</p>
@@ -51,10 +52,7 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
    <div class="section"><h3>Application</h3><p id="applicationText"></p></div>
   </div>
 </section>
- <div class="instructions" aria-label="Tilt instructions">
-  <span><b class="arrow">↶</b> Tilt left · Explanation</span>
-  <span><b class="arrow">↷</b> Tilt right · New verse</span>
- </div>
+ <div class="instructions" aria-label="Tilt instructions">Tilt right for new verse, tilt left for explanation.</div>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
   <div>Scripture text: <strong>World English Bible (WEB)</strong> · Explanatory notes are original study summaries, not part of the Bible text.</div>
@@ -79,28 +77,65 @@ const verses = [
 let current=-1, mode='verse', lastRightAt=-1, recent=[];
 const $=id=>document.getElementById(id);
 function chooseVerse(){let pool=verses.map((_,i)=>i).filter(i=>i!==current&&!recent.includes(i));if(!pool.length){recent=[];pool=verses.map((_,i)=>i).filter(i=>i!==current)}const n=pool[Math.floor(Math.random()*pool.length)];current=n;recent.push(n);if(recent.length>Math.min(5,verses.length-1))recent.shift();showVerse();}
-function showVerse(){if(current<0)chooseVerse();mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;$('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');$('status').textContent='Tilt left for an explanation. Tilt right for a new verse.';}
-function showExplanation(){if(current<0)chooseVerse();mode='explanation';const v=verses[current];$('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');$('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;$('status').textContent='Tilt left for an explanation. Tilt right for a new verse.';}
+function showVerse(){if(current<0)chooseVerse();mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;$('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');$('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';}
+function showExplanation(){if(current<0)chooseVerse();mode='explanation';const v=verses[current];$('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');$('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;$('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';}
 function leftAction(){showExplanation();}
 function rightAction(){chooseVerse();}
+// Tilt sensitivity is intentionally conservative so ordinary hand movement does not
+// change the screen. These values can be tuned later if different phones need it.
+const TILT_TRIGGER_DEG = 22;       // Require a deliberate tilt of about 22 degrees.
+const TILT_RETURN_DEG = 8;         // Centre zone used to re-arm the next flip.
+const TILT_HOLD_MS = 140;          // The tilt must be held briefly before it counts.
+const RETURN_HOLD_MS = 280;        // Return near centre briefly before another action.
+const ACTION_COOLDOWN_MS = 650;    // Stops rapid repeated triggers.
+const FILTER_SAMPLES = 5;          // Smooth small sensor fluctuations.
 let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
+let gammaSamples=[], candidateDirection=0, candidateSince=0, calibrationSamples=[];
 function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
 function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
+function average(values){return values.reduce((sum,value)=>sum+value,0)/values.length;}
 function handleOrientation(e){
  if(!enabled||typeof e.gamma!=='number'||!Number.isFinite(e.gamma))return;
- const g=e.gamma;
+ const g=e.gamma, now=Date.now();
+ // Establish a steadier neutral position from several readings instead of one sample.
  if(baseGamma===null){
-  baseGamma=g;
-  setSensor(true,'Tilt active');
-  $('status').textContent='Tilt left for an explanation. Tilt right for a new verse.';
+  calibrationSamples.push(g);
+  if(calibrationSamples.length>=8){
+   baseGamma=average(calibrationSamples.slice(-8));
+   gammaSamples=[];
+   setSensor(true,'Tilt active');
+   $('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';
+  }
   return;
  }
- const delta=normaliseAngle(g-baseGamma), now=Date.now();
- // Re-arm only after the phone has returned close to centre and stayed there briefly.
- if(Math.abs(delta)<5){if(!neutralSince)neutralSince=now;if(now-neutralSince>220)armed=true;}else neutralSince=0;
- if(!armed||now-lastAction<350)return;
- if(delta>=12){rightAction();lastAction=now;armed=false;}
- else if(delta<=-12){leftAction();lastAction=now;armed=false;}
+ const rawDelta=normaliseAngle(g-baseGamma);
+ gammaSamples.push(rawDelta);
+ if(gammaSamples.length>FILTER_SAMPLES)gammaSamples.shift();
+ const delta=average(gammaSamples);
+
+ // Re-arm only after returning close to the calibrated centre and staying there.
+ if(Math.abs(delta)<=TILT_RETURN_DEG){
+  candidateDirection=0;
+  candidateSince=0;
+  if(!neutralSince)neutralSince=now;
+  if(now-neutralSince>=RETURN_HOLD_MS)armed=true;
+  return;
+ }
+ neutralSince=0;
+
+ if(!armed||now-lastAction<ACTION_COOLDOWN_MS)return;
+ const direction=delta>=TILT_TRIGGER_DEG?1:(delta<=-TILT_TRIGGER_DEG?-1:0);
+ if(direction===0){candidateDirection=0;candidateSince=0;return;}
+ if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
+ if(now-candidateSince<TILT_HOLD_MS)return;
+
+ // Positive gamma is a right tilt (new verse); negative gamma is a left tilt (explanation).
+ if(direction===1)rightAction();
+ else leftAction();
+ lastAction=now;
+ armed=false;
+ candidateDirection=0;
+ candidateSince=0;
 }
 async function enableTilt(fromUserGesture=false){
  try{
@@ -123,11 +158,11 @@ async function enableTilt(fromUserGesture=false){
     return false;
    }
   }
-  enabled=true;baseGamma=null;armed=true;neutralSince=0;
+  enabled=true;baseGamma=null;armed=true;neutralSince=0;gammaSamples=[];candidateDirection=0;candidateSince=0;calibrationSamples=[];
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
   setSensor(true,'Calibrating tilt…');
-  $('status').textContent='Hold your phone in your usual position for a moment. Tilt left for an explanation; tilt right for a new verse.';
+  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a new verse; tilt left for an explanation.';
   return true;
  }catch(err){
   setSensor(false,'Motion access needs a tap');

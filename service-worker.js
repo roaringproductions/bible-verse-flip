@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flip-a-verse-v5';
+const CACHE_NAME = 'flip-a-verse-v6';
 const CACHE_PREFIX = 'flip-a-verse-';
 const APP_FILES = [
   './',

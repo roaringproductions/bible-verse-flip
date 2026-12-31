@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17251e">
-<meta name="description" content="A new Bible verse with every right tilt. Tilt left to explore its context, meaning and application.">
+<meta name="description" content="Tilt left for a new Bible verse. Tilt right to explore its context, meaning and application.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flip A Verse">
@@ -26,6 +26,9 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
 .reference{font:700 13px/1.5 system-ui,sans-serif;letter-spacing:.04em;color:var(--green);margin-top:22px;position:relative}
 .explain-title{font-size:27px;font-weight:500;margin:0 0 5px;line-height:1.1}.explain-ref{font:700 12px/1.4 system-ui,sans-serif;color:var(--green);margin-bottom:18px}.section{margin-top:14px}.section h3{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 5px}.section p{font-size:16px;line-height:1.48;margin:0;color:#344037}
 .btn{border:0;border-radius:14px;padding:14px 12px;font:700 13px/1.25 system-ui,sans-serif;min-height:50px}.btn.primary{background:var(--green);color:#fff}.btn.secondary{background:var(--green2);color:var(--green)}.btn:active{transform:scale(.985)}
+.action-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.action-controls .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:10px 8px}
+.action-controls .btn small{font:500 10px/1.2 system-ui,sans-serif;opacity:.82}
 .sensor{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;color:var(--muted);font:12px/1.4 system-ui,sans-serif;text-align:center}.dot{width:8px;height:8px;border-radius:50%;background:#b4a58a;display:inline-block}.dot.on{background:#3c9863;box-shadow:0 0 0 4px rgba(60,152,99,.12)}
 .status{min-height:20px;text-align:center;color:var(--muted);font:12px/1.5 system-ui,sans-serif;margin-top:5px}
 .footer{margin-top:auto;padding:20px 4px 2px;text-align:center;color:var(--muted);font:11px/1.55 system-ui,sans-serif}.footer strong{color:var(--green)}
@@ -40,7 +43,7 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
   <h1>Flip A Verse</h1>
   <p class="sub">A new verse. A deeper understanding.</p>
  </header>
- <div class="instructions"><span><b class="arrow">↻</b> Tilt right · New verse</span><span><b class="arrow">↶</b> Tilt left · Explore</span></div>
+ <div class="instructions"><span><b class="arrow">↶</b> Tilt left · New verse</span><span><b class="arrow">↷</b> Tilt right · Explore</span></div>
  <section class="card" id="card" aria-live="polite">
   <div class="kicker" id="kicker">Your verse</div>
   <p class="verse" id="verseText">Loading a verse…</p>
@@ -53,10 +56,17 @@ h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:8px 0 6px;font-weight:
    <div class="section"><h3>Application</h3><p id="applicationText"></p></div>
   </div>
  </section>
+ <div class="action-controls" aria-label="Manual flip controls">
+  <button class="btn secondary" id="flipLeftBtn" type="button"><span>↶ Flip left</span><small>New verse</small></button>
+  <button class="btn primary" id="flipRightBtn" type="button"><span>Flip right ↷</span><small id="flipRightHint">Explore this verse</small></button>
+ </div>
  <button class="btn secondary hidden" id="installBtn" style="width:100%;margin-top:12px">Install app</button>
  <div class="sensor"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span></div>
- <div class="status" id="status" role="status">Tilt right for a new verse. Tilt left to explore this one.</div>
- <footer class="footer">Scripture text: <strong>World English Bible (WEB)</strong> · Explanatory notes are original study summaries, not part of the Bible text.</footer>
+ <div class="status" id="status" role="status">Tilt left for a new verse. Tilt right to explore this one.</div>
+ <footer class="footer">
+  <div>Scripture text: <strong>World English Bible (WEB)</strong> · Explanatory notes are original study summaries, not part of the Bible text.</div>
+  <div class="copyright">© 2026 Lion Enterprises. All rights reserved.</div>
+ </footer>
 </main>
 <script>
 const verses = [
@@ -76,8 +86,12 @@ const verses = [
 let current=-1, mode='verse', lastRightAt=-1, recent=[];
 const $=id=>document.getElementById(id);
 function chooseVerse(){let pool=verses.map((_,i)=>i).filter(i=>i!==current&&!recent.includes(i));if(!pool.length){recent=[];pool=verses.map((_,i)=>i).filter(i=>i!==current)}const n=pool[Math.floor(Math.random()*pool.length)];current=n;recent.push(n);if(recent.length>Math.min(5,verses.length-1))recent.shift();showVerse();}
-function showVerse(){if(current<0)chooseVerse();mode='verse';$('kicker').textContent='Your verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;$('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');$('status').textContent='Tilt right for a new verse. Tilt left to explore this one.';}
-function showExplanation(){if(current<0)chooseVerse();mode='explanation';const v=verses[current];$('kicker').textContent='Explore this verse';$('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');$('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;$('status').textContent='Tilt right for a new verse. Tilt left to return to the verse.';}
+function showVerse(){if(current<0)chooseVerse();mode='verse';$('kicker').textContent='Your verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;$('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');$('flipRightHint').textContent='Explore this verse';$('status').textContent='Tilt left for a new verse. Tilt right to explore this one.';}
+function showExplanation(){if(current<0)chooseVerse();mode='explanation';const v=verses[current];$('kicker').textContent='Explore this verse';$('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');$('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;$('flipRightHint').textContent='Return to this verse';$('status').textContent='Tilt left for a new verse. Tilt right to return to the verse.';}
+function leftAction(){chooseVerse();}
+function rightAction(){if(mode==='explanation')showVerse();else showExplanation();}
+$('flipLeftBtn').addEventListener('click',leftAction);
+$('flipRightBtn').addEventListener('click',rightAction);
 let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
 function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
 function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
@@ -87,15 +101,15 @@ function handleOrientation(e){
  if(baseGamma===null){
   baseGamma=g;
   setSensor(true,'Tilt active');
-  $('status').textContent='Tilt right for a new verse. Tilt left to explore this one.';
+  $('status').textContent='Tilt left for a new verse. Tilt right to explore this one.';
   return;
  }
  const delta=normaliseAngle(g-baseGamma), now=Date.now();
  // Re-arm only after the phone has returned close to centre and stayed there briefly.
  if(Math.abs(delta)<5){if(!neutralSince)neutralSince=now;if(now-neutralSince>220)armed=true;}else neutralSince=0;
  if(!armed||now-lastAction<350)return;
- if(delta>=12){chooseVerse();lastAction=now;armed=false;}
- else if(delta<=-12){showExplanation();lastAction=now;armed=false;}
+ if(delta>=12){rightAction();lastAction=now;armed=false;}
+ else if(delta<=-12){leftAction();lastAction=now;armed=false;}
 }
 async function enableTilt(fromUserGesture=false){
  try{
@@ -122,7 +136,7 @@ async function enableTilt(fromUserGesture=false){
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
   setSensor(true,'Calibrating tilt…');
-  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a verse; tilt left to explore.';
+  $('status').textContent='Hold your phone in your usual position for a moment. Tilt left for a new verse; tilt right to explore.';
   return true;
  }catch(err){
   setSensor(false,'Motion access needs a tap');

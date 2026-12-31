@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17251e">
-<meta name="description" content="Tilt left for an explanation. Tilt right for a new Bible verse.">
+<meta name="description" content="Tilt left for pastor interpretations. Tilt right for a new Bible verse.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flip A Verse">
@@ -39,6 +39,33 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 
 .footer{margin-top:auto;padding:20px 4px 2px;text-align:center;color:var(--muted);font:11px/1.55 system-ui,sans-serif}.footer strong{color:var(--green)}
 .data-notice{margin:12px 0 0;padding:10px 12px;border:1px solid #c9a96b;border-radius:12px;background:#fff8e8;color:#70531f;font:12px/1.45 system-ui,sans-serif;text-align:center}
+
+.pastor-menu{margin:12px 0 0;text-align:left;font:13px/1.45 system-ui,sans-serif}
+.pastor-menu details{background:#fffdf7;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.pastor-menu summary{cursor:pointer;list-style:none;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--green);font-weight:700}
+.pastor-menu summary::-webkit-details-marker{display:none}
+.pastor-menu summary:after{content:'▾';font-size:14px;color:var(--gold)}
+.pastor-picker-body{padding:0 12px 12px;border-top:1px solid var(--line)}
+.pastor-picker-tools{display:flex;gap:8px;padding:9px 0}
+.pastor-picker-tools button{border:1px solid var(--line);background:var(--green2);color:var(--green);padding:7px 10px;border-radius:8px;font:600 12px system-ui;cursor:pointer}
+.pastor-options{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;max-height:210px;overflow:auto;padding:2px 1px 4px}
+.pastor-option{display:flex;align-items:flex-start;gap:7px;color:#334137;font-size:12px}
+.pastor-option input{margin:2px 0 0;accent-color:var(--green)}
+.selection-note{font:11px/1.4 system-ui,sans-serif;color:var(--muted);padding-top:8px}
+#interpretations{width:100%;max-height:65svh;overflow:auto;text-align:left}
+.interpretations-title{font-size:24px;line-height:1.15;font-weight:500;margin:0 0 5px}
+.interpretations-ref{font:700 12px/1.4 system-ui,sans-serif;color:var(--green);margin-bottom:14px}
+.pastor-record{border-top:1px solid var(--line);padding:14px 0 12px}
+.pastor-record:first-of-type{border-top:0}
+.pastor-name{font:700 16px/1.3 system-ui,sans-serif;color:var(--green);margin:0 0 2px}
+.pastor-ministry{font:11px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 9px}
+.pastor-sermon{font:italic 13px/1.4 Georgia,serif;color:#465248;margin:0 0 8px}
+.pastor-summary{font:15px/1.55 Georgia,'Times New Roman',serif;color:#29362e;margin:0 0 9px;white-space:pre-line;overflow-wrap:anywhere}
+.pastor-meta{font:11px/1.45 system-ui,sans-serif;color:var(--muted);margin:5px 0}
+.pastor-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.pastor-links a{font:600 12px/1.4 system-ui,sans-serif;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.no-pastors{font:14px/1.5 system-ui,sans-serif;color:var(--muted);padding:16px 2px}
+
 .hidden{display:none!important}
 @media(min-height:780px){.app{padding-top:26px}.card{min-height:360px}}
 </style>
@@ -49,83 +76,104 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
   <div class="instruction-row" aria-label="Tilt instructions">
-   <div class="instruction" aria-label="Tilt left for explanation"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></svg></span>Tilt left</span><span class="action">Explanation</span></div>
+   <div class="instruction" aria-label="Tilt left for pastor interpretations"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></svg></span>Tilt left</span><span class="action">Pastor interpretations</span></div>
    <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g transform="translate(24 0) scale(-1 1)"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></g></svg></span>Tilt right</span><span class="action">New verse</span></div>
+  </div>
+  <div class="pastor-menu" id="pastorMenu">
+   <details id="pastorPicker">
+    <summary><span>Choose pastors</span><span id="pastorSelectionLabel">All pastors selected</span></summary>
+    <div class="pastor-picker-body">
+     <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button></div>
+     <div class="pastor-options" id="pastorOptions"><span class="selection-note">Loading pastor list…</span></div>
+     <div class="selection-note">The app will show only the selected pastors’ available, individually attributed teachings.</div>
+    </div>
+   </details>
   </div>
  </header>
  <section class="card" id="card" aria-live="polite">
-<p class="verse" id="verseText">Loading the complete Bible…</p>
-  <div class="reference" id="reference">First load requires an internet connection · 66 books</div>
-  <div id="explanation" class="hidden">
-   <h2 class="explain-title">A closer look</h2>
-   <div class="explain-ref" id="explainRef"></div>
-   <div class="section"><h3>Context</h3><p id="contextText"></p></div>
-   <div class="section"><h3>Meaning</h3><p id="meaningText"></p></div>
-   <div class="section"><h3>Application</h3><p id="applicationText"></p></div>
-   <div class="commentary-sources" id="commentarySources"></div>
+<p class="verse" id="verseText">Loading the first 50 indexed verses…</p>
+  <div class="reference" id="reference">First load requires an internet connection · first 50 indexed verses</div>
+  <div id="interpretations" class="hidden">
+   <h2 class="interpretations-title">Pastor interpretations</h2>
+   <div class="interpretations-ref" id="interpretationsRef"></div>
+   <div id="pastorInterpretationList"></div>
   </div>
 </section>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
-  <div>Scripture text: <strong>World English Bible Updated (WEBU)</strong> · Public domain, sourced from eBible.org. Explanatory sources include Tyndale Open Study Notes (CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/) and public-domain works by John Gill, Matthew Henry, Jamieson–Fausset–Brown and Adam Clarke, retrieved through the Free Use Bible API (https://bible.helloao.org/).</div>
-  <div>Commentary sources are identified with each explanation. Their authors may differ in interpretation and historical perspective.</div>
+  <div>First 50 verse references from the supplied verse index. Bible text: World English Bible Updated (WEBU).</div>
+  <div>Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations. Source timestamps are shown only where verified.</div>
   <div class="copyright">© 2026 Lion Enterprises. All rights reserved.</div>
  </footer>
 </main>
 <script>
-const curatedNotes = [
- {ref:'Psalm 23:1',text:'Yahweh is my shepherd: I shall lack nothing.',context:'Psalm 23 is a song of trust that pictures God as a shepherd who guides, feeds and protects. The image would have been familiar to people whose lives were closely connected to tending sheep.',meaning:'The writer expresses confidence that God is attentive and provides what is truly needed. The verse is about trust in God’s care, not a promise that life will contain no difficulty.',application:'Bring one present concern to God. Consider where you have already received guidance or provision, and practise trusting God with the next step.'},
- {ref:'Proverbs 3:5–6',text:'Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.',context:'These verses come from a collection of wisdom teaching. A teacher urges the learner to shape everyday decisions around reverence for God rather than relying only on personal judgment.',meaning:'Trust involves the whole person. The passage calls for humility, seeking God’s direction in every part of life. “Straight paths” conveys guidance toward a wise way of living.',application:'Before an important decision, pause to pray, examine your motives and seek wise counsel. Ask whether your choice reflects the values you believe God is teaching.'},
- {ref:'Matthew 11:28',text:'Come to me, all you who labor and are heavily burdened, and I will give you rest.',context:'Jesus speaks to people who are weary and burdened. In the surrounding passage, he invites them to learn from him and describes his yoke as easy and his burden as light.',meaning:'Jesus offers more than a moment of relaxation. He invites people into a trusting relationship in which they learn his way and find relief for their souls.',application:'Name the burden you are carrying. Bring it honestly to Christ, and consider one practical way to receive help, rest or support rather than carrying everything alone.'},
- {ref:'Philippians 4:6–7',text:'In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.',context:'Paul writes to the Christian community in Philippi and encourages them to stand firm, rejoice and live with gentleness. These words appear among practical instructions for the community.',meaning:'The passage does not dismiss real worries or promise that every problem will disappear. It invites believers to bring their concerns to God and describes a peace that can guard them even when circumstances remain difficult.',application:'Turn a specific worry into a simple prayer. Include what you need, what you fear and one thing for which you are thankful. Return to the prayer when the worry resurfaces.'},
- {ref:'Isaiah 41:10',text:'Don’t be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.',context:'Isaiah 40–55 speaks words of comfort to the people of Israel in a time of national upheaval and uncertainty. God reassures the people of his presence and faithfulness.',meaning:'The foundation for courage is not the absence of danger or the strength of the people themselves. It is God’s promised presence, help and sustaining power.',application:'When fear rises, identify what is within your control and what is not. Ask God for strength for the next faithful action, rather than demanding that you solve everything at once.'},
- {ref:'Joshua 1:9',text:'Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.',context:'God speaks to Joshua as he takes on leadership after Moses’ death. Joshua faces the weight of leading Israel into the land, and is reminded to remain faithful to God’s instruction.',meaning:'Joshua’s courage is grounded in God’s presence and the responsibility to follow God’s direction. The verse is spoken in a particular moment of calling and transition.',application:'When facing a responsibility that feels larger than you, focus on the next right step. Seek courage to act faithfully, while remembering that courage does not mean never feeling afraid.'},
- {ref:'Psalm 46:1',text:'God is our refuge and strength, a very present help in trouble.',context:'Psalm 46 is a communal song of confidence in God amid images of earthquakes, turbulent waters and nations in turmoil. Its central theme is God’s dependable presence.',meaning:'God is pictured as a safe place and a source of strength when the world feels unstable. The psalm does not deny trouble; it declares that trouble is not the whole story.',application:'Think of one situation that feels unstable. Take a quiet moment to seek God as your refuge, and reach out to a trusted person rather than facing hardship in isolation.'},
- {ref:'James 1:5',text:'But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach; and it will be given to him.',context:'James begins by speaking about trials and the development of perseverance. He then encourages readers who lack wisdom to ask God for it.',meaning:'Wisdom is more than information. It is the ability to respond to life faithfully. The verse encourages people to approach God openly, without assuming they will be shamed for asking.',application:'Ask God for wisdom about one decision or difficult relationship. Then listen carefully, consider Scripture and seek mature, trustworthy advice.'},
- {ref:'Matthew 6:33',text:'But seek first God’s Kingdom, and his righteousness; and all these things will be given to you as well.',context:'In the Sermon on the Mount, Jesus speaks about worry over food, drink and clothing. He directs his listeners toward trust in the Father and priorities shaped by God’s Kingdom.',meaning:'Jesus calls his followers to put God’s rule and what is right at the centre of life. This is not a guarantee of luxury or an excuse to ignore practical responsibilities.',application:'Review how you are spending your attention today. Choose one action that puts honesty, compassion, justice or service ahead of status and needless worry.'},
- {ref:'1 Peter 5:7',text:'casting all your worries on him, because he cares for you.',context:'This line appears in a passage urging humility and trust in God. The letter addresses Christian communities experiencing hardship and encourages them to remain steadfast.',meaning:'The invitation to hand worries to God is grounded in God’s care. It does not mean pretending that problems are small; it means not carrying anxiety as though we are abandoned.',application:'Name the concern that is weighing most heavily on you. Pray about it, take a reasonable next step and consider who could support you.'},
- {ref:'John 14:27',text:'Peace I leave with you. My peace I give to you; not as the world gives, give I to you. Don’t let your heart be troubled, neither let it be fearful.',context:'Jesus speaks these words to his disciples during his final teaching before his arrest. He is preparing them for his departure and promising the presence of the Holy Spirit.',meaning:'The peace Jesus offers is not dependent on everything going smoothly. It is rooted in his relationship with his followers and the assurance that they are not left alone.',application:'In a stressful moment, pause before reacting. Ask what it would look like to respond with the steadiness, truth and love that Jesus teaches.'},
- {ref:'Romans 8:28',text:'We know that all things work together for good for those who love God, to those who are called according to his purpose.',context:'Romans 8 speaks about life in the Spirit, suffering, hope and God’s enduring love. Paul acknowledges hardship rather than pretending that believers are spared from it.',meaning:'This verse expresses confidence that God is at work toward his good purpose. It does not say that every event is itself good, or that suffering should be minimised.',application:'When circumstances are painful or confusing, avoid forcing an immediate explanation. Seek support, remain open to God’s work and look for the next step that reflects love and faithfulness.'}
-];
-
-// The 12 original entries are retained as expanded study notes. The full WEBU
-// Scripture text is loaded separately so the app can draw from all 66 books.
 let verses = [];
+let allBibleRows = []; // Full WEBU data retained only for surrounding-passage context.
 const BIBLE_DATA_URLS = [
  'https://cdn.jsdelivr.net/gh/ringletech/webu-open-bible@main/json/complete-bible.json',
  'https://raw.githubusercontent.com/ringletech/webu-open-bible/main/json/complete-bible.json'
 ];
 const BIBLE_DATA_CACHE = 'flip-a-verse-bible-data-v1';
 
-function buildCuratedNoteMap(){
- const map = new Map();
- for(const note of curatedNotes){
-  const m = note.ref.match(/^(.*)\s+(\d+):(\d+)(?:[–-](\d+))?$/u);
-  if(!m) continue;
-  const book=m[1], chapter=Number(m[2]), first=Number(m[3]), last=Number(m[4]||m[3]);
-  for(let verse=first;verse<=last;verse++) map.set(`${book} ${chapter}:${verse}`,note);
- }
- return map;
-}
-const curatedNoteMap = buildCuratedNoteMap();
-function getCuratedNote(book,chapter,verse){
- const normalized=String(book||'').trim().replace(/^Psalms$/i,'Psalm');
- return curatedNoteMap.get(`${normalized} ${chapter}:${verse}`) || curatedNoteMap.get(`${book} ${chapter}:${verse}`) || null;
-}
-
-// Public-domain Bible commentary and openly licensed study notes are loaded only
-// when a reader opens an explanation. Each downloaded chapter is cached locally.
-const COMMENTARY_API = 'https://bible.helloao.org/api/c';
-const COMMENTARY_CACHE = 'fave-commentary-v2';
-const commentaryMemory = new Map();
-const COMMENTARY_SOURCES = [
- {id:'tyndale', name:'Tyndale Open Study Notes', role:'Modern study notes', license:'CC BY-SA 4.0'},
- {id:'john-gill', name:'John Gill Bible Commentary', role:'Historical exposition', license:'Public Domain Mark'},
- {id:'matthew-henry', name:'Matthew Henry Bible Commentary', role:'Devotional exposition', license:'Public Domain Mark'},
- {id:'jamieson-fausset-brown', name:'Jamieson-Fausset-Brown Bible Commentary', role:'Historical exposition', license:'Public Domain Mark'},
- {id:'adam-clarke', name:'Adam Clarke Bible Commentary', role:'Historical exposition', license:'Public Domain Mark'}
+// Verse-centric pilot: the first 50 references in the user's supplied popularity-ordered index.
+const TOP_50_REFERENCES = [
+  "Psalm 23:4",
+  "Psalm 23:5",
+  "Psalm 23:1",
+  "Psalm 23:6",
+  "Psalm 23:3",
+  "Psalm 23:2",
+  "Psalm 91:11",
+  "Jeremiah 29:11",
+  "Psalm 91:1",
+  "Psalm 91:4",
+  "Psalm 91:2",
+  "Psalm 91:12",
+  "Psalm 91:10",
+  "Psalm 91:7",
+  "Psalm 91:15",
+  "Psalm 91:16",
+  "Psalm 91:14",
+  "Psalm 91:9",
+  "Psalm 91:5",
+  "Psalm 91:3",
+  "Psalm 91:8",
+  "Psalm 91:13",
+  "Psalm 91:6",
+  "John 3:16",
+  "Isaiah 41:10",
+  "Romans 8:28",
+  "Romans 12:2",
+  "Philippians 4:6",
+  "Matthew 6:33",
+  "Philippians 4:7",
+  "Joshua 1:9",
+  "Ephesians 6:12",
+  "Philippians 4:13",
+  "Philippians 4:8",
+  "Isaiah 40:31",
+  "John 14:6",
+  "Psalm 121:8",
+  "Proverbs 3:5",
+  "Proverbs 3:6",
+  "Psalm 121:7",
+  "Psalm 121:2",
+  "Matthew 11:28",
+  "Psalm 121:1",
+  "Psalm 121:3",
+  "Psalm 121:4",
+  "Psalm 121:5",
+  "Psalm 121:6",
+  "1 Peter 5:7",
+  "2 Corinthians 5:17",
+  "Isaiah 54:17"
 ];
-
+const TARGET_VERSE_COUNT = 50;
+const PASTOR_DATA_URL = './pastor-interpretations.json';
+const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v25';
+let pastorData = null;
+let pastorInterpretations = [];
+let selectedPastors = new Set();
 const BOOK_API_IDS = {
  'genesis':'GEN','exodus':'EXO','leviticus':'LEV','numbers':'NUM','deuteronomy':'DEU',
  'joshua':'JOS','judges':'JDG','ruth':'RUT','1 samuel':'1SA','2 samuel':'2SA',
@@ -145,150 +193,104 @@ function getBookApiId(book){
  const key=String(book||'').trim().toLowerCase().replace(/\s+/g,' ');
  return BOOK_API_IDS[key] || (/^(?:[1-3])?[A-Z]{2,3}$/i.test(book) ? String(book).toUpperCase() : null);
 }
-function cleanCommentaryText(value){
- if(typeof value==='string'){
-  return value
-   .replace(/<br\s*\/?\s*>/gi,'\n')
-   .replace(/<[^>]*>/g,' ')
-   .replace(/&nbsp;/gi,' ')
-   .replace(/&amp;/gi,'&')
-   .replace(/&quot;/gi,'"')
-   .replace(/&#39;|&apos;/gi,"'")
-   .replace(/[ \t]+\n/g,'\n')
-   .replace(/\n{3,}/g,'\n\n')
-   .trim();
- }
- if(Array.isArray(value)) return value.map(cleanCommentaryText).filter(Boolean).join('\n\n');
- if(value && typeof value==='object'){
-  if(typeof value.text==='string') return cleanCommentaryText(value.text);
-  if(typeof value.content==='string'||Array.isArray(value.content)) return cleanCommentaryText(value.content);
- }
- return '';
+
+// Normalise common source spellings so WEBU book names match the curated reference index.
+function normaliseBookForSelection(book){
+ const key=String(book||'').trim().toLowerCase().replace(/\s+/g,' ');
+ if(key==='psalms')return 'psalm';
+ if(key==='song of songs')return 'song of solomon';
+ return key;
 }
-function extractCommentaryVerse(data, verseNumber){
- // The API's simplified chapter format stores each verse as a numbered item
- // whose content is a complete string. Keep that complete note intact.
- const items=data?.chapter?.content || data?.content || [];
- if(!Array.isArray(items)) return '';
- const item=items.find(entry => entry && entry.type==='verse' && Number(entry.number)===Number(verseNumber));
- if(!item) return '';
- return cleanCommentaryText(item.text ?? item.content ?? '');
-}
-async function fetchCommentaryChapter(source, bookId, chapterNumber){
- const url=`${COMMENTARY_API}/${source.id}/${bookId}/${chapterNumber}.simple.json`;
- if(commentaryMemory.has(url))return commentaryMemory.get(url);
- if('caches' in window){
-  try{
-   const cache=await caches.open(COMMENTARY_CACHE);
-   const cached=await cache.match(url);
-   if(cached){const data=await cached.json();commentaryMemory.set(url,data);return data;}
-  }catch(e){/* Continue to network. */}
+function normaliseBibleRows(data){
+ const rows=extractVerseRows(data);
+ const rowMap=new Map();
+ const all=[];
+ for(const row of rows){
+  if(!row||!row.book||!row.chapter||!row.verse||!row.text)continue;
+  const bookName=String(row.book).trim();
+  const chapterNumber=Number(row.chapter), verseNumber=Number(row.verse);
+  if(!Number.isInteger(chapterNumber)||!Number.isInteger(verseNumber))continue;
+  const bookId=getBookApiId(bookName);
+  const item={bookName,bookId,chapterNumber,verseNumber,text:String(row.text).trim(),ref:`${bookName} ${chapterNumber}:${verseNumber}`};
+  all.push(item);
+  rowMap.set(`${normaliseBookForSelection(bookName)}|${chapterNumber}|${verseNumber}`,item);
  }
- const response=await fetch(url,{mode:'cors'});
- if(!response.ok)throw new Error(`${source.name}: HTTP ${response.status}`);
- const copy=response.clone();
+ if(all.length<30000)throw new Error('The WEB Updated Bible data is incomplete.');
+ allBibleRows=all;
+ const selected=[];
+ const missing=[];
+ for(const ref of TOP_50_REFERENCES){
+  const m=String(ref).trim().match(/^(.*?)\s+(\d+):(\d+)$/u);
+  if(!m){missing.push(ref);continue;}
+  const requestedBook=normaliseBookForSelection(m[1]);
+  const chapterNumber=Number(m[2]), verseNumber=Number(m[3]);
+  const found=rowMap.get(`${requestedBook}|${chapterNumber}|${verseNumber}`);
+  if(!found){missing.push(ref);continue;}
+  selected.push({...found,ref});
+ }
+ if(missing.length)throw new Error(`Could not find ${missing.length} selected Bible references: ${missing.join(', ')}`);
+ if(selected.length!==TARGET_VERSE_COUNT)throw new Error(`Expected ${TARGET_VERSE_COUNT} verses, found ${selected.length}.`);
+ return selected;
+}
+
+async function loadPastorData(){
+ const response=await fetch(PASTOR_DATA_URL,{cache:'no-store'});
+ if(!response.ok)throw new Error(`Pastor interpretation data could not be loaded (${response.status}).`);
  const data=await response.json();
- if('caches' in window){try{const cache=await caches.open(COMMENTARY_CACHE);await cache.put(url,copy);}catch(e){/* In-memory use remains available. */}}
- commentaryMemory.set(url,data);
+ if(!data||!Array.isArray(data.pastors)||!Array.isArray(data.interpretations))throw new Error('Pastor data file has an unexpected format.');
+ const refsWithSources=new Set(data.interpretations.map(x=>x.ref));
+ const missing=TOP_50_REFERENCES.filter(ref=>!refsWithSources.has(ref));
+ if(missing.length)throw new Error('Pastor-source coverage is missing for: '+missing.join(', '));
+ pastorData=data;
+ pastorInterpretations=data.interpretations;
+ setupPastorMenu();
  return data;
 }
-function getSurroundingPassage(verse){
- const rows=verses.filter(x=>x.bookId===verse.bookId&&x.chapterNumber===verse.chapterNumber);
- const idx=rows.findIndex(x=>x.verseNumber===verse.verseNumber);
- if(idx<0) return '';
- const before=idx>0?rows[idx-1]:null;
- const after=idx<rows.length-1?rows[idx+1]:null;
- return [before,after].filter(Boolean).map(x=>`${x.ref} — ${x.text}`).join('\n\n');
+
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-function commentaryParagraphs(text){
- return cleanCommentaryText(text)
-  .replace(/\r/g,'\n')
-  .split(/\n\s*\n+/)
-  .map(p=>p.replace(/[ \t]+/g,' ').trim())
-  .filter(p=>p.length>35)
-  .filter(p=>!/^see also\b/i.test(p))
-  .filter(p=>!/^cross references?\b/i.test(p))
-  .filter(p=>!/^passages? for further study\b/i.test(p));
+
+function setupPastorMenu(){
+ const options=$('pastorOptions');
+ if(!options||!pastorData)return;
+ const names=pastorData.pastors.map(p=>p.name);
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(PASTOR_SELECTION_KEY)||'null')}catch(e){saved=null;}
+ const validSaved=Array.isArray(saved)?saved.filter(n=>names.includes(n)):null;
+ selectedPastors=new Set(validSaved&&validSaved.length?validSaved:names);
+ options.innerHTML='';
+ names.forEach(name=>{
+  const label=document.createElement('label');label.className='pastor-option';
+  const input=document.createElement('input');input.type='checkbox';input.value=name;input.checked=selectedPastors.has(name);
+  input.addEventListener('change',()=>{
+   if(input.checked)selectedPastors.add(name);else selectedPastors.delete(name);
+   savePastorSelection();updatePastorSelectionLabel();
+   if(mode==='interpretations')showPastorInterpretations();
+   else if(current>=0&&!verseHasSelectedPastor(verses[current]))chooseVerse();
+  });
+  const span=document.createElement('span');span.textContent=name;
+  label.append(input,span);options.appendChild(label);
+ });
+ $('selectAllPastors').addEventListener('click',()=>{
+  selectedPastors=new Set(names);options.querySelectorAll('input').forEach(input=>input.checked=true);
+  savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
+ });
+ $('clearPastors').addEventListener('click',()=>{
+  selectedPastors.clear();options.querySelectorAll('input').forEach(input=>input.checked=false);
+  savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
+ });
+ updatePastorSelectionLabel();
 }
-function countWords(text){
- return (String(text||'').match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length;
+function savePastorSelection(){try{localStorage.setItem(PASTOR_SELECTION_KEY,JSON.stringify([...selectedPastors]));}catch(e){}}
+function updatePastorSelectionLabel(){
+ const total=pastorData?.pastors?.length||0;
+ const el=$('pastorSelectionLabel');if(!el)return;
+ el.textContent=selectedPastors.size===total?'All pastors selected':`${selectedPastors.size} selected`;
 }
-function wholeParagraphSelection(paragraphs,targetWords){
- const chosen=[]; let total=0;
- for(const paragraph of paragraphs){
-  const count=countWords(paragraph);
-  if(!count) continue;
-  if(chosen.length===0){chosen.push(paragraph);total=count;continue;}
-  if(total+count>targetWords) break;
-  chosen.push(paragraph);total+=count;
- }
- return chosen.join('\n\n');
-}
-function pickContextFromResult(result,verse){
- if(result?.data){
-  const intro=cleanCommentaryText(result.data.chapter?.introduction || result.data.book?.introduction || '');
-  const paragraphs=commentaryParagraphs(intro);
-  if(paragraphs.length){
-   // Select complete contextual paragraphs; never cut a sentence or splice sources.
-   const shortParagraphs=paragraphs.filter(p=>countWords(p)<=115);
-   if(shortParagraphs.length) return wholeParagraphSelection(shortParagraphs,95);
-   return paragraphs[0];
-  }
- }
- const surrounding=getSurroundingPassage(verse);
- if(surrounding){
-  return `This verse sits within ${verse.bookName} ${verse.chapterNumber}. The verses immediately around it are included here so the passage can be read in its original flow.\n\n${surrounding}`;
- }
- return `This verse is part of ${verse.bookName} ${verse.chapterNumber}. Read the whole chapter to follow the argument and understand how this verse fits its setting.`;
-}
-function selectVerseCommentary(results,verse){
- const preference=['tyndale','matthew-henry','john-gill','jamieson-fausset-brown','adam-clarke'];
- const candidates=[];
- for(const id of preference){
-  const result=results.find(x=>x.source.id===id&&x.data);
-  if(!result) continue;
-  const note=extractCommentaryVerse(result.data,verse.verseNumber);
-  const paragraphs=commentaryParagraphs(note);
-  if(!paragraphs.length) continue;
-  const words=countWords(paragraphs.join(' '));
-  candidates.push({...result,note,paragraphs,words});
-  // Prefer modern Tyndale notes when present and reasonably sized.
-  if(id==='tyndale' && words<=320) return candidates[candidates.length-1];
- }
- if(!candidates.length) return null;
- // If Tyndale has no note, use the shortest complete verse-specific entry
- // from one source. Do not merge or sentence-slice different commentators.
- const suitable=candidates.filter(x=>x.words<=360);
- if(!suitable.length) return null;
- suitable.sort((a,b)=>a.words-b.words);
- return suitable[0];
-}
-function selectApplication(selected,meaningText){
- // Use a complete paragraph from the same commentator as the Meaning section.
- // Never assemble an application from fragments or a second commentator.
- const practical=/\b(should|must|ought|we are called|we are to|let us|learn|remember|practice|practise|pray|trust|believe|love|forgive|serve|obey|repent|seek|follow|be faithful|be patient|be humble|give thanks|encourage|warn|invites|calls|urges|apply|application)\b/i;
- const meaningParagraphs=new Set(String(meaningText||'').split(/\n\s*\n+/).map(p=>p.trim()));
- const paragraphs=selected.paragraphs.filter(p=>!meaningParagraphs.has(p.trim()));
- const candidates=paragraphs.filter(p=>practical.test(p)&&countWords(p)<=115);
- if(candidates.length) return candidates[candidates.length-1];
- // If the note has no explicit application paragraph, state that honestly.
- return 'This commentary explains the verse but does not provide a separate practical application.';
-}
-async function loadVerseStudy(verse){
- const bookId=verse.bookId||getBookApiId(verse.bookName);
- if(!bookId) throw new Error(`Book identifier not recognised: ${verse.bookName}`);
- const results=await Promise.all(COMMENTARY_SOURCES.map(async source=>{
-  try{return {source,data:await fetchCommentaryChapter(source,bookId,verse.chapterNumber)};}
-  catch(error){console.info(`Commentary unavailable: ${source.id}`,error);return {source,data:null,error};}
- }));
- const selected=selectVerseCommentary(results,verse);
- if(!selected){
-  throw new Error('No concise, verse-specific commentary is available for this passage in the selected sources.');
- }
- const context=pickContextFromResult(selected,verse);
- const meaning=wholeParagraphSelection(selected.paragraphs,190);
- const application=selectApplication(selected,meaning);
- return {context,meaning,application,sourceNames:selected.source.name};
+function verseHasSelectedPastor(verse){
+ if(!verse)return false;
+ return pastorInterpretations.some(item=>item.ref===verse.ref&&selectedPastors.has(item.pastor));
 }
 
 function extractVerseRows(data){
@@ -332,34 +334,6 @@ async function getCompleteBibleJSON(){
  throw lastError || new Error('The complete Bible could not be downloaded.');
 }
 
-function normaliseBibleRows(data){
- const rows=extractVerseRows(data);
- const result=[];
- for(const row of rows){
-  if(!row || !row.book || !row.chapter || !row.verse || !row.text) continue;
-  const bookName=String(row.book).trim();
-  const chapterNumber=Number(row.chapter);
-  const verseNumber=Number(row.verse);
-  if(!Number.isInteger(chapterNumber)||!Number.isInteger(verseNumber)) continue;
-  const ref=`${bookName} ${chapterNumber}:${verseNumber}`;
-  const note=getCuratedNote(bookName,chapterNumber,verseNumber);
-  const bookId=getBookApiId(bookName);
-  result.push({
-   ref,
-   bookName,
-   bookId,
-   chapterNumber,
-   verseNumber,
-   text:String(row.text).trim(),
-   context:note?.context||'',
-   meaning:note?.meaning||'',
-   application:note?.application||'',
-   hasExpandedNotes:Boolean(note)
-  });
- }
- if(result.length<30000) throw new Error('The Bible data did not contain the expected number of verses.');
- return result;
-}
 
 let current=-1, mode='verse', lastRightAt=-1, recent=[];
 const $=id=>document.getElementById(id);
@@ -372,80 +346,84 @@ function chooseVerse(){
  if(recent.length>Math.min(5,verses.length-1))recent.shift();
  showVerse();
 }
+function eligibleVerseIndexes(){
+ if(!selectedPastors.size)return [];
+ return verses.map((v,i)=>verseHasSelectedPastor(v)?i:-1).filter(i=>i>=0);
+}
+function chooseVerse(){
+ if(!verses.length)return;
+ const eligible=eligibleVerseIndexes();
+ if(!eligible.length){$('status').textContent='Select at least one pastor to browse verses with available interpretations.';return;}
+ let pool=eligible.filter(i=>i!==current&&!recent.includes(i));
+ if(!pool.length){recent=[];pool=eligible.filter(i=>i!==current);}
+ if(!pool.length)pool=eligible;
+ const n=pool[Math.floor(Math.random()*pool.length)];
+ current=n;recent.push(n);
+ if(recent.length>Math.min(5,eligible.length-1))recent.shift();
+ showVerse();
+}
 function showVerse(){
  if(!verses.length)return;
  if(current<0){chooseVerse();return;}
  mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;
- $('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');
- $('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';
+ $('interpretations').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');
+ $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
 }
-let explanationRequestId=0;
-async function showExplanation(){
+function showPastorInterpretations(){
  if(!verses.length)return;
  if(current<0){chooseVerse();return;}
- mode='explanation';const v=verses[current];
- const requestId=++explanationRequestId;
- $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');
- $('explainRef').textContent=v.ref;
- if(v.hasExpandedNotes){
-  $('contextText').textContent=v.context;
-  $('meaningText').textContent=v.meaning;
-  $('applicationText').textContent=v.application;
-  $('commentarySources').textContent='Original expanded study notes retained for this passage.';
-  $('status').textContent='Showing the original expanded study notes.';
-  return;
+ mode='interpretations';const v=verses[current];
+ $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('interpretations').classList.remove('hidden');
+ $('interpretationsRef').textContent=v.ref;
+ const list=$('pastorInterpretationList');
+ const matches=pastorInterpretations.filter(item=>item.ref===v.ref&&selectedPastors.has(item.pastor));
+ if(!selectedPastors.size){
+  list.innerHTML='<div class="no-pastors">Choose at least one pastor from the menu above to view interpretations.</div>';
+ }else if(!matches.length){
+  list.innerHTML='<div class="no-pastors">No indexed interpretation from your selected pastors is available for this verse. Select more pastors or tilt right for another verse.</div>';
+ }else{
+  list.innerHTML=matches.map(item=>{
+   const support=`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length?escapeHtml(item.supportingScriptures.join('; ')):'Not separately listed in the available source.'}</div>`;
+   const time=item.timestampSeconds!==null&&item.timestampSeconds!==undefined
+     ?`<div class="pastor-meta">Video timestamp: ${Math.floor(item.timestampSeconds/60)}:${String(item.timestampSeconds%60).padStart(2,'0')}</div>`
+     :'<div class="pastor-meta">No verified timestamp listed; open the source at its beginning.</div>';
+   const videoUrl=validHttpsUrl(item.sourceUrl);
+   const timestampedUrl=videoUrl&&item.timestampSeconds!==null&&item.timestampSeconds!==undefined?withTimestamp(videoUrl,item.timestampSeconds):videoUrl;
+   const pageUrl=item.sourcePage&&item.sourcePage!==item.sourceUrl?validHttpsUrl(item.sourcePage):'';
+   const link1=timestampedUrl?`<a href="${escapeHtml(timestampedUrl)}" target="_blank" rel="noopener noreferrer">Open sermon / teaching</a>`:'';
+   const link2=pageUrl?`<a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer">Sermon notes / transcript</a>`:'';
+   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}<div class="pastor-links">${link1}${link2}</div></article>`;
+  }).join('');
  }
- $('contextText').textContent='Loading the passage background and surrounding verses…';
- $('meaningText').textContent='Retrieving verse-specific commentary…';
- $('applicationText').textContent='Looking for practical observations in the commentaries…';
- $('commentarySources').textContent='A single verse-specific commentary is being loaded. Complete paragraphs are kept intact and saved on this device for later reading.';
- $('status').textContent='Loading detailed commentary for '+v.ref+'…';
- try{
-  const study=await loadVerseStudy(v);
-  if(requestId!==explanationRequestId||mode!=='explanation')return;
-  $('contextText').textContent=study.context;
-  $('meaningText').textContent=study.meaning;
-  $('applicationText').textContent=study.application;
-  $('commentarySources').textContent=`Commentary: ${study.sourceNames || 'available study sources'}. Scripture: World English Bible Updated.`;
-  $('status').textContent='Detailed commentary loaded for '+v.ref+'.';
- }catch(error){
-  console.error('Could not load commentary:',error);
-  if(requestId!==explanationRequestId||mode!=='explanation')return;
-  const unavailable=/No concise, verse-specific commentary/i.test(String(error?.message||''));
-  $('contextText').textContent=unavailable
-   ? `This verse is from ${v.bookName} ${v.chapterNumber}. A concise, verse-specific study note could not be verified in the available commentary sources.`
-   : 'The verse remains available, but its study note could not be loaded. Check your internet connection and try again.';
-  $('meaningText').textContent=unavailable
-   ? 'No reliable explanation is displayed for this selection. The app will not substitute unrelated commentary or stitched-together text.'
-   : 'The commentary service did not return a readable note. Please try again when connected.';
-  $('applicationText').textContent='No practical application is displayed when the source material does not support one clearly.';
-  $('commentarySources').textContent='Study notes are drawn from identified commentary sources and are cached after they are opened.';
-  $('status').textContent='Commentary not available for '+v.ref+'.';
- }
+ $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}.`;
+}
+function validHttpsUrl(value){
+ try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:'';}catch(e){return '';}
+}
+function withTimestamp(value,seconds){
+ try{const url=new URL(value);if(url.hostname.includes('youtube.com')||url.hostname==='youtu.be')url.searchParams.set('t',`${seconds}s`);return url.href;}catch(e){return value;}
 }
 
 async function initialiseBible(){
  try{
-  $('verseText').textContent='Loading the complete Bible…';
-  $('reference').textContent='Downloading 66 books · 31,098 verses';
-  const data=await getCompleteBibleJSON();
+  $('verseText').textContent='Loading the first 50 indexed Bible verses…';
+  $('reference').textContent='Loading Bible text and pastor sources';
+  const [data]=await Promise.all([getCompleteBibleJSON(),loadPastorData()]);
   verses=normaliseBibleRows(data);
-  $('status').textContent=`Complete WEBU Bible loaded: ${verses.length.toLocaleString()} verses. Detailed commentary loads when you open an explanation.`;
+  const missing=verses.filter(v=>!pastorInterpretations.some(item=>item.ref===v.ref));
+  if(missing.length)throw new Error('No pastor source record for: '+missing.map(v=>v.ref).join(', '));
+  $('status').textContent=`${verses.length} verses and ${pastorInterpretations.length} pastor-source records ready.`;
   chooseVerse();
  }catch(error){
-  // Keep the original 12 curated examples usable if the first full download cannot complete.
-  console.error('Could not load full Bible:',error);
-  verses=curatedNotes.map(v=>({...v,hasExpandedNotes:true}));
-  current=-1;recent=[];
-  $('verseText').textContent='The complete Bible could not be loaded.';
-  $('reference').textContent='Connect to the internet and reopen the app. Showing sample passages for now.';
-  $('status').textContent='The full Bible is unavailable until the Scripture data downloads successfully.';
-  const notice=document.createElement('div');notice.className='data-notice';notice.textContent='The complete Bible has not downloaded yet. Connect to the internet and refresh to load all 31,098 verses. The original expanded sample passages remain available for now.';
+  console.error('Flip A Verse could not initialise:',error);
+  $('verseText').textContent='The verse library could not be loaded.';
+  $('reference').textContent='Connect to the internet and reopen the app. The Bible text and pastor source list must load first.';
+  $('status').textContent='The verse library or pastor source file is unavailable.';
+  const notice=document.createElement('div');notice.className='data-notice';notice.textContent='The first 50 verse collection could not load. Please check your connection and try again.';
   const footer=document.querySelector('.footer');if(footer&&!document.querySelector('.data-notice'))footer.parentNode.insertBefore(notice,footer);
-  chooseVerse();
  }
 }
-function leftAction(){showExplanation();}
+function leftAction(){showPastorInterpretations();}
 function rightAction(){chooseVerse();}
 // Tilt sensitivity is intentionally conservative so ordinary hand movement does not
 // change the screen. These values can be tuned later if different phones need it.
@@ -470,7 +448,7 @@ function handleOrientation(e){
    baseGamma=average(calibrationSamples.slice(-8));
    gammaSamples=[];
    setSensor(true,'Tilt active');
-   $('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';
+   $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
   }
   return;
  }
@@ -495,7 +473,7 @@ function handleOrientation(e){
  if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
  if(now-candidateSince<TILT_HOLD_MS)return;
 
- // Positive gamma is a right tilt (new verse); negative gamma is a left tilt (explanation).
+ // Positive gamma is a right tilt (new verse); negative gamma is a left tilt (pastor interpretations).
  if(direction===1)rightAction();
  else leftAction();
  lastAction=now;
@@ -528,7 +506,7 @@ async function enableTilt(fromUserGesture=false){
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
   setSensor(true,'Calibrating tilt…');
-  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a new verse; tilt left for an explanation.';
+  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a new verse; tilt left for selected pastors’ interpretations.';
   return true;
  }catch(err){
   setSensor(false,'Motion access needs a tap');

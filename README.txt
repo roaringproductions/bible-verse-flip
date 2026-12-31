@@ -1,9 +1,16 @@
-Flip A Verse — Version 22
+Flip A Verse – Pastor Interpretations v25
 
-This update fixes the commentary display. It retains the complete WEB Updated Bible, the original 12 curated Context / Meaning / Application notes, the app design, tilt mapping, and sensitivity.
+Contents:
+- index.html: application
+- pastor-interpretations.json: first 50 verse references and attributed pastor teaching summaries
+- manifest.webmanifest and service-worker.js: installable PWA/offline support
+- PNG icons
 
-For other verses, the app retrieves a verse-specific note from one commentary source at a time. It keeps complete paragraphs and does not splice sentences or combine fragments from different commentators. Context uses the same selected source's chapter/book introduction where available. Application is shown only when the same note contains a distinct practical paragraph; otherwise the app says that no separate application is supplied. If no concise verse-specific note is available, the app says so rather than displaying unrelated text.
+Deploy every file in this folder to the ROOT of the existing GitHub repository. Do not put them in a nested folder.
 
-Files: index.html, manifest.webmanifest, service-worker.js, icon-192.png, icon-512.png, apple-touch-icon.png.
+App behaviour:
+- Tilt right: next verse from the supplied top-50 list.
+- Tilt left: source-linked summaries from selected pastors.
+- Pastor menu: multi-select; default is all pastors. The verse picker only chooses verses with at least one interpretation from the selected pastor(s).
 
-To update GitHub Pages, upload these six files to the repository root, replacing the existing files, then commit the changes.
+Editorial note: interpretations are concise summaries of the linked pastor teaching, not verbatim quotations or AI-generated theological conclusions. Source timestamps appear only when verified; otherwise the source opens at its beginning. Supporting passages are listed only when specified in the source record.

@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "collectionTitle": "Flip A Verse – Pastor Interpretations: First 50 Verses",
+  "selectionNote": "The 50 references follow the first 50 entries in the user-supplied verse index. This is a curated popularity-based index, not a verified global ranking of interpreted verses.",
+  "editorialNote": "Each entry is a concise faithful summary of a named pastor’s teaching on the stated passage, not a verbatim quotation and not a new theological interpretation. Source links are provided. A timestamp is shown only when it was verified; otherwise the source opens at its default position. Supporting Scriptures are listed only when identified in the source record.",
+  "pastors": [
+    {
+      "name": "Adrian Rogers",
+      "ministry": "Love Worth Finding Ministries"
+    },
+    {
+      "name": "Alistair Begg",
+      "ministry": "Truth For Life"
+    },
+    {
+      "name": "Andrew M. Davis",
+      "ministry": "Two Journeys / First Baptist Church Durham"
+    },
+    {
+      "name": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship"
+    },
+    {
+      "name": "Chad Wagner",
+      "ministry": "PastorWagner.com"
+    },
+    {
+      "name": "Chris Chia",
+      "ministry": "Adam Road Presbyterian Church"
+    },
+    {
+      "name": "Daryl Black",
+      "ministry": "Grace Family Church"
+    },
+    {
+      "name": "David Guzik",
+      "ministry": "Enduring Word"
+    },
+    {
+      "name": "David Jeremiah",
+      "ministry": "Turning Point Ministries"
+    },
+    {
+      "name": "Gary Hamrick",
+      "ministry": "Cornerstone Chapel"
+    },
+    {
+      "name": "Jason Lim",
+      "ministry": "Gospel Light Christian Church"
+    },
+    {
+      "name": "John Miller",
+      "ministry": "Revival Christian Fellowship"
+    },
+    {
+      "name": "Mike Fabarez",
+      "ministry": "Focal Point Ministries / Ask Pastor Mike"
+    },
+    {
+      "name": "Paul Johnson",
+      "ministry": "Grace Baptist Church of Comox Valley"
+    },
+    {
+      "name": "Richard Owen",
+      "ministry": "Midway Bible Baptist Church"
+    },
+    {
+      "name": "Sabrina Low",
+      "ministry": "Cornerstone Community Church Singapore"
+    },
+    {
+      "name": "Steve Garcia",
+      "ministry": "Star Rising Church"
+    },
+    {
+      "name": "William Philip",
+      "ministry": "Tron Church"
+    }
+  ],
+  "interpretations": [
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "I Shall Not Want For Courage",
+      "passageDiscussed": "Psalm 23:4",
+      "summary": "Miller treats the valley as a real part of the believer’s journey, not a sign that the Shepherd has abandoned the sheep. His emphasis is on the Shepherd’s presence in danger: the rod and staff represent the protection and guidance that give courage while the person walks through the valley.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/i-shall-not-want-for-courage/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:5",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "I Shall Not Want For Provision",
+      "passageDiscussed": "Psalm 23:5",
+      "summary": "Miller focuses on God’s provision in the presence of opposition. The table is prepared even while enemies are present; the anointing and overflowing cup picture generous care. The sermon’s emphasis is not that conflict disappears, but that the Shepherd remains able to provide for His people.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/i-shall-not-want-for-provision/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:1",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "The Lord Is My Shepherd",
+      "passageDiscussed": "Psalm 23:1",
+      "summary": "Miller opens the series by focusing on the personal confession that the Lord is the shepherd. The opening line sets the direction for the whole psalm: the speaker’s confidence rests on the Shepherd’s care, leadership and provision rather than on self-sufficiency.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/the-lord-is-my-shepherd/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:6",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "I Shall Not Want For Eternity",
+      "passageDiscussed": "Psalm 23:6",
+      "summary": "Miller treats the closing verse as the psalm’s assurance that God’s goodness and mercy accompany the believer through life and that the relationship with the Lord reaches beyond the present. The message draws the reader’s attention from daily provision to lasting fellowship with God.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/i-shall-not-want-for-eternity/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:3",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "I Shall Not Want For Restoration",
+      "passageDiscussed": "Psalm 23:3",
+      "summary": "Miller focuses on the Shepherd’s restoring work and His leading of the sheep in right paths. The verse joins inward renewal with outward direction: God restores the person and leads that person in a way consistent with His name and character.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/i-shall-not-want-for-restoration/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:2",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "I Shall Not Want For Rest",
+      "passageDiscussed": "Psalm 23:2",
+      "summary": "Miller explains the green pastures and still waters as images of the rest provided by the Good Shepherd. The emphasis is on being led into rest rather than trying to secure it through constant striving; the shepherd knows what the sheep need and guides them there.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.revival.tv/sermons/i-shall-not-want/i-shall-not-want-for-rest/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:11",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:11–12",
+      "summary": "Rudge discusses the promise of angelic assistance in the context of God’s protection. He also notes that Satan later quoted this passage when tempting Jesus, showing why the verse must be read within the whole counsel of Scripture rather than used as a careless guarantee.",
+      "supportingScriptures": [
+        "Matthew 4:5–7",
+        "Luke 4:9–12"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 900,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Jeremiah 29:11",
+      "pastor": "Mike Fabarez",
+      "ministry": "Focal Point Ministries / Ask Pastor Mike",
+      "sermonTitle": "Does Jeremiah 29:11 Really Apply to You? (Biblical Context Explained)",
+      "passageDiscussed": "Jeremiah 29:11 and its surrounding exile context",
+      "summary": "Fabarez places the promise in its original setting: Jeremiah is writing to Judah’s exiles in Babylon. The words address a people facing a long period away from home, so the promised future and hope must be read in that corporate, historical context rather than treated as a guarantee of immediate personal success.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.oneplace.com/ministries/ask-pastor-mike/listen/does-jeremiah-2911-really-apply-to-you-biblical-context-explained-1275755.html",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Radio teaching / programme page"
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:1–2",
+      "summary": "Rudge introduces the psalm’s picture of God as refuge and fortress. He distinguishes the titles Most High and Almighty and presents the “secret place” as a life of dwelling in God’s presence, not merely reaching for protection in a crisis.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 450,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:4",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:3–4",
+      "summary": "Rudge turns to the image of God covering His people like a bird sheltering its young. He connects the picture of covering with God’s faithfulness as shield and stronghold, presenting protection as rooted in who God is.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 1200,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:2",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:1–2",
+      "summary": "Rudge highlights the personal language of trust: the psalmist does not speak only about God but calls Him “my” refuge and fortress. He presents dwelling in God’s presence as a settled relationship of trust developed before trouble arrives.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 720,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:12",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:11–12",
+      "summary": "Rudge treats angelic help as part of the psalm’s description of God’s care, while warning against taking the words out of context. The sermon connects the passage with the temptation of Jesus, where the promise was quoted in a distorted way.",
+      "supportingScriptures": [
+        "Matthew 4:5–7",
+        "Luke 4:9–12"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 900,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:10",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:9–10",
+      "summary": "Rudge explains the promise of protection in light of God’s sovereignty and the believer’s trust. The sermon does not turn the psalm into a claim that Christians never face earthly hardship; it keeps the promise within the larger biblical picture of God’s keeping care.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 600,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:7",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:7–8",
+      "summary": "Rudge addresses the language of danger surrounding the faithful person and the confidence that God remains protector. He places the verse beside the psalm’s wider call to trust God’s justice and righteousness rather than be ruled by fear.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 1620,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:15",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:14–16",
+      "summary": "Rudge presents the closing promises as God’s response to those who love Him and know His name: deliverance, answered prayer, His presence in trouble and salvation. The emphasis is on God being with His people even in distress, not on the absence of every difficulty.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 1500,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:16",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:14–16",
+      "summary": "Rudge places the final promise of salvation within the psalm’s closing assurances. God’s deliverance and presence extend beyond immediate danger; the sermon links the ending to the security of belonging to God.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 1500,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:14",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:14–16",
+      "summary": "Rudge explains the closing section as promises addressed to those who love God and acknowledge His name. The focus is relational: deliverance is connected to knowing and trusting the Lord, who promises to be present when trouble comes.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 1500,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:9",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:9–10",
+      "summary": "Rudge identifies the condition stated in this verse: making the Lord one’s dwelling place. He describes this as moving beyond intellectual agreement to personal trust and an abiding relationship with God.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 300,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:5",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:5–6",
+      "summary": "Rudge addresses the fears of night and day as a picture of dangers that can come at any time. His emphasis is that confidence in God’s protection displaces fear; the believer is not asked to pretend threats do not exist.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 1440,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:3",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:3–4",
+      "summary": "Rudge explains the snare and pestilence as images of threats that may be hidden or beyond a person’s control. The sermon directs attention to God’s ability to deliver from dangers both seen and unseen.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 900,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:8",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:7–8",
+      "summary": "Rudge considers the psalm’s language about seeing the outcome of wickedness. He connects it with God’s justice and encourages confidence that evil does not have the final word, even when it appears powerful for a time.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 1620,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:13",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 2",
+      "passageDiscussed": "Psalm 91:13",
+      "summary": "Rudge treats the lion and serpent as images of spiritual opposition and danger. His teaching connects the believer’s authority and victory with belonging to Christ, rather than with personal bravado or confidence in one’s own strength.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=WO-nrAberAA",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-2-psalm-919-16/",
+      "timestampSeconds": 1200,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 91:6",
+      "pastor": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship",
+      "sermonTitle": "My Refuge and My Fortress: Part 1",
+      "passageDiscussed": "Psalm 91:5–6",
+      "summary": "Rudge continues the section on threats in both day and night. He presents the psalm as an invitation to replace fear with confidence in God’s care, while keeping the wider message of trust and dependence at the centre.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.youtube.com/watch?v=DMVdCHTOF6o",
+      "sourcePage": "https://truthgracefellowship.com/resource/my-refuge-and-my-fortress-part-1-psalm-911-8/",
+      "timestampSeconds": 1440,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "John 3:16",
+      "pastor": "David Jeremiah",
+      "ministry": "Turning Point Ministries",
+      "sermonTitle": "John 3:16 – The Love of God",
+      "passageDiscussed": "John 3:16",
+      "summary": "Jeremiah breaks the verse into its central claims: the extent of God’s love, the gift of His Son, the invitation to believe and the promise of eternal life. His teaching emphasises that the verse describes both the generosity of God’s love and the response of faith.",
+      "supportingScriptures": [
+        "John 3:14–18"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=ytgHJAwWCKg",
+      "sourcePage": null,
+      "timestampSeconds": 584,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Isaiah 41:10",
+      "pastor": "Alistair Begg",
+      "ministry": "Truth For Life",
+      "sermonTitle": "So Do Not Fear…",
+      "passageDiscussed": "Isaiah 41:8–14",
+      "summary": "Begg reads the command not to fear in the setting of Isaiah’s challenge to idols. False gods cannot carry or rescue their worshippers; the living God reassures His people that He is with them, strengthens them and upholds them. The promise rests on God’s identity and presence.",
+      "supportingScriptures": [
+        "Isaiah 41:7–14"
+      ],
+      "sourceUrl": "https://www.truthforlife.org/resources/sermon/so-do-not-fear/video/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Romans 8:28",
+      "pastor": "Gary Hamrick",
+      "ministry": "Cornerstone Chapel",
+      "sermonTitle": "All Things Work Together for Good",
+      "passageDiscussed": "Romans 8:28",
+      "summary": "Hamrick cautions against treating the verse as a promise that every event will produce the outcome a person wants. He directs attention to the larger picture and to God’s purpose for those who love Him and are called according to His purpose.",
+      "supportingScriptures": [
+        "Romans 8:18–30"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=lglb8Z8MitA",
+      "sourcePage": null,
+      "timestampSeconds": 834,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Romans 12:2",
+      "pastor": "Jason Lim",
+      "ministry": "Gospel Light Christian Church",
+      "sermonTitle": "Discerning God’s Will",
+      "passageDiscussed": "Romans 12:1–2",
+      "summary": "Lim explains that discernment grows from a renewed mind shaped by God’s Word. Rather than seeking a special sign for every decision, Christians are to be formed by Scripture so that they can respond wisely and biblically in both major and ordinary matters.",
+      "supportingScriptures": [
+        "Romans 12:1–2"
+      ],
+      "sourceUrl": "https://gospellight.sg/sermons/discerning-gods-will/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Philippians 4:6",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "How to Have the Peace of God (2008)",
+      "passageDiscussed": "Philippians 4:4–7",
+      "summary": "Miller teaches this instruction in the context of Paul’s counsel about rejoicing, gentleness and prayer. The verse directs believers to bring their requests to God with thanksgiving; prayer is presented as the response to anxiety, not as a claim that real concerns do not exist.",
+      "supportingScriptures": [
+        "Philippians 4:4–7"
+      ],
+      "sourceUrl": "https://www.revival.tv/sermons/philippians-2008/how-to-have-the-peace-of-god-2008/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Matthew 6:33",
+      "pastor": "Adrian Rogers",
+      "ministry": "Love Worth Finding Ministries",
+      "sermonTitle": "Teaching on Matthew 6:33",
+      "passageDiscussed": "Matthew 6:25–34",
+      "summary": "Rogers addresses Jesus’ teaching about priorities and worry. Seeking God’s kingdom and righteousness comes before being consumed by material needs; Jesus calls His hearers to place the Father’s rule first and trust Him with what they need.",
+      "supportingScriptures": [
+        "Matthew 6:25–34"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=udb8cpM4mWA",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Philippians 4:7",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "How to Have the Peace of God (2008)",
+      "passageDiscussed": "Philippians 4:4–7",
+      "summary": "Miller presents God’s peace as the result described after prayer and thanksgiving in the surrounding verses. It is not dependent on a person understanding or controlling every circumstance; Paul pictures it as guarding the believer’s heart and mind in Christ.",
+      "supportingScriptures": [
+        "Philippians 4:4–7"
+      ],
+      "sourceUrl": "https://www.revival.tv/sermons/philippians-2008/how-to-have-the-peace-of-god-2008/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Joshua 1:9",
+      "pastor": "John Miller",
+      "ministry": "Revival Christian Fellowship",
+      "sermonTitle": "Be Strong And Fear Not",
+      "passageDiscussed": "Joshua 1:1–9",
+      "summary": "Miller teaches Joshua 1:1–9 as a charge to a new leader facing a demanding assignment. The command to be strong and courageous is grounded in God’s presence and in the instruction to remain attentive to God’s Word, not in Joshua’s personality or self-confidence.",
+      "supportingScriptures": [
+        "Joshua 1:1–9"
+      ],
+      "sourceUrl": "https://www.revival.tv/sermons/joshua/strong-fear/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Ephesians 6:12",
+      "pastor": "Sabrina Low",
+      "ministry": "Cornerstone Community Church Singapore",
+      "sermonTitle": "Dressed for Warfare (Part 1)",
+      "passageDiscussed": "Ephesians 6:10–18",
+      "summary": "Low frames the Christian struggle as spiritual rather than a battle against people. The passage identifies spiritual powers behind the conflict and introduces the need to stand equipped with the armour of God, rather than treating human opponents as the true enemy.",
+      "supportingScriptures": [
+        "Ephesians 6:10–18"
+      ],
+      "sourceUrl": "https://www.cscc.org.sg/sermon/dressed-for-warfare-part-1/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Philippians 4:13",
+      "pastor": "Richard Owen",
+      "ministry": "Midway Bible Baptist Church",
+      "sermonTitle": "I Can Do All Things",
+      "passageDiscussed": "Philippians 4:10–13",
+      "summary": "Owen reads the verse with Paul’s statements in verses 11–12 about having plenty and experiencing need. The strength Christ provides is the strength to remain faithful and content in changing circumstances, not a promise that every ambition or desired achievement will succeed.",
+      "supportingScriptures": [
+        "Philippians 4:11–12"
+      ],
+      "sourceUrl": "https://www.sermonaudio.com/sermons/2323164154795",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Philippians 4:8",
+      "pastor": "Paul Johnson",
+      "ministry": "Grace Baptist Church of Comox Valley",
+      "sermonTitle": "Think on These Things, Part 2",
+      "passageDiscussed": "Philippians 4:8",
+      "summary": "Johnson’s sermon addresses Paul’s instruction about the things believers are to dwell on. The passage calls for disciplined attention to what is true, honourable, just, pure, lovely and commendable; it is a positive direction for the mind, not merely a warning against bad thoughts.",
+      "supportingScriptures": [
+        "Philippians 4:8–9"
+      ],
+      "sourceUrl": "https://sermons.gbccv.org/?sermon_id=2282",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Isaiah 40:31",
+      "pastor": "Adrian Rogers",
+      "ministry": "Love Worth Finding Ministries",
+      "sermonTitle": "How to Handle Stress",
+      "passageDiscussed": "Isaiah 40:28–31",
+      "summary": "Rogers teaches the promise of renewed strength within Isaiah’s contrast between human weariness and the everlasting God. Waiting on the Lord is active reliance and hope in Him; the eagle, running and walking images describe renewed endurance for the journey.",
+      "supportingScriptures": [
+        "Isaiah 40:28–31"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=GAlDwQf4RJA",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "John 14:6",
+      "pastor": "Daryl Black",
+      "ministry": "Grace Family Church",
+      "sermonTitle": "Jesus Is the Way, the Truth and the Life",
+      "passageDiscussed": "John 14:1–14",
+      "summary": "Black focuses on Jesus’ direct claim about His identity and the way to the Father. The verse presents Jesus not simply as one guide among many, but as the way, truth and life; the surrounding conversation is Jesus preparing His disciples for His departure.",
+      "supportingScriptures": [
+        "John 14:1–14"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=FDoYHTvcdMo",
+      "sourcePage": null,
+      "timestampSeconds": 75,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:8",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:1–8",
+      "summary": "Philip expounds Psalm 121 as a song of pilgrimage and presents the Lord as the keeper of His people. The closing line gathers the psalm’s repeated assurance: God watches over the whole course of life, including going out and coming in, now and forever.",
+      "supportingScriptures": [
+        "Psalm 121:1–8"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Proverbs 3:5",
+      "pastor": "Chad Wagner",
+      "ministry": "PastorWagner.com",
+      "sermonTitle": "Proverbs 3:5 (Mini Sermon)",
+      "passageDiscussed": "Proverbs 3:5",
+      "summary": "Wagner contrasts wholehearted trust in God with reliance on one’s own limited understanding. He describes the heart as involving thought, intention and emotion, so trust is not merely a feeling; it involves the whole person placing confidence in God’s wisdom.",
+      "supportingScriptures": [
+        "Proverbs 15:13",
+        "Hebrews 4:12"
+      ],
+      "sourceUrl": "https://pastorwagner.com/sermons/proverbs-mini-sermon-3-5/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Proverbs 3:6",
+      "pastor": "Andrew M. Davis",
+      "ministry": "Two Journeys / First Baptist Church Durham",
+      "sermonTitle": "God’s Conditional Promise for a Straight Journey",
+      "passageDiscussed": "Proverbs 3:5–6",
+      "summary": "Davis treats the verse as the continuation of the call to trust God: acknowledge Him in every area of life, not only in religious activity or major decisions. The promise of straight paths is tied to a life directed by God rather than self-rule.",
+      "supportingScriptures": [
+        "Proverbs 3:5–6"
+      ],
+      "sourceUrl": "https://twojourneys.org/sermons/series/proverbs/gods-conditional-promise-for-a-straight-journey/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:7",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:1–8",
+      "summary": "Philip presents the Lord as the keeper of the pilgrim throughout the journey. The assurance that God keeps His people from evil is part of the psalm’s repeated language of guarding and preserving; it does not mean the journey contains no hardship.",
+      "supportingScriptures": [
+        "Psalm 121:1–8"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:2",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:1–8",
+      "summary": "Philip keeps the psalm’s answer in view: help comes from the Lord, the Maker of heaven and earth. The source of help is not the hills themselves or human strength, but the Creator whose power is greater than the traveller’s dangers.",
+      "supportingScriptures": [
+        "Psalm 121:1–8"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Matthew 11:28",
+      "pastor": "Chris Chia",
+      "ministry": "Adam Road Presbyterian Church",
+      "sermonTitle": "All In To Rest in Jesus",
+      "passageDiscussed": "Matthew 11:28–30",
+      "summary": "Chia’s sermon treats Jesus’ invitation as the call of a gracious Lord to weary and burdened people. The surrounding verses continue with Jesus’ yoke and the invitation to learn from Him, so the rest offered is found in coming to Christ and learning His way.",
+      "supportingScriptures": [
+        "Matthew 11:28–30"
+      ],
+      "sourceUrl": "https://arpc.sg/all-in-to-rest-in-jesus/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:1",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:1–2",
+      "summary": "Philip introduces the psalm as a song for pilgrims and focuses on the question, “Where does my help come from?” The question is not left with the hills or the traveller’s own ability; the following verse answers by directing attention to the Lord, Creator of heaven and earth.",
+      "supportingScriptures": [
+        "Psalm 121:1–2"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:3",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:3–4",
+      "summary": "Philip expounds the Lord as the keeper who does not allow the pilgrim’s foot to slip and who does not sleep. The imagery reassures the traveller that God’s care is attentive and continuous, unlike human watchfulness which is limited by fatigue.",
+      "supportingScriptures": [
+        "Psalm 121:3–4"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:4",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:3–4",
+      "summary": "Philip emphasises that the keeper of Israel neither slumbers nor sleeps. The psalm grounds the traveller’s confidence in God’s constant vigilance; the Lord’s care does not lapse when the person is asleep, travelling or unable to see what lies ahead.",
+      "supportingScriptures": [
+        "Psalm 121:3–4"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:5",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:5–6",
+      "summary": "Philip explains the Lord as the keeper who stands close to His people. The image of shade at the right hand conveys protection and nearness, continuing the psalm’s emphasis that the pilgrim is not left to face the journey alone.",
+      "supportingScriptures": [
+        "Psalm 121:5–6"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 121:6",
+      "pastor": "William Philip",
+      "ministry": "Tron Church",
+      "sermonTitle": "Where Does Your Help Come From?",
+      "passageDiscussed": "Psalm 121:5–6",
+      "summary": "Philip treats the sun by day and moon by night as a comprehensive picture of danger through every part of the day. The Lord’s keeping is not limited to one circumstance or hour; His protection is continuous throughout the pilgrim’s journey.",
+      "supportingScriptures": [
+        "Psalm 121:5–6"
+      ],
+      "sourceUrl": "https://sermons.tron.church/sermons/46488/where-does-your-help-come-from/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "1 Peter 5:7",
+      "pastor": "Alistair Begg",
+      "ministry": "Truth For Life",
+      "sermonTitle": "Casting All Your Cares",
+      "passageDiscussed": "1 Peter 5:6–7",
+      "summary": "Begg explains that Peter does not tell believers to deny anxiety, ignore it or run from it. The instruction is to cast their cares on God because He cares for them. Begg connects this with the preceding call to humility and with the pressures faced by the letter’s first readers.",
+      "supportingScriptures": [
+        "1 Peter 5:6–7"
+      ],
+      "sourceUrl": "https://www.truthforlife.org/resources/sermon/casting-all-your-cares/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "2 Corinthians 5:17",
+      "pastor": "David Guzik",
+      "ministry": "Enduring Word",
+      "sermonTitle": "The New You – 2 Corinthians 5:17",
+      "passageDiscussed": "2 Corinthians 5:16–21",
+      "summary": "Guzik expounds the verse directly and places it in Paul’s wider teaching about reconciliation through Christ. The “new creation” language describes a real change in identity and relationship with God; a person in Christ is not defined only by the old life.",
+      "supportingScriptures": [
+        "2 Corinthians 5:16–21"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=CVbpj6C_bVM",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Isaiah 54:17",
+      "pastor": "Steve Garcia",
+      "ministry": "Star Rising Church",
+      "sermonTitle": "Weapons Against You Can’t Win – Isaiah 54:17",
+      "passageDiscussed": "Isaiah 54:11–17",
+      "summary": "Garcia applies the promise to opposition, accusation and criticism faced by believers. His teaching emphasises that opposition may be formed, but it cannot ultimately overturn God’s purpose for His people; the sermon connects confidence with standing in Christ rather than retaliating in fear.",
+      "supportingScriptures": [
+        "Isaiah 54:11–17"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=-5my790t6N8",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Sermon / teaching"
+    }
+  ]
+}

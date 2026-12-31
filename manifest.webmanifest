@@ -2,7 +2,7 @@
   "id": "https://len2812.github.io/bible-verse-flip/",
   "name": "Flip A Verse",
   "short_name": "Flip A Verse",
-  "description": "A new verse. A deeper understanding. Tilt right for a new verse; tilt left for an explanation.",
+  "description": "A new verse. A deeper understanding. Tilt right for a new Bible verse; tilt left for separately attributed pastor interpretations.",
   "start_url": "https://len2812.github.io/bible-verse-flip/",
   "scope": "https://len2812.github.io/bible-verse-flip/",
   "display": "standalone",

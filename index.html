@@ -170,7 +170,7 @@ const TOP_50_REFERENCES = [
 ];
 const TARGET_VERSE_COUNT = 50;
 const PASTOR_DATA_URL = './pastor-interpretations.json';
-const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v25';
+const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v26';
 let pastorData = null;
 let pastorInterpretations = [];
 let selectedPastors = new Set();
@@ -376,7 +376,7 @@ function showPastorInterpretations(){
  $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('interpretations').classList.remove('hidden');
  $('interpretationsRef').textContent=v.ref;
  const list=$('pastorInterpretationList');
- const matches=pastorInterpretations.filter(item=>item.ref===v.ref&&selectedPastors.has(item.pastor));
+ const matches=pastorInterpretations.filter(item=>item.ref===v.ref&&selectedPastors.has(item.pastor)).sort((a,b)=>a.pastor.localeCompare(b.pastor)||String(a.sermonTitle||'').localeCompare(String(b.sermonTitle||'')));
  if(!selectedPastors.size){
   list.innerHTML='<div class="no-pastors">Choose at least one pastor from the menu above to view interpretations.</div>';
  }else if(!matches.length){
@@ -390,9 +390,12 @@ function showPastorInterpretations(){
    const videoUrl=validHttpsUrl(item.sourceUrl);
    const timestampedUrl=videoUrl&&item.timestampSeconds!==null&&item.timestampSeconds!==undefined?withTimestamp(videoUrl,item.timestampSeconds):videoUrl;
    const pageUrl=item.sourcePage&&item.sourcePage!==item.sourceUrl?validHttpsUrl(item.sourcePage):'';
-   const link1=timestampedUrl?`<a href="${escapeHtml(timestampedUrl)}" target="_blank" rel="noopener noreferrer">Open sermon / teaching</a>`:'';
+   const linkLabel=(item.sourceKind||'').includes('Walk with Mentors')?'Open source page and clip details':'Open sermon / teaching';
+   const link1=timestampedUrl?`<a href="${escapeHtml(timestampedUrl)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`:'';
    const link2=pageUrl?`<a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer">Sermon notes / transcript</a>`:'';
-   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}<div class="pastor-links">${link1}${link2}</div></article>`;
+   const sourceNote=item.sourceNote?`<div class="pastor-meta">${escapeHtml(item.sourceNote)}</div>`:'';
+   const sourceKind=item.sourceKind?`<div class="pastor-meta">Source type: ${escapeHtml(item.sourceKind)}</div>`:'';
+   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}${sourceKind}${sourceNote}<div class="pastor-links">${link1}${link2}</div></article>`;
   }).join('');
  }
  $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}.`;
@@ -427,59 +430,80 @@ function leftAction(){showPastorInterpretations();}
 function rightAction(){chooseVerse();}
 // Tilt sensitivity is intentionally conservative so ordinary hand movement does not
 // change the screen. These values can be tuned later if different phones need it.
-const TILT_TRIGGER_DEG = 22;       // Require a deliberate tilt of about 22 degrees.
-const TILT_RETURN_DEG = 8;         // Centre zone used to re-arm the next flip.
-const TILT_HOLD_MS = 140;          // The tilt must be held briefly before it counts.
-const RETURN_HOLD_MS = 280;        // Return near centre briefly before another action.
-const ACTION_COOLDOWN_MS = 650;    // Stops rapid repeated triggers.
-const FILTER_SAMPLES = 5;          // Smooth small sensor fluctuations.
+const TILT_TRIGGER_DEG = 22;       // Restore the deliberate threshold that worked in the earlier build.
+const TILT_RETURN_DEG = 8;         // Re-arm only after returning close to neutral.
+const TILT_HOLD_MS = 160;          // Require a purposeful, sustained movement.
+const RETURN_HOLD_MS = 320;        // Stay near neutral briefly before another action.
+const ACTION_COOLDOWN_MS = 700;    // Avoid duplicate triggers.
+const FILTER_SAMPLES = 7;          // Median filter smooths sensor noise.
+const CALIBRATION_SAMPLES = 16;    // Calibrate only after enough readings.
+const CALIBRATION_STABILITY_DEG = 4.5;
 let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
 let gammaSamples=[], candidateDirection=0, candidateSince=0, calibrationSamples=[];
+let calibrationStartedAt=0;
 function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
 function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
 function average(values){return values.reduce((sum,value)=>sum+value,0)/values.length;}
+function median(values){const a=[...values].sort((x,y)=>x-y);return a[Math.floor(a.length/2)];}
+function screenAngle(){
+ const raw=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
+ return ((raw%360)+360)%360;
+}
+function lateralTiltReading(e){
+ const angle=screenAngle();
+ // In portrait, gamma is the left/right axis. In landscape, the corresponding axis is beta.
+ if(angle===90)return typeof e.beta==='number'?e.beta:e.gamma;
+ if(angle===180)return typeof e.gamma==='number'?-e.gamma:e.gamma;
+ if(angle===270)return typeof e.beta==='number'?-e.beta:e.gamma;
+ return e.gamma;
+}
+function beginTiltCalibration(message='Hold your phone normally for a moment.'){
+ baseGamma=null;gammaSamples=[];calibrationSamples=[];calibrationStartedAt=Date.now();
+ candidateDirection=0;candidateSince=0;neutralSince=0;armed=true;
+ setSensor(true,'Calibrating tilt…');
+ $('status').textContent=message;
+}
 function handleOrientation(e){
- if(!enabled||typeof e.gamma!=='number'||!Number.isFinite(e.gamma))return;
- const g=e.gamma, now=Date.now();
- // Establish a steadier neutral position from several readings instead of one sample.
+ if(!enabled||!e)return;
+ // Pause sensor actions while the pastor selector is open. Recalibrate when it closes.
+ if($('pastorPicker')&&$('pastorPicker').open){candidateDirection=0;candidateSince=0;neutralSince=0;return;}
+ const reading=lateralTiltReading(e);
+ if(typeof reading!=='number'||!Number.isFinite(reading))return;
+ const now=Date.now();
  if(baseGamma===null){
-  calibrationSamples.push(g);
-  if(calibrationSamples.length>=8){
-   baseGamma=average(calibrationSamples.slice(-8));
-   gammaSamples=[];
-   setSensor(true,'Tilt active');
-   $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
+  calibrationSamples.push(reading);
+  if(calibrationSamples.length>CALIBRATION_SAMPLES)calibrationSamples.shift();
+  if(calibrationSamples.length===CALIBRATION_SAMPLES){
+   const spread=Math.max(...calibrationSamples)-Math.min(...calibrationSamples);
+   if(spread<=CALIBRATION_STABILITY_DEG&&now-calibrationStartedAt>=250){
+    baseGamma=median(calibrationSamples);gammaSamples=[];
+    setSensor(true,'Tilt active');
+    $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
+   }else{
+    // Keep the newest half and wait for the phone to become steady before calibrating.
+    calibrationSamples=calibrationSamples.slice(-8);
+   }
   }
   return;
  }
- const rawDelta=normaliseAngle(g-baseGamma);
+ const rawDelta=normaliseAngle(reading-baseGamma);
  gammaSamples.push(rawDelta);
  if(gammaSamples.length>FILTER_SAMPLES)gammaSamples.shift();
- const delta=average(gammaSamples);
-
- // Re-arm only after returning close to the calibrated centre and staying there.
+ const delta=median(gammaSamples);
  if(Math.abs(delta)<=TILT_RETURN_DEG){
-  candidateDirection=0;
-  candidateSince=0;
+  candidateDirection=0;candidateSince=0;
   if(!neutralSince)neutralSince=now;
   if(now-neutralSince>=RETURN_HOLD_MS)armed=true;
   return;
  }
  neutralSince=0;
-
  if(!armed||now-lastAction<ACTION_COOLDOWN_MS)return;
  const direction=delta>=TILT_TRIGGER_DEG?1:(delta<=-TILT_TRIGGER_DEG?-1:0);
  if(direction===0){candidateDirection=0;candidateSince=0;return;}
  if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
  if(now-candidateSince<TILT_HOLD_MS)return;
-
- // Positive gamma is a right tilt (new verse); negative gamma is a left tilt (pastor interpretations).
- if(direction===1)rightAction();
- else leftAction();
- lastAction=now;
- armed=false;
- candidateDirection=0;
- candidateSince=0;
+ if(direction===1)rightAction();else leftAction();
+ lastAction=now;armed=false;candidateDirection=0;candidateSince=0;
 }
 async function enableTilt(fromUserGesture=false){
  try{
@@ -502,11 +526,10 @@ async function enableTilt(fromUserGesture=false){
     return false;
    }
   }
-  enabled=true;baseGamma=null;armed=true;neutralSince=0;gammaSamples=[];candidateDirection=0;candidateSince=0;calibrationSamples=[];
+  enabled=true;lastAction=0;
   window.removeEventListener('deviceorientation',handleOrientation,true);
   window.addEventListener('deviceorientation',handleOrientation,true);
-  setSensor(true,'Calibrating tilt…');
-  $('status').textContent='Hold your phone in your usual position for a moment. Tilt right for a new verse; tilt left for selected pastors’ interpretations.';
+  beginTiltCalibration('Hold your phone normally for a moment. Tilt right for a new verse; tilt left for selected pastors’ interpretations.');
   return true;
  }catch(err){
   setSensor(false,'Motion access needs a tap');
@@ -537,13 +560,22 @@ function startMotionOnOpen(){
  }
 }
 
+// Recalibrate after the pastor menu closes, after screen rotation, and when returning to the app.
+function attachTiltRecalibration(){
+ const picker=$('pastorPicker');
+ if(picker)picker.addEventListener('toggle',()=>{if(enabled&&!picker.open)beginTiltCalibration('Pastor selection saved. Hold your phone normally to resume tilting.');});
+ window.addEventListener('orientationchange',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
+ if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
+ document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden)beginTiltCalibration('Welcome back. Hold your phone normally while tilt recalibrates.');});
+}
+attachTiltRecalibration();
+
 // PWA: register the service worker for offline launch after the first successful visit.
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 
-initialiseBible();
-startMotionOnOpen();
+initialiseBible().then(()=>startMotionOnOpen()).catch(()=>startMotionOnOpen());
 </script>
 </body>
 </html>

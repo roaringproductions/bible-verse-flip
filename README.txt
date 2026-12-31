@@ -1,16 +1,20 @@
-Flip A Verse – Pastor Interpretations v25
+Flip A Verse – Pastor Insights v26
 
 Contents:
 - index.html: application
-- pastor-interpretations.json: first 50 verse references and attributed pastor teaching summaries
+- pastor-interpretations.json: verse-centric pastor records; multiple entries are stored and displayed when available
 - manifest.webmanifest and service-worker.js: installable PWA/offline support
 - PNG icons
 
 Deploy every file in this folder to the ROOT of the existing GitHub repository. Do not put them in a nested folder.
 
 App behaviour:
-- Tilt right: next verse from the supplied top-50 list.
-- Tilt left: source-linked summaries from selected pastors.
-- Pastor menu: multi-select; default is all pastors. The verse picker only chooses verses with at least one interpretation from the selected pastor(s).
+- Tilt right: next verse from the 50-verse index.
+- Tilt left: every interpretation record for the current verse from selected pastors (not just the first match).
+- Pastor menu: multi-select; all pastors are selected by default on this update. The verse picker only chooses verses with at least one interpretation from the selected pastor(s).
+- Tilt sensor: starts after content loads; recalibrates after the pastor menu closes, screen rotation and app resume. It uses stable calibration and a median filter while retaining the 22-degree deliberate tilt threshold.
 
-Editorial note: interpretations are concise summaries of the linked pastor teaching, not verbatim quotations or AI-generated theological conclusions. Source timestamps appear only when verified; otherwise the source opens at its beginning. Supporting passages are listed only when specified in the source record.
+Editorial note:
+- Each pastor entry is shown separately. Summaries are short paraphrases of the indexed sermon excerpts, not direct quotations or a combined theological interpretation.
+- Source pages and timestamps are listed where verified. Some source indexes note that transcript text is machine-generated; consult the recording for exact wording.
+- No missing interpretation is invented. Multiple entries are included for verses where additional sermon records were identified.

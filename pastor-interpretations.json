@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "collectionTitle": "Flip A Verse – Pastor Interpretations: First 50 Verses",
-  "selectionNote": "The 50 references follow the first 50 entries in the user-supplied verse index. This is a curated popularity-based index, not a verified global ranking of interpreted verses.",
-  "editorialNote": "Each entry is a concise faithful summary of a named pastor’s teaching on the stated passage, not a verbatim quotation and not a new theological interpretation. Source links are provided. A timestamp is shown only when it was verified; otherwise the source opens at its default position. Supporting Scriptures are listed only when identified in the source record.",
+  "collectionTitle": "Flip A Verse – Top 50 Bible verses with pastor interpretations",
+  "selectionNote": "The first 50 references from the supplied verse-centric popularity-ordered list. The collection remains organised by individual verse, not themes. Multiple source records are shown for a verse when available. Additional separately attributed sermon records were added where verse-specific source pages showed more than one pastor teaching the same passage.",
+  "editorialNote": "Each record is separately attributed to the pastor and sermon listed. Summaries are concise paraphrases of the indexed sermon excerpt, not direct quotations or a combined theological interpretation. Walk with Mentors verse pages provide clip context and timestamps; its site notes that transcript text may be machine-generated, so users should consult the original audio for exact wording. Only sources actually identified for a verse are displayed; no missing interpretation is invented. The app displays every matching record for the selected pastors and verse; it does not limit display to one record per verse or one record per pastor.",
   "pastors": [
     {
       "name": "Adrian Rogers",
@@ -17,16 +17,36 @@
       "ministry": "Two Journeys / First Baptist Church Durham"
     },
     {
+      "name": "Andy Stanley",
+      "ministry": "North Point Community Church"
+    },
+    {
+      "name": "Beth Moore",
+      "ministry": "Living Proof Ministries"
+    },
+    {
       "name": "BJ Rudge",
       "ministry": "Truth & Grace Fellowship"
+    },
+    {
+      "name": "Bryan Chapell",
+      "ministry": "Ministry not separately identified in source"
     },
     {
       "name": "Chad Wagner",
       "ministry": "PastorWagner.com"
     },
     {
+      "name": "Chip Ingram",
+      "ministry": "Living on the Edge"
+    },
+    {
       "name": "Chris Chia",
       "ministry": "Adam Road Presbyterian Church"
+    },
+    {
+      "name": "Craig Groeschel",
+      "ministry": "Life.Church"
     },
     {
       "name": "Daryl Black",
@@ -41,8 +61,24 @@
       "ministry": "Turning Point Ministries"
     },
     {
+      "name": "David Platt",
+      "ministry": "McLean Bible Church"
+    },
+    {
+      "name": "Derwin Gray",
+      "ministry": "Transformation Church"
+    },
+    {
+      "name": "Francis Chan",
+      "ministry": "Crazy Love Ministries"
+    },
+    {
       "name": "Gary Hamrick",
       "ministry": "Cornerstone Chapel"
+    },
+    {
+      "name": "J.D. Greear",
+      "ministry": "Summit Church"
     },
     {
       "name": "Jason Lim",
@@ -53,6 +89,18 @@
       "ministry": "Revival Christian Fellowship"
     },
     {
+      "name": "John Piper",
+      "ministry": "Desiring God"
+    },
+    {
+      "name": "Josh Howerton",
+      "ministry": "Lakepointe Church"
+    },
+    {
+      "name": "Levi Lusko",
+      "ministry": "Fresh Life Church"
+    },
+    {
       "name": "Mike Fabarez",
       "ministry": "Focal Point Ministries / Ask Pastor Mike"
     },
@@ -61,8 +109,16 @@
       "ministry": "Grace Baptist Church of Comox Valley"
     },
     {
+      "name": "Pete Scazzero",
+      "ministry": "Emotionally Healthy Discipleship"
+    },
+    {
       "name": "Richard Owen",
       "ministry": "Midway Bible Baptist Church"
+    },
+    {
+      "name": "Rick Warren",
+      "ministry": "Saddleback Church"
     },
     {
       "name": "Sabrina Low",
@@ -71,6 +127,10 @@
     {
       "name": "Steve Garcia",
       "ministry": "Star Rising Church"
+    },
+    {
+      "name": "Tim Keller",
+      "ministry": "Redeemer Presbyterian Church"
     },
     {
       "name": "William Philip",
@@ -788,6 +848,538 @@
       "sourcePage": null,
       "timestampSeconds": null,
       "sourceKind": "Sermon / teaching"
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Being with God in the Dark",
+      "passageDiscussed": "Psalm 23:4–6",
+      "summary": "Platt focuses on the Shepherd’s presence in the valley. He links the comfort of the rod and staff to the assurance that the believer is not alone in darkness, then follows the psalm into the image of God preparing a table.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 1374,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "Be Strong and Courageous – I Will Not Be Anxious!",
+      "passageDiscussed": "Psalm 23:4–6",
+      "summary": "Ingram traces the movement from the shepherd’s protection in the valley to the table prepared before the speaker’s enemies. He treats the change of image as a continuation of God’s protection and provision.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 435,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Rick Warren",
+      "ministry": "Saddleback Church",
+      "sermonTitle": "From Stressed to Blessed – Part 1",
+      "passageDiscussed": "Psalm 23:2–6",
+      "summary": "Warren reads the valley verse within the psalm’s sequence: the Shepherd restores and guides the sheep, and remains present when the path leads through danger. The emphasis is on the continuity of the Shepherd’s care.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 639,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Andy Stanley",
+      "ministry": "North Point Community Church",
+      "sermonTitle": "My Story My Song, Part 3 – Facing What You Can’t Control",
+      "passageDiscussed": "Psalm 23:4",
+      "summary": "Stanley stresses that the psalm does not deny the presence of evil or danger. The reason the speaker need not be ruled by fear is the assurance that God is with him.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 745,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "John Piper",
+      "ministry": "Desiring God",
+      "sermonTitle": "Songs That Shape the Heart and Mind",
+      "passageDiscussed": "Psalm 23:2–4",
+      "summary": "Piper draws attention to the change in address in the psalm. David moves from speaking about God as “He” to speaking directly to God as “You are with me” when he enters the valley.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 1742,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Francis Chan",
+      "ministry": "Crazy Love Ministries",
+      "sermonTitle": "I Will Fear No Evil",
+      "passageDiscussed": "Psalm 23:4",
+      "summary": "Chan highlights the reason given for courage: the Shepherd is present. His excerpt applies the verse to the worst of circumstances, where confidence rests not on a safe situation but on God being there.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 243,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Beth Moore",
+      "ministry": "Living Proof Ministries",
+      "sermonTitle": "Crossing the River of Fear, Part 1",
+      "passageDiscussed": "Psalm 23:4–5",
+      "summary": "Moore acknowledges that the valley is genuinely frightening. The verse does not pretend that fearful circumstances are harmless; it points to God’s presence as the reason the believer can face them.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 1703,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Bryan Chapell",
+      "ministry": "Ministry not separately identified in source",
+      "sermonTitle": "The God Who Shepherds",
+      "passageDiscussed": "Psalm 23:4",
+      "summary": "Chapell emphasizes the promise of God’s presence in the hardest part of the journey, including the prospect of death. He describes that presence as a treasure for people facing profound challenges.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/4",
+      "sourcePage": null,
+      "timestampSeconds": 702,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:5",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Being with God in the Dark",
+      "passageDiscussed": "Psalm 23:4–6",
+      "summary": "Platt picks up the table prepared in the presence of enemies. His excerpt contrasts God’s preparation for the speaker with the presence of opposition: the Shepherd is not merely nearby but actively provides.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/5",
+      "sourcePage": null,
+      "timestampSeconds": 1374,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:5",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "Be Strong and Courageous – I Will Not Be Anxious!",
+      "passageDiscussed": "Psalm 23:4–6",
+      "summary": "Ingram identifies a shift from the shepherd-and-sheep picture to a banquet. He connects the prepared table with God’s victory over the enemies that threaten the sheep.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/5",
+      "sourcePage": null,
+      "timestampSeconds": 435,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:1",
+      "pastor": "J.D. Greear",
+      "ministry": "Summit Church",
+      "sermonTitle": "Surely Goodness and Mercy Will Follow Me",
+      "passageDiscussed": "Psalm 23:1–6",
+      "summary": "Greear explains “I shall not want” as a confession of contentment: if the Lord is the Shepherd, the speaker has what he needs. He then begins to unpack the practical picture of sheep being fed in green pastures.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/1",
+      "sourcePage": null,
+      "timestampSeconds": 495,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 23:1",
+      "pastor": "Derwin Gray",
+      "ministry": "Transformation Church",
+      "sermonTitle": "When You’re Lit Up with Love You Know Where to Find Rest",
+      "passageDiscussed": "Psalm 23:1–6",
+      "summary": "Gray pauses over the divine name represented by “LORD” in the Old Testament. His excerpt focuses on the significance of the name Yahweh and how English Bible translations represent it.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/23/1",
+      "sourcePage": null,
+      "timestampSeconds": 453,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Jeremiah 29:11",
+      "pastor": "Craig Groeschel",
+      "ministry": "Life.Church",
+      "sermonTitle": "Twisted, Part 3: Plans to Prosper",
+      "passageDiscussed": "Jeremiah 29:1–11",
+      "summary": "Groeschel explicitly asks listeners to read the verse in context. He points first to Jeremiah 29:1, identifying the verse as part of a letter Jeremiah sent, rather than treating the promise as an isolated slogan.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/jeremiah/29/11",
+      "sourcePage": null,
+      "timestampSeconds": 332,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Jeremiah 29:11",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "The Plan of God in the Suffering We Experience",
+      "passageDiscussed": "Jeremiah 29:11–13",
+      "summary": "Platt connects the promise of a future and hope with the verses that follow: calling on God, praying, seeking Him and finding Him. His excerpt keeps the promise within the wider passage.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/jeremiah/29/11",
+      "sourcePage": null,
+      "timestampSeconds": 133,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Jeremiah 29:11",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "Life Lessons with Chip – Pursuing Your Purpose",
+      "passageDiscussed": "Jeremiah 29:11",
+      "summary": "Ingram cautions that the promise was originally addressed to the nation of Israel. His point is that readers should recognize the original audience before applying the passage personally.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/jeremiah/29/11",
+      "sourcePage": null,
+      "timestampSeconds": 456,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 3:16",
+      "pastor": "Josh Howerton",
+      "ministry": "Lakepointe Church",
+      "sermonTitle": "Jesus & Exclusivity",
+      "passageDiscussed": "John 3:16–17",
+      "summary": "Howerton reads John 3:16 together with verse 17. His excerpt emphasizes the invitation to whoever believes and the stated purpose of the Son’s coming: salvation rather than condemnation.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/3/16",
+      "sourcePage": null,
+      "timestampSeconds": 1436,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 3:16",
+      "pastor": "Craig Groeschel",
+      "ministry": "Life.Church",
+      "sermonTitle": "Part 4",
+      "passageDiscussed": "John 3:16–17",
+      "summary": "Groeschel focuses on the reason God gave His Son: love. He presents the verse as a declaration of the scale of God’s love and its promise of eternal life to the one who believes.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/3/16",
+      "sourcePage": null,
+      "timestampSeconds": 874,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 3:16",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Under His Gracious Gaze",
+      "passageDiscussed": "John 3:16",
+      "summary": "Platt describes the love in this verse as supernatural and infinite. His excerpt urges listeners to remain in and reflect on that love, rather than treating the verse only as a familiar quotation.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/3/16",
+      "sourcePage": null,
+      "timestampSeconds": 110,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Romans 8:28",
+      "pastor": "Josh Howerton",
+      "ministry": "Lakepointe Church",
+      "sermonTitle": "Can a Christian Lose Their Salvation?",
+      "passageDiscussed": "Romans 8:28–30",
+      "summary": "Howerton treats verse 28 together with verses 29–30 and refers to the traditional “golden chain” language used by theologians for the sequence in the passage. The source excerpt introduces that wider argument.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/romans/8/28",
+      "sourcePage": null,
+      "timestampSeconds": 2983,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Romans 8:28",
+      "pastor": "Craig Groeschel",
+      "ministry": "Life.Church",
+      "sermonTitle": "Part 2",
+      "passageDiscussed": "Romans 8:28",
+      "summary": "Groeschel stresses the phrase “in all things”: God is at work not only in pleasant events but also in difficult ones. His excerpt describes God working through both kinds of circumstances toward His purpose.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/romans/8/28",
+      "sourcePage": null,
+      "timestampSeconds": 785,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Romans 8:28",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Under His Gracious Gaze",
+      "passageDiscussed": "Romans 8:28–30",
+      "summary": "Platt explains the “good” in this passage in terms of being conformed to the image of Jesus, growing closer to Him and ultimately being with Him. He does not reduce the verse to a promise of immediate comfort.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/romans/8/28",
+      "sourcePage": null,
+      "timestampSeconds": 110,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Matthew 6:33",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Seek the Lord (2 Samuel 21:1)",
+      "passageDiscussed": "Matthew 6:33",
+      "summary": "Platt connects Jesus’ promise about “all these things” with seeking God and His kingdom above all. The excerpt stresses trust that God provides what His people need as they give His kingdom first place.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/matthew/6/33",
+      "sourcePage": null,
+      "timestampSeconds": 168,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Matthew 6:33",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "Good to Great in God’s Eyes – Develop Great Habits, Part 1",
+      "passageDiscussed": "Matthew 6:33",
+      "summary": "Ingram presents the verse as a principle of priority: God’s kingdom and righteousness come first. He begins applying that priority to the habits that shape daily life.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/matthew/6/33",
+      "sourcePage": null,
+      "timestampSeconds": 674,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Matthew 6:33",
+      "pastor": "Rick Warren",
+      "ministry": "Saddleback Church",
+      "sermonTitle": "Why Must I Keep on Praying Persistently – Part 2",
+      "passageDiscussed": "Matthew 6:32–33",
+      "summary": "Warren connects Jesus’ instruction with the question of worry. His excerpt emphasizes that the heavenly Father already knows what people need, so anxiety should not set their priorities.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/matthew/6/33",
+      "sourcePage": null,
+      "timestampSeconds": 587,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "1 Peter 5:7",
+      "pastor": "John Piper",
+      "ministry": "Desiring God",
+      "sermonTitle": "How Can I Cast My Cares on God?",
+      "passageDiscussed": "1 Peter 5:6–7",
+      "summary": "Piper highlights the placement of the command: casting anxieties on God follows the call to humble oneself under His mighty hand and is grounded in the statement that God cares.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/1-peter/5/7",
+      "sourcePage": null,
+      "timestampSeconds": 668,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "1 Peter 5:7",
+      "pastor": "Levi Lusko",
+      "ministry": "Fresh Life Church",
+      "sermonTitle": "Fresh Grief, Fresh Glory",
+      "passageDiscussed": "1 Peter 5:7",
+      "summary": "Lusko urges honest dependence on God with worries and cares. His excerpt also connects receiving help in grief with eventually being able to share what one has learned with others.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/1-peter/5/7",
+      "sourcePage": null,
+      "timestampSeconds": 1775,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "1 Peter 5:7",
+      "pastor": "David Jeremiah",
+      "ministry": "Turning Point Ministries",
+      "sermonTitle": "How to Trust God Completely",
+      "passageDiscussed": "1 Peter 5:7",
+      "summary": "Jeremiah recalls this as an early learned verse and applies its invitation broadly: bring the issues of one’s life to the Lord, because His care is the reason they can be entrusted to Him.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/1-peter/5/7",
+      "sourcePage": null,
+      "timestampSeconds": 429,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Joshua 1:9",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "The Danger of Hidden Sin",
+      "passageDiscussed": "Joshua 1:9–17",
+      "summary": "Platt repeats the command to be strong and courageous and grounds it in God’s promise to be with Joshua wherever he goes. His excerpt connects courage with obedience to God’s calling.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/joshua/1/9",
+      "sourcePage": null,
+      "timestampSeconds": 1346,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Joshua 1:9",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "Step Into!",
+      "passageDiscussed": "Joshua 1:9",
+      "summary": "Ingram emphasizes the command not to tremble or be discouraged, linking courage to the assurance that the Lord is with Joshua wherever he goes.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/joshua/1/9",
+      "sourcePage": null,
+      "timestampSeconds": 2057,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Philippians 4:13",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Strength in Our Weariness",
+      "passageDiscussed": "Philippians 4:13",
+      "summary": "Platt focuses on Christ as strength in weakness and weariness. His excerpt describes turning to Christ, trusting Him, admitting human limits and asking Him for help.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/philippians/4/13",
+      "sourcePage": null,
+      "timestampSeconds": 183,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Philippians 4:13",
+      "pastor": "Pete Scazzero",
+      "ministry": "Emotionally Healthy Discipleship",
+      "sermonTitle": "6 Radical Invitations from God for Our Polarized, Politicized World: Part 2",
+      "passageDiscussed": "Philippians 4:11–13",
+      "summary": "Scazzero places the verse in Paul’s teaching about contentment. He explains that “all things” refers to learning contentment in changing circumstances, not an unrestricted promise of personal achievement.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/philippians/4/13",
+      "sourcePage": null,
+      "timestampSeconds": 510,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Philippians 4:13",
+      "pastor": "John Piper",
+      "ministry": "Desiring God",
+      "sermonTitle": "How Do I Glorify God in My Daily Life?",
+      "passageDiscussed": "Philippians 4:11–13",
+      "summary": "Piper reads verse 13 with Paul’s words about being brought low and having plenty. The strength Christ supplies is for faithfulness in every circumstance, including hunger and abundance.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/philippians/4/13",
+      "sourcePage": null,
+      "timestampSeconds": 302,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 14:6",
+      "pastor": "Craig Groeschel",
+      "ministry": "Life.Church",
+      "sermonTitle": "Easter 2016, Part 1: Consider Jesus",
+      "passageDiscussed": "John 14:5–6",
+      "summary": "Groeschel places Jesus’ statement in the conversation with Thomas, who has asked about the way to where Jesus is going. The verse is Jesus’ direct answer to that question.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/14/6",
+      "sourcePage": null,
+      "timestampSeconds": 465,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 14:6",
+      "pastor": "Chip Ingram",
+      "ministry": "Living on the Edge",
+      "sermonTitle": "B.I.O. – The Jesus Way of Disciple-Making, Part 1",
+      "passageDiscussed": "John 14:6",
+      "summary": "Ingram explains the image of “the way” as a path or road and stresses that Jesus does not merely point out a route: He identifies Himself as the way to the Father.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/14/6",
+      "sourcePage": null,
+      "timestampSeconds": 924,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "John 14:6",
+      "pastor": "Christine Caine",
+      "ministry": "Equip and Empower",
+      "sermonTitle": "Episode 414",
+      "passageDiscussed": "John 14:6",
+      "summary": "Caine emphasizes the clarity of Jesus’ statement: He identifies Himself as the way, the truth and the life, and says that access to the Father is through Him.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/john/14/6",
+      "sourcePage": null,
+      "timestampSeconds": 1070,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "David Platt",
+      "ministry": "McLean Bible Church",
+      "sermonTitle": "Sheltered by the Almighty (Psalm 91:1–2)",
+      "passageDiscussed": "Psalm 90:1; Psalm 91:1–2",
+      "summary": "Platt connects the image of dwelling in God’s shelter with the preceding picture of the Lord as a dwelling place. His excerpt draws attention to the overlapping images of refuge, shelter and trust.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/91/1",
+      "sourcePage": null,
+      "timestampSeconds": 9,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "Tim Keller",
+      "ministry": "Redeemer Presbyterian Church",
+      "sermonTitle": "God Will Bring You Through Every Trouble – Psalm 91",
+      "passageDiscussed": "Psalm 91:1–2",
+      "summary": "Keller reads the promise of dwelling in God’s shelter alongside the following confession that the Lord is refuge and fortress. The excerpt keeps the two verses together as a statement of trust.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/91/1",
+      "sourcePage": null,
+      "timestampSeconds": 38,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "John Piper",
+      "ministry": "Desiring God",
+      "sermonTitle": "How Do We “Dwell in the Shelter of the Most High”?",
+      "passageDiscussed": "Psalm 91:1–2",
+      "summary": "Piper focuses on the language of dwelling in the shelter of the Most High and immediately links it to the confession that the Lord is refuge, fortress and the one in whom the speaker trusts.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://walkwithmentors.com/bible/psalms/91/1",
+      "sourcePage": null,
+      "timestampSeconds": 83,
+      "sourceKind": "Sermon excerpt indexed by Walk with Mentors; timestamp shown",
+      "sourceNote": "Summary follows the pastor’s indexed sermon excerpt. The source page notes that transcript text is machine-generated; consult the recording for exact wording."
     }
   ]
 }

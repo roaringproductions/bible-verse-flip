@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17251e">
-<meta name="description" content="Tilt left for pastor interpretations. Tilt right for a new Bible verse.">
+<meta name="description" content="Swipe to turn Bible verses and explore pastor interpretations.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flip A Verse">
@@ -25,7 +25,12 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .instruction .circle-arrow{display:inline-flex;align-items:center;justify-content:center;color:#e8c98e;width:23px;height:23px;flex:0 0 23px}
 .instruction .circle-arrow svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .instruction .action{display:block;font-size:11px;font-weight:500;opacity:.94}
-@media(max-width:360px){.instruction-row{gap:6px}.instruction{padding:9px 6px}.instruction .direction{font-size:12px}.instruction .action{font-size:10px}}
+.gesture-instructions{grid-template-columns:1fr 1fr;gap:7px}
+.gesture-instructions .instruction{padding:8px 6px}
+.gesture-instructions .direction{font-size:12px;margin-bottom:1px}
+.gesture-instructions .action{font-size:10px}
+.pastor-picker-tools button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:360px){.instruction-row{gap:6px}.instruction{padding:8px 5px}.instruction .direction{font-size:11px}.instruction .action{font-size:9px}}
 
 
 .card{background:var(--paper);border:1px solid rgba(45,65,50,.08);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,6vw,34px) clamp(19px,6vw,32px);min-height:0;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:visible}
@@ -75,17 +80,19 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
  <header>
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
-  <div class="instruction-row" aria-label="Tilt instructions">
-   <div class="instruction" aria-label="Tilt left for pastor interpretations"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></svg></span>Tilt left</span><span class="action">Pastor interpretations</span></div>
-   <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g transform="translate(24 0) scale(-1 1)"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></g></svg></span>Tilt right</span><span class="action">New verse</span></div>
+  <div class="instruction-row gesture-instructions" aria-label="Swipe instructions">
+   <div class="instruction"><span class="direction">← Swipe left</span><span class="action">New verse</span></div>
+   <div class="instruction"><span class="direction">↑ Swipe up</span><span class="action">Pastor interpretations</span></div>
+   <div class="instruction"><span class="direction">↓ Swipe down</span><span class="action">Return to same verse</span></div>
+   <div class="instruction"><span class="direction">→ Swipe right</span><span class="action">Choose pastors</span></div>
   </div>
   <div class="pastor-menu" id="pastorMenu">
    <details id="pastorPicker">
     <summary><span>Choose pastors</span><span id="pastorSelectionLabel">All pastors selected</span></summary>
     <div class="pastor-picker-body">
-     <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button></div>
+     <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button><button type="button" id="lockPastors" aria-pressed="false">Lock selection</button></div>
      <div class="pastor-options" id="pastorOptions"><span class="selection-note">Loading pastor list…</span></div>
-     <div class="selection-note">The app will show only the selected pastors’ available, individually attributed teachings.</div>
+     <div class="selection-note">Lock your selection to prevent accidental changes. Swipe right to open this menu.</div>
     </div>
    </details>
   </div>
@@ -172,6 +179,8 @@ const MIN_DISTINCT_PASTORS = 2;
 let qualifiedVerseReferences = [];
 const PASTOR_DATA_URL = './pastor-interpretations.json';
 const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v27';
+const PASTOR_LOCK_KEY = 'flip-a-verse-pastors-locked-v1';
+let pastorsLocked = localStorage.getItem(PASTOR_LOCK_KEY)==='true';
 let pastorData = null;
 let pastorInterpretations = [];
 let selectedPastors = new Set();
@@ -282,14 +291,32 @@ function setupPastorMenu(){
   label.append(input,span);options.appendChild(label);
  });
  $('selectAllPastors').addEventListener('click',()=>{
+  if(pastorsLocked)return;
   selectedPastors=new Set(names);options.querySelectorAll('input').forEach(input=>input.checked=true);
   savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
  });
  $('clearPastors').addEventListener('click',()=>{
+  if(pastorsLocked)return;
   selectedPastors.clear();options.querySelectorAll('input').forEach(input=>input.checked=false);
   savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
  });
+ $('lockPastors').addEventListener('click',()=>{
+  pastorsLocked=!pastorsLocked;
+  try{localStorage.setItem(PASTOR_LOCK_KEY,String(pastorsLocked));}catch(e){}
+  renderPastorLockState();
+ });
+ renderPastorLockState();
  updatePastorSelectionLabel();
+}
+function renderPastorLockState(){
+ const picker=$('pastorPicker');
+ const locked=!!pastorsLocked;
+ $('lockPastors').textContent=locked?'Unlock selection':'Lock selection';
+ $('lockPastors').setAttribute('aria-pressed',String(locked));
+ $('selectAllPastors').disabled=locked;$('clearPastors').disabled=locked;
+ $('pastorOptions').querySelectorAll('input').forEach(input=>input.disabled=locked);
+ const note=document.querySelector('.selection-note:last-child');
+ if(note)note.textContent=locked?'Pastor selection is locked. Unlock it to make changes.':'Lock your selection to prevent accidental changes. Swipe right to open this menu.';
 }
 function savePastorSelection(){try{localStorage.setItem(PASTOR_SELECTION_KEY,JSON.stringify([...selectedPastors]));}catch(e){}}
 function updatePastorSelectionLabel(){
@@ -376,7 +403,7 @@ function showVerse(){
  if(current<0){chooseVerse();return;}
  mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;
  $('interpretations').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');
- $('status').textContent='Tilt right for a new verse. Tilt left for selected pastors’ interpretations.';
+ $('status').textContent='Swipe left for a new verse. Swipe up for pastor interpretations. Swipe right to choose pastors.';
 }
 function showPastorInterpretations(){
  if(!verses.length)return;
@@ -391,7 +418,7 @@ function showPastorInterpretations(){
  if(!selectedPastors.size){
   list.innerHTML='<div class="no-pastors">Choose at least one pastor from the menu above to view interpretations.</div>';
  }else if(!matches.length){
-  list.innerHTML='<div class="no-pastors">No indexed interpretation from your selected pastors is available for this verse. Select more pastors or tilt right for another verse.</div>';
+  list.innerHTML='<div class="no-pastors">No indexed interpretation from your selected pastors is available for this verse. Select more pastors or swipe left for another verse.</div>';
  }else{
   list.innerHTML=matches.map(item=>{
    const support=`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length?escapeHtml(item.supportingScriptures.join('; ')):'Not separately listed in the available source.'}</div>`;
@@ -409,7 +436,7 @@ function showPastorInterpretations(){
    return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}${sourceKind}${sourceNote}<div class="pastor-links">${link1}${link2}</div></article>`;
   }).join('');
  }
- $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}.`;
+ $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}. Swipe down to return to this verse.`;
 }
 function validHttpsUrl(value){
  try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:'';}catch(e){return '';}
@@ -437,7 +464,7 @@ async function initialiseBible(){
 }
 function leftAction(){showPastorInterpretations();}
 function rightAction(){chooseVerse();}
-// Tilt handling: restored to the simpler sensor logic from the earlier responsive build.
+// Legacy orientation helpers remain unused; navigation is controlled by screen swipes.
 // Only the scroll pause is new: it suppresses accidental movement while the user scrolls,
 // but it does NOT recalibrate the neutral phone angle after every scroll.
 const TILT_TRIGGER_DEG = 22;
@@ -509,7 +536,7 @@ function handleOrientation(e){
  if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
  if(now-candidateSince<TILT_HOLD_MS)return;
  // Reverse the sensor sign-to-action mapping: positive rotation is clockwise/right on this device.
- if(direction===1)leftAction();else rightAction();
+ if(direction===1)rightAction();else leftAction();
  lastAction=now;armed=false;candidateDirection=0;candidateSince=0;
 }
 async function enableTilt(fromUserGesture=false){
@@ -578,14 +605,63 @@ function attachTiltRecalibration(){
  const panel=$('interpretations');
  if(panel)panel.addEventListener('scroll',noteInterpretationScroll,{passive:true});
 }
-attachTiltRecalibration();
+
+function setupSwipeGestures(){
+ const card=$('card');
+ let startX=0,startY=0,startTarget=null,startTime=0;
+ card.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1)return;
+  const target=event.target;
+  if(target.closest('a,button,input,summary,details'))return;
+  startTarget=target;startX=event.touches[0].clientX;startY=event.touches[0].clientY;startTime=Date.now();
+ },{passive:true});
+ card.addEventListener('touchend',event=>{
+  if(startTarget===null||!event.changedTouches.length)return;
+  const dx=event.changedTouches[0].clientX-startX;
+  const dy=event.changedTouches[0].clientY-startY;
+  const elapsed=Date.now()-startTime;
+  const target=startTarget;startTarget=null;
+  if(elapsed>900)return;
+  // The interpretations list keeps native vertical scrolling. Only a downward
+  // swipe starting at its top edge returns to the verse.
+  if(target.closest('#interpretations')){
+   if(dy>65&&Math.abs(dy)>Math.abs(dx)*1.25&&$('interpretations').scrollTop<=0){event.preventDefault();showVerse();}
+   return;
+  }
+  if(Math.max(Math.abs(dx),Math.abs(dy))<65)return;
+  if(Math.abs(dx)>Math.abs(dy)*1.25){
+   event.preventDefault();
+   if(dx<0){chooseVerse();}
+   else{ $('pastorPicker').open=true; $('pastorPicker').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }else if(Math.abs(dy)>Math.abs(dx)*1.25){
+   if(dy<0&&mode==='verse'){event.preventDefault();showPastorInterpretations();}
+   else if(dy>0&&mode==='interpretations'&&$('interpretations').scrollTop<=0){event.preventDefault();showVerse();}
+  }
+ },{passive:false});
+ card.addEventListener('touchcancel',()=>{startTarget=null;},{passive:true});
+ // Desktop testing and accessibility: same gestures via pointer movement.
+ let pointerStart=null;
+ card.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.target.closest('a,button,input,summary,details,#interpretations'))return;
+  pointerStart={x:e.clientX,y:e.clientY,t:Date.now()};
+ });
+ card.addEventListener('pointerup',e=>{
+  if(!pointerStart)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;const elapsed=Date.now()-pointerStart.t;pointerStart=null;
+  if(elapsed>900||Math.max(Math.abs(dx),Math.abs(dy))<65)return;
+  if(Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)chooseVerse();else $('pastorPicker').open=true;}
+  else if(Math.abs(dy)>Math.abs(dx)*1.25){if(dy<0&&mode==='verse')showPastorInterpretations();else if(dy>0&&mode==='interpretations'&&$('interpretations').scrollTop<=0)showVerse();}
+ });
+}
+
+// Screen gestures replace the unreliable gyroscope controls.
+setupSwipeGestures();
 
 // PWA: register the service worker for offline launch after the first successful visit.
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 
-initialiseBible().then(()=>startMotionOnOpen()).catch(()=>startMotionOnOpen());
+initialiseBible().catch(error=>console.error('Flip A Verse could not initialise:',error));
 </script>
 </body>
 </html>

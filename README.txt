@@ -1,4 +1,4 @@
-Flip A Verse – Pastor Insights v30
+Flip A Verse – Swipe Navigation v32
 
 Contents:
 - index.html: application
@@ -14,11 +14,13 @@ Verse selection:
 - If a user selects fewer pastors, only matching interpretations from those selected pastors are displayed.
 - All indexed records for the selected verse and selected pastors are shown separately.
 
-Tilt behaviour:
-- Rotate clockwise/right: next eligible verse.
-- Rotate anticlockwise/left: all interpretations from selected pastors for the current verse.
-- After scrolling the interpretation panel, sensor actions pause briefly; the original neutral reference is retained.
-- On iPhone, motion permission still requires a user gesture.
+Swipe behaviour:
+- Swipe left: show a new verse.
+- Swipe up: show pastor interpretations for the current verse.
+- Swipe down: return to the same verse.
+- Swipe right: open the pastor selection menu.
+- Lock selection prevents accidental changes to selected pastors.
+- Gyroscope controls are disabled; screen gestures are used instead.
 
 Editorial note:
 - Each pastor entry is a concise attributed summary, not a verbatim quotation or combined theological interpretation.

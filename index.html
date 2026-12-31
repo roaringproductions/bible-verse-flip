@@ -19,18 +19,8 @@
 header{padding:20px 4px 16px;text-align:center}
 h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:500;letter-spacing:-.04em}
 .brand-quiet{font:italic 15px/1.45 Georgia,'Times New Roman',serif;color:var(--gold);margin:0 0 10px}
-.instruction-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 0}
-.instruction{background:var(--green);color:#fff;border-radius:14px;padding:10px 9px;text-align:center;font:600 12px/1.35 system-ui,sans-serif;min-width:0}
-.instruction .direction{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:750;margin-bottom:2px}
-.instruction .circle-arrow{display:inline-flex;align-items:center;justify-content:center;color:#e8c98e;width:23px;height:23px;flex:0 0 23px}
-.instruction .circle-arrow svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.instruction .action{display:block;font-size:11px;font-weight:500;opacity:.94}
-.gesture-instructions{grid-template-columns:1fr 1fr;gap:7px}
-.gesture-instructions .instruction{padding:8px 6px}
-.gesture-instructions .direction{font-size:12px;margin-bottom:1px}
-.gesture-instructions .action{font-size:10px}
-.pastor-picker-tools button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:360px){.instruction-row{gap:6px}.instruction{padding:8px 5px}.instruction .direction{font-size:11px}.instruction .action{font-size:9px}}
+.swipe-hint{margin:9px 2px 0;text-align:center;color:var(--muted);font:10px/1.5 system-ui,sans-serif;letter-spacing:-.01em}
+
 
 
 .card{background:var(--paper);border:1px solid rgba(45,65,50,.08);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,6vw,34px) clamp(19px,6vw,32px);min-height:0;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:visible}
@@ -80,19 +70,12 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
  <header>
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
-  <div class="instruction-row gesture-instructions" aria-label="Swipe instructions">
-   <div class="instruction"><span class="direction">← Swipe left</span><span class="action">New verse</span></div>
-   <div class="instruction"><span class="direction">↑ Swipe up</span><span class="action">Pastor interpretations</span></div>
-   <div class="instruction"><span class="direction">↓ Swipe down</span><span class="action">Return to same verse</span></div>
-   <div class="instruction"><span class="direction">→ Swipe right</span><span class="action">Choose pastors</span></div>
-  </div>
   <div class="pastor-menu" id="pastorMenu">
    <details id="pastorPicker">
     <summary><span>Choose pastors</span><span id="pastorSelectionLabel">All pastors selected</span></summary>
     <div class="pastor-picker-body">
-     <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button><button type="button" id="lockPastors" aria-pressed="false">Lock selection</button></div>
+     <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button></div>
      <div class="pastor-options" id="pastorOptions"><span class="selection-note">Loading pastor list…</span></div>
-     <div class="selection-note">Lock your selection to prevent accidental changes. Swipe right to open this menu.</div>
     </div>
    </details>
   </div>
@@ -106,6 +89,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
    <div id="pastorInterpretationList"></div>
   </div>
 </section>
+<div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Same verse&nbsp;&nbsp; · &nbsp;→ Choose pastors</div>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
   <div>Only verses with at least two distinct pastor interpretations are included. Bible text: World English Bible Updated (WEBU).</div>
@@ -179,8 +163,6 @@ const MIN_DISTINCT_PASTORS = 2;
 let qualifiedVerseReferences = [];
 const PASTOR_DATA_URL = './pastor-interpretations.json';
 const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v27';
-const PASTOR_LOCK_KEY = 'flip-a-verse-pastors-locked-v1';
-let pastorsLocked = localStorage.getItem(PASTOR_LOCK_KEY)==='true';
 let pastorData = null;
 let pastorInterpretations = [];
 let selectedPastors = new Set();
@@ -291,32 +273,14 @@ function setupPastorMenu(){
   label.append(input,span);options.appendChild(label);
  });
  $('selectAllPastors').addEventListener('click',()=>{
-  if(pastorsLocked)return;
   selectedPastors=new Set(names);options.querySelectorAll('input').forEach(input=>input.checked=true);
   savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
  });
  $('clearPastors').addEventListener('click',()=>{
-  if(pastorsLocked)return;
   selectedPastors.clear();options.querySelectorAll('input').forEach(input=>input.checked=false);
   savePastorSelection();updatePastorSelectionLabel();if(mode==='interpretations')showPastorInterpretations();
  });
- $('lockPastors').addEventListener('click',()=>{
-  pastorsLocked=!pastorsLocked;
-  try{localStorage.setItem(PASTOR_LOCK_KEY,String(pastorsLocked));}catch(e){}
-  renderPastorLockState();
- });
- renderPastorLockState();
  updatePastorSelectionLabel();
-}
-function renderPastorLockState(){
- const picker=$('pastorPicker');
- const locked=!!pastorsLocked;
- $('lockPastors').textContent=locked?'Unlock selection':'Lock selection';
- $('lockPastors').setAttribute('aria-pressed',String(locked));
- $('selectAllPastors').disabled=locked;$('clearPastors').disabled=locked;
- $('pastorOptions').querySelectorAll('input').forEach(input=>input.disabled=locked);
- const note=document.querySelector('.selection-note:last-child');
- if(note)note.textContent=locked?'Pastor selection is locked. Unlock it to make changes.':'Lock your selection to prevent accidental changes. Swipe right to open this menu.';
 }
 function savePastorSelection(){try{localStorage.setItem(PASTOR_SELECTION_KEY,JSON.stringify([...selectedPastors]));}catch(e){}}
 function updatePastorSelectionLabel(){

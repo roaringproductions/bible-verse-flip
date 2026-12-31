@@ -509,7 +509,7 @@ function handleOrientation(e){
  if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
  if(now-candidateSince<TILT_HOLD_MS)return;
  // Reverse the sensor sign-to-action mapping: positive rotation is clockwise/right on this device.
- if(direction===1)rightAction();else leftAction();
+ if(direction===1)leftAction();else rightAction();
  lastAction=now;armed=false;candidateDirection=0;candidateSince=0;
 }
 async function enableTilt(fromUserGesture=false){

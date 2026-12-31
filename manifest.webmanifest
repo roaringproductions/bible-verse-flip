@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Flip A Verse",
   "short_name": "Flip A Verse",
-  "description": "Tilt left for a new Bible verse. Tilt right to explore its context, meaning and application.",
+  "description": "Tilt left for an explanation. Tilt right for a new Bible verse.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

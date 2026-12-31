@@ -1,20 +1,23 @@
-FLIP A VERSE – VERSION 17
+FLIP A VERSE — VERSION 18
 
-WHAT CHANGED
-- Replaces the 12-verse random pool with the complete 66-book World English Bible Updated (WEBU) dataset (31,098 verses).
-- Downloads the Bible data from a public CDN on first use (with a GitHub Raw fallback), then caches it on the device for subsequent offline use. The service worker preserves this Bible-data cache when app files are updated.
-- Keeps the current app layout, tilt directions and tilt sensitivity.
-- Keeps the existing Context, Meaning and Application sections.
-- The 12 existing passages retain their expanded study notes. Other verses use transparent guided-reading prompts under the same three headings; these are not verse-specific scholarly commentary.
+This update keeps the existing Flip A Verse design, title/tagline, circular tilt indicators, left/right actions, and reduced tilt sensitivity.
 
-INSTALL / UPDATE
-1. Extract this ZIP.
-2. Upload every file in this folder to the root of the existing bible-verse-flip GitHub repository, replacing files with the same names.
-3. Commit changes. GitHub Pages republishes the site automatically.
-4. Open the website while online once so the complete Bible data can download and be cached.
+EXPLANATION UPGRADE
+- Removes generic Context / Meaning / Application prompts for the full Bible.
+- Keeps the original detailed study notes for the original sample passages.
+- For other passages, retrieves verse-specific notes from Tyndale Open Study Notes, John Gill, Matthew Henry, Jamieson–Fausset–Brown, and Adam Clarke where available.
+- Builds Context from available book/chapter introductions and surrounding verses.
+- Shows verse-specific commentary under Meaning.
+- Builds Application from practical/exhortatory observations in the cited commentary; if none is available, it says so instead of inventing generic filler.
+- Commentary chapter responses are cached on the device after first access for later offline access.
 
-DATA SOURCE
-World English Bible Updated (WEBU), public-domain text. Dataset: ringletech/webu-open-bible, complete-bible.json. The dataset README identifies 31,098 verses and an October 28, 2025 content snapshot.
+COMMENTARY ATTRIBUTION
+- Tyndale Open Study Notes: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Attribution is shown in the app footer and explanation view.
+- John Gill, Matthew Henry, Jamieson–Fausset–Brown, and Adam Clarke entries are listed by the Free Use Bible API with Public Domain Mark licensing.
+- API and documentation: https://bible.helloao.org/
+- Scripture translation: World English Bible Updated (WEBU), public domain, sourced from eBible.org: https://ebible.org/engwebp/
 
-IMPORTANT
-The first full-Bible download requires an internet connection. If it fails, the app displays the original 12 sample passages and tells the user the complete Bible is not yet loaded. Once cached successfully, the Bible data can be used offline on that device.
+INSTALL / UPDATE ON GITHUB PAGES
+Upload the seven files in this folder to the root of the existing bible-verse-flip repository, replacing files with matching names, then commit changes. GitHub Pages will publish automatically.
+
+The first explanation for a given chapter needs an internet connection. Successfully retrieved chapter commentaries are saved in browser storage for later offline access.

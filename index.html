@@ -188,70 +188,109 @@ function getSurroundingPassage(verse){
  const rows=verses.filter(x=>x.bookId===verse.bookId&&x.chapterNumber===verse.chapterNumber);
  const idx=rows.findIndex(x=>x.verseNumber===verse.verseNumber);
  if(idx<0)return '';
- const from=Math.max(0,idx-2),to=Math.min(rows.length,idx+3);
- return rows.slice(from,to).filter(x=>x.verseNumber!==verse.verseNumber)
-  .map(x=>`${x.ref} — ${x.text}`).join('\n\n');
+ const before=idx>0?rows[idx-1]:null;
+ const after=idx<rows.length-1?rows[idx+1]:null;
+ return [before,after].filter(Boolean).map(x=>`${x.ref} — ${x.text}`).join(' ');
+}
+
+// Keep explanations close to the original curated notes (about 75–95 words total).
+// Per-section caps: Context 28 words, Meaning 40 words, Application 25 words.
+function wordsIn(text){return (String(text||'').match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length;}
+function sentenceList(text){
+ const clean=cleanCommentaryText(text).replace(/\s+/g,' ').trim();
+ return clean.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'(])/u)
+  .map(x=>x.trim())
+  .filter(x=>x.length>35&&!/^see also\b/i.test(x)&&!/^cross references?\b/i.test(x));
+}
+function compactNarrative(text,maxWords){
+ const sentences=sentenceList(text);
+ const selected=[];let used=0;
+ for(const sentence of sentences){
+  const count=wordsIn(sentence);
+  if(!count)continue;
+  if(used+count<=maxWords){selected.push(sentence);used+=count;continue;}
+  if(!selected.length){
+   const words=sentence.split(/\s+/).slice(0,maxWords);
+   selected.push(words.join(' ').replace(/[;,.:!?-]+$/,'')+'…');
+  }
+  break;
+ }
+ return selected.join(' ');
+}
+function findVerseCommentary(commentaryResults,verse,preferredIds){
+ for(const id of preferredIds){
+  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
+  if(!result)continue;
+  const text=extractCommentaryVerse(result.data,verse.verseNumber);
+  if(text&&wordsIn(text)>8)return {source:result.source,text};
+ }
+ return null;
 }
 function pickContext(commentaryResults, verse){
- for(const preferred of ['tyndale','matthew-henry','john-gill','jamieson-fausset-brown','adam-clarke']){
-  const result=commentaryResults.find(x=>x.source.id===preferred&&x.data);
+ const preferred=['tyndale','matthew-henry','john-gill','jamieson-fausset-brown','adam-clarke'];
+ for(const id of preferred){
+  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
   if(!result)continue;
   const chapterIntro=cleanCommentaryText(result.data?.chapter?.introduction);
   const bookIntro=cleanCommentaryText(result.data?.book?.introduction);
   const intro=chapterIntro||bookIntro;
   if(intro){
-   const label=result.source.name;
-   const nearby=getSurroundingPassage(verse);
-   return `${intro}${nearby?`\n\nSurrounding passage:\n${nearby}`:''}\n\nSource: ${label}.`;
+   const concise=compactNarrative(intro,28);
+   if(concise)return concise;
   }
  }
  const nearby=getSurroundingPassage(verse);
- if(nearby)return `The selected verse appears in this part of ${verse.bookName} ${verse.chapterNumber}:\n\n${nearby}\n\nThese surrounding verses help show how the selected line fits into the chapter.`;
- return 'A chapter introduction was not available from the commentary sources for this passage.';
+ if(nearby)return compactNarrative(nearby,28)||`This verse appears in ${verse.bookName} ${verse.chapterNumber}, where the surrounding passage gives the immediate setting for its message.`;
+ return `This verse appears in ${verse.bookName}, chapter ${verse.chapterNumber}. Read it alongside the surrounding passage to understand the situation being addressed.`;
 }
 function collectMeaning(commentaryResults, verse){
  const preferred=['tyndale','john-gill','matthew-henry','jamieson-fausset-brown','adam-clarke'];
- const notes=[];
- for(const id of preferred){
-  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
-  if(!result)continue;
-  const text=extractCommentaryVerse(result.data,verse.verseNumber);
-  if(text)notes.push({source:result.source,text});
-  if(notes.length>=4)break;
+ const selected=findVerseCommentary(commentaryResults,verse,preferred);
+ if(!selected)return '';
+ // Use one primary verse-specific commentary. Only supplement it when very brief,
+ // and never let the combined Meaning section exceed 40 words.
+ let text=compactNarrative(selected.text,40);
+ if(wordsIn(text)<20){
+  const second=findVerseCommentary(commentaryResults,verse,preferred.filter(id=>id!==selected.source.id));
+  if(second){
+   const remaining=Math.max(0,40-wordsIn(text));
+   const extra=remaining?compactNarrative(second.text,remaining):'';
+   if(extra)text=(text+' '+extra).trim();
+  }
  }
- if(!notes.length)return '';
- return notes.map(n=>`${n.source.name} (${n.source.role})\n${n.text}`).join('\n\n────────────────────────\n\n');
-}
-function sentenceList(text){
- return String(text||'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z“"'])/u).map(s=>s.trim()).filter(s=>s.length>=65&&s.length<=650);
+ return compactNarrative(text,40);
 }
 function buildApplication(commentaryResults, verse){
  const candidateSources=['matthew-henry','tyndale','john-gill','jamieson-fausset-brown','adam-clarke'];
- const actionWords=/\b(let us|we should|we ought|we must|should|ought to|must|take heed|learn|remember|practice|practise|pray|trust|believe|love|forgive|serve|obey|repent|seek|follow|walk in|be faithful|be patient|be humble|give thanks|encourage|warns us|calls us to|invites us to)\b/i;
+ const actionWords=/\b(let us|we should|we ought|we must|should|ought to|must|take heed|learn|remember|practice|practise|pray|trust|believe|love|forgive|serve|obey|repent|seek|follow|walk in|be faithful|be patient|be humble|give thanks|encourage|warns us|calls us to|invites us to|therefore|let him|let them|let the reader)\b/i;
+ const meaning=findVerseCommentary(commentaryResults,verse,['tyndale','john-gill','matthew-henry','jamieson-fausset-brown','adam-clarke']);
+ const meaningSentences=new Set(sentenceList(meaning?.text||'').map(x=>x.toLowerCase()));
  const candidates=[];
  for(const id of candidateSources){
   const result=commentaryResults.find(x=>x.source.id===id&&x.data);
   if(!result)continue;
   const note=extractCommentaryVerse(result.data,verse.verseNumber);
   if(!note)continue;
-  const sentences=sentenceList(note).filter(s=>actionWords.test(s) && !/^see also\b/i.test(s));
-  for(const sentence of sentences.slice(0,4))candidates.push({source:result.source.name,text:sentence});
-  if(candidates.length>=4)break;
+  const sentences=sentenceList(note).filter(sentence=>actionWords.test(sentence)&&!meaningSentences.has(sentence.toLowerCase()));
+  for(const sentence of sentences){
+   candidates.push(sentence);
+   if(wordsIn(candidates.join(' '))>=25)break;
+  }
+  if(wordsIn(candidates.join(' '))>=25)break;
  }
- const unique=[];const seen=new Set();
- for(const item of candidates){const key=item.text.toLowerCase();if(!seen.has(key)){seen.add(key);unique.push(item);}}
- if(unique.length){
-  return 'The following practical observations are drawn from the verse-specific historical and study notes. They are presented as commentary, not as a newly generated interpretation.\n\n'+
-   unique.slice(0,4).map(x=>`${x.text}\n— ${x.source}`).join('\n\n');
+ let application=compactNarrative(candidates.join(' '),25);
+ if(!application){
+  // Use a short concluding observation from the commentary when it contains
+  // no explicit exhortation; do not substitute a generic reflection prompt.
+  for(const id of candidateSources){
+   const result=commentaryResults.find(x=>x.source.id===id&&x.data);
+   if(!result)continue;
+   const note=extractCommentaryVerse(result.data,verse.verseNumber);
+   const sentences=sentenceList(note).filter(x=>!meaningSentences.has(x.toLowerCase()));
+   if(sentences.length){application=compactNarrative(sentences.slice(-2).join(' '),25);if(application)break;}
+  }
  }
- const fallback=commentaryResults.find(x=>x.data&&extractCommentaryVerse(x.data,verse.verseNumber));
- if(fallback){
-  const note=extractCommentaryVerse(fallback.data,verse.verseNumber);
-  const paras=note.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x.length>80);
-  const last=paras.slice(-2).join('\n\n');
-  if(last)return `The available commentary does not contain a clearly separate application paragraph. These closing observations from ${fallback.source.name} are included to support reflection on the verse:\n\n${last}`;
- }
- return 'The available commentary sources do not provide a distinct practical application for this verse yet. No generic application prompt has been substituted.';
+ return application||'The available commentary does not provide a separate practical application for this verse.';
 }
 async function loadVerseStudy(verse){
  const bookId=verse.bookId||getBookApiId(verse.bookName);
@@ -270,7 +309,7 @@ async function loadVerseStudy(verse){
    ? 'The selected verse has no verse-specific entry in the available commentary sources.'
    : 'No commentary could be retrieved for this verse. Please check your connection and try again.');
  }
- const sourceNames=available.map(x=>x.source.name).join(', ');
+ const sourceNames=available.slice(0,2).map(x=>x.source.name).join(', ');
  return {context,meaning,application,sourceNames};
 }
 
@@ -381,7 +420,7 @@ async function showExplanation(){
  $('contextText').textContent='Loading the passage background and surrounding verses…';
  $('meaningText').textContent='Retrieving verse-specific commentary…';
  $('applicationText').textContent='Looking for practical observations in the commentaries…';
- $('commentarySources').textContent='Study notes are retrieved when first opened and saved on this device for offline access.';
+ $('commentarySources').textContent='Brief, verse-specific notes are retrieved and saved on this device for later reading.';
  $('status').textContent='Loading detailed commentary for '+v.ref+'…';
  try{
   const study=await loadVerseStudy(v);
@@ -389,7 +428,7 @@ async function showExplanation(){
   $('contextText').textContent=study.context;
   $('meaningText').textContent=study.meaning;
   $('applicationText').textContent=study.application;
-  $('commentarySources').textContent=`Verse-specific sources: ${study.sourceNames}. Scripture text: World English Bible Updated. Historical commentaries represent their authors’ perspectives.`;
+  $('commentarySources').textContent=`Commentary: ${study.sourceNames || 'available study sources'}. Scripture: World English Bible Updated.`;
   $('status').textContent='Detailed commentary loaded for '+v.ref+'.';
  }catch(error){
   console.error('Could not load commentary:',error);

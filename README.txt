@@ -1,4 +1,4 @@
-FLIP A VERSE — VERSION 18
+FLIP A VERSE — VERSION 20
 
 This update keeps the existing Flip A Verse design, title/tagline, circular tilt indicators, left/right actions, and reduced tilt sensitivity.
 
@@ -21,3 +21,12 @@ INSTALL / UPDATE ON GITHUB PAGES
 Upload the seven files in this folder to the root of the existing bible-verse-flip repository, replacing files with matching names, then commit changes. GitHub Pages will publish automatically.
 
 The first explanation for a given chapter needs an internet connection. Successfully retrieved chapter commentaries are saved in browser storage for later offline access.
+
+EXPLANATION LENGTH UPDATE — VERSION 20
+- Shortened the full-Bible commentary display to match the original 12 curated explanations.
+- Context: maximum 28 words.
+- Meaning: maximum 40 words, usually one concise verse-specific commentary excerpt.
+- Application: maximum 25 words, based on practical observations in the source commentary.
+- Combined target: approximately 75–95 words, plus headings and source attribution.
+- The original 12 expanded notes are preserved unchanged.
+- This reduces the explanation to approximately the same mobile reading length as the original prototype, rather than the longer Version 19 output.

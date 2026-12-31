@@ -22,7 +22,8 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 .instruction-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 0}
 .instruction{background:var(--green);color:#fff;border-radius:14px;padding:10px 9px;text-align:center;font:600 12px/1.35 system-ui,sans-serif;min-width:0}
 .instruction .direction{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:750;margin-bottom:2px}
-.instruction .circle-arrow{display:inline-block;color:#e8c98e;font:700 22px/1 system-ui,sans-serif;flex:0 0 auto}
+.instruction .circle-arrow{display:inline-flex;align-items:center;justify-content:center;color:#e8c98e;width:23px;height:23px;flex:0 0 23px}
+.instruction .circle-arrow svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .instruction .action{display:block;font-size:11px;font-weight:500;opacity:.94}
 @media(max-width:360px){.instruction-row{gap:6px}.instruction{padding:9px 6px}.instruction .direction{font-size:12px}.instruction .action{font-size:10px}}
 
@@ -36,6 +37,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 
 
 .footer{margin-top:auto;padding:20px 4px 2px;text-align:center;color:var(--muted);font:11px/1.55 system-ui,sans-serif}.footer strong{color:var(--green)}
+.data-notice{margin:12px 0 0;padding:10px 12px;border:1px solid #c9a96b;border-radius:12px;background:#fff8e8;color:#70531f;font:12px/1.45 system-ui,sans-serif;text-align:center}
 .hidden{display:none!important}
 @media(min-height:780px){.app{padding-top:26px}.card{min-height:360px}}
 </style>
@@ -46,13 +48,13 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
   <div class="instruction-row" aria-label="Tilt instructions">
-   <div class="instruction" aria-label="Tilt left for explanation"><span class="direction"><span class="circle-arrow" aria-hidden="true">↶</span>Tilt left</span><span class="action">Explanation</span></div>
-   <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction"><span class="circle-arrow" aria-hidden="true">↻</span>Tilt right</span><span class="action">New verse</span></div>
+   <div class="instruction" aria-label="Tilt left for explanation"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></svg></span>Tilt left</span><span class="action">Explanation</span></div>
+   <div class="instruction" aria-label="Tilt right for a new verse"><span class="direction"><span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><g transform="translate(24 0) scale(-1 1)"><path d="M3 2v6h6"></path><path d="M3 8a9 9 0 1 1 2.83 6.55"></path></g></svg></span>Tilt right</span><span class="action">New verse</span></div>
   </div>
  </header>
  <section class="card" id="card" aria-live="polite">
-<p class="verse" id="verseText">Loading a verse…</p>
-  <div class="reference" id="reference"></div>
+<p class="verse" id="verseText">Loading the complete Bible…</p>
+  <div class="reference" id="reference">First load requires an internet connection · 66 books</div>
   <div id="explanation" class="hidden">
    <h2 class="explain-title">A closer look</h2>
    <div class="explain-ref" id="explainRef"></div>
@@ -63,12 +65,12 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 </section>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
-  <div>Scripture text: <strong>World English Bible (WEB)</strong> · Explanatory notes are original study summaries, not part of the Bible text.</div>
+  <div>Scripture text: <strong>World English Bible Updated (WEBU)</strong> · Public-domain text sourced from eBible.org. The complete Bible is cached on this device after its first download. Expanded study notes are provided for selected passages; other verses use guided Context, Meaning and Application prompts.</div>
   <div class="copyright">© 2026 Lion Enterprises. All rights reserved.</div>
  </footer>
 </main>
 <script>
-const verses = [
+const curatedNotes = [
  {ref:'Psalm 23:1',text:'Yahweh is my shepherd: I shall lack nothing.',context:'Psalm 23 is a song of trust that pictures God as a shepherd who guides, feeds and protects. The image would have been familiar to people whose lives were closely connected to tending sheep.',meaning:'The writer expresses confidence that God is attentive and provides what is truly needed. The verse is about trust in God’s care, not a promise that life will contain no difficulty.',application:'Bring one present concern to God. Consider where you have already received guidance or provision, and practise trusting God with the next step.'},
  {ref:'Proverbs 3:5–6',text:'Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.',context:'These verses come from a collection of wisdom teaching. A teacher urges the learner to shape everyday decisions around reverence for God rather than relying only on personal judgment.',meaning:'Trust involves the whole person. The passage calls for humility, seeking God’s direction in every part of life. “Straight paths” conveys guidance toward a wise way of living.',application:'Before an important decision, pause to pray, examine your motives and seek wise counsel. Ask whether your choice reflects the values you believe God is teaching.'},
  {ref:'Matthew 11:28',text:'Come to me, all you who labor and are heavily burdened, and I will give you rest.',context:'Jesus speaks to people who are weary and burdened. In the surrounding passage, he invites them to learn from him and describes his yoke as easy and his burden as light.',meaning:'Jesus offers more than a moment of relaxation. He invites people into a trusting relationship in which they learn his way and find relief for their souls.',application:'Name the burden you are carrying. Bring it honestly to Christ, and consider one practical way to receive help, rest or support rather than carrying everything alone.'},
@@ -82,11 +84,149 @@ const verses = [
  {ref:'John 14:27',text:'Peace I leave with you. My peace I give to you; not as the world gives, give I to you. Don’t let your heart be troubled, neither let it be fearful.',context:'Jesus speaks these words to his disciples during his final teaching before his arrest. He is preparing them for his departure and promising the presence of the Holy Spirit.',meaning:'The peace Jesus offers is not dependent on everything going smoothly. It is rooted in his relationship with his followers and the assurance that they are not left alone.',application:'In a stressful moment, pause before reacting. Ask what it would look like to respond with the steadiness, truth and love that Jesus teaches.'},
  {ref:'Romans 8:28',text:'We know that all things work together for good for those who love God, to those who are called according to his purpose.',context:'Romans 8 speaks about life in the Spirit, suffering, hope and God’s enduring love. Paul acknowledges hardship rather than pretending that believers are spared from it.',meaning:'This verse expresses confidence that God is at work toward his good purpose. It does not say that every event is itself good, or that suffering should be minimised.',application:'When circumstances are painful or confusing, avoid forcing an immediate explanation. Seek support, remain open to God’s work and look for the next step that reflects love and faithfulness.'}
 ];
+
+// The 12 original entries are retained as expanded study notes. The full WEBU
+// Scripture text is loaded separately so the app can draw from all 66 books.
+let verses = [];
+const BIBLE_DATA_URLS = [
+ 'https://cdn.jsdelivr.net/gh/ringletech/webu-open-bible@main/json/complete-bible.json',
+ 'https://raw.githubusercontent.com/ringletech/webu-open-bible/main/json/complete-bible.json'
+];
+const BIBLE_DATA_CACHE = 'flip-a-verse-bible-data-v1';
+
+function buildCuratedNoteMap(){
+ const map = new Map();
+ for(const note of curatedNotes){
+  const m = note.ref.match(/^(.*)\s+(\d+):(\d+)(?:[–-](\d+))?$/u);
+  if(!m) continue;
+  const book=m[1], chapter=Number(m[2]), first=Number(m[3]), last=Number(m[4]||m[3]);
+  for(let verse=first;verse<=last;verse++) map.set(`${book} ${chapter}:${verse}`,note);
+ }
+ return map;
+}
+const curatedNoteMap = buildCuratedNoteMap();
+
+function getGuidedStudyNotes(book,chapter,verseNumber){
+ return {
+  context:`Read ${book} ${chapter} in its surrounding setting. Notice who is speaking, who is being addressed, and what happens before and after verse ${verseNumber}. This helps place the verse within the whole passage.`,
+  meaning:`Consider the key words and main idea of this verse in its paragraph and in the wider message of ${book}. Avoid separating one sentence from the passage around it; compare the idea with the rest of Scripture.`,
+  application:`What does this verse invite you to trust, understand, change, or practise today? Identify one specific response, bring it to prayer, and consider how it can shape your actions.`
+ };
+}
+
+function extractVerseRows(data){
+ if(Array.isArray(data)) return data;
+ if(data && Array.isArray(data.verses)) return data.verses;
+ if(data && Array.isArray(data.data)) return data.data;
+ if(data && Array.isArray(data.bible)) return data.bible;
+ throw new Error('The Bible data has an unexpected format.');
+}
+
+async function getCompleteBibleJSON(){
+ // Reuse a previously downloaded copy first. This is what makes the full text
+ // available offline after the first successful connection.
+ let cache=null;
+ if('caches' in window){
+  try{
+   cache=await caches.open(BIBLE_DATA_CACHE);
+   for(const url of BIBLE_DATA_URLS){
+    const saved=await cache.match(url);
+    if(saved){
+     const data=await saved.json();
+     if(extractVerseRows(data).length>=30000)return data;
+    }
+   }
+  }catch(e){ /* Try the network if local cache is unavailable or invalid. */ }
+ }
+ let lastError=null;
+ for(const url of BIBLE_DATA_URLS){
+  try{
+   const response=await fetch(url,{mode:'cors'});
+   if(!response.ok)throw new Error(`Bible data download failed (${response.status}).`);
+   const copy=response.clone();
+   const data=await response.json();
+   if(extractVerseRows(data).length<30000)throw new Error('The downloaded Bible data is incomplete.');
+   if(cache){
+    try{await cache.put(url,copy);}catch(e){/* The app still works online if storage is unavailable. */}
+   }
+   return data;
+  }catch(error){lastError=error;}
+ }
+ throw lastError || new Error('The complete Bible could not be downloaded.');
+}
+
+function normaliseBibleRows(data){
+ const rows=extractVerseRows(data);
+ const result=[];
+ for(const row of rows){
+  if(!row || !row.book || !row.chapter || !row.verse || !row.text) continue;
+  const book=String(row.book).trim();
+  const chapter=Number(row.chapter);
+  const verseNumber=Number(row.verse);
+  if(!Number.isInteger(chapter)||!Number.isInteger(verseNumber)) continue;
+  const ref=`${book} ${chapter}:${verseNumber}`;
+  const note=curatedNoteMap.get(ref);
+  const study=note || getGuidedStudyNotes(book,chapter,verseNumber);
+  result.push({
+   ref,
+   text:String(row.text).trim(),
+   context:study.context,
+   meaning:study.meaning,
+   application:study.application,
+   hasExpandedNotes:Boolean(note)
+  });
+ }
+ if(result.length<30000) throw new Error('The Bible data did not contain the expected number of verses.');
+ return result;
+}
+
 let current=-1, mode='verse', lastRightAt=-1, recent=[];
 const $=id=>document.getElementById(id);
-function chooseVerse(){let pool=verses.map((_,i)=>i).filter(i=>i!==current&&!recent.includes(i));if(!pool.length){recent=[];pool=verses.map((_,i)=>i).filter(i=>i!==current)}const n=pool[Math.floor(Math.random()*pool.length)];current=n;recent.push(n);if(recent.length>Math.min(5,verses.length-1))recent.shift();showVerse();}
-function showVerse(){if(current<0)chooseVerse();mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;$('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');$('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';}
-function showExplanation(){if(current<0)chooseVerse();mode='explanation';const v=verses[current];$('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');$('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;$('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';}
+function chooseVerse(){
+ if(!verses.length)return;
+ let pool=verses.map((_,i)=>i).filter(i=>i!==current&&!recent.includes(i));
+ if(!pool.length){recent=[];pool=verses.map((_,i)=>i).filter(i=>i!==current)}
+ const n=pool[Math.floor(Math.random()*pool.length)];
+ current=n;recent.push(n);
+ if(recent.length>Math.min(5,verses.length-1))recent.shift();
+ showVerse();
+}
+function showVerse(){
+ if(!verses.length)return;
+ if(current<0){chooseVerse();return;}
+ mode='verse';$('verseText').textContent=verses[current].text;$('reference').textContent=verses[current].ref;
+ $('explanation').classList.add('hidden');$('verseText').classList.remove('hidden');$('reference').classList.remove('hidden');
+ $('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';
+}
+function showExplanation(){
+ if(!verses.length)return;
+ if(current<0){chooseVerse();return;}
+ mode='explanation';const v=verses[current];
+ $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('explanation').classList.remove('hidden');
+ $('explainRef').textContent=v.ref;$('contextText').textContent=v.context;$('meaningText').textContent=v.meaning;$('applicationText').textContent=v.application;
+ $('status').textContent='Tilt right for a new verse. Tilt left for an explanation.';
+}
+async function initialiseBible(){
+ try{
+  $('verseText').textContent='Loading the complete Bible…';
+  $('reference').textContent='Downloading 66 books · 31,098 verses';
+  const data=await getCompleteBibleJSON();
+  verses=normaliseBibleRows(data);
+  $('status').textContent=`Complete WEBU Bible loaded: ${verses.length.toLocaleString()} verses.`;
+  chooseVerse();
+ }catch(error){
+  // Keep the original 12 curated examples usable if the first full download cannot complete.
+  console.error('Could not load full Bible:',error);
+  verses=curatedNotes.map(v=>({...v,hasExpandedNotes:true}));
+  current=-1;recent=[];
+  $('verseText').textContent='The complete Bible could not be loaded.';
+  $('reference').textContent='Connect to the internet and reopen the app. Showing sample passages for now.';
+  $('status').textContent='Only the 12 sample passages are available until the full Bible downloads successfully.';
+  const notice=document.createElement('div');notice.className='data-notice';notice.textContent='The complete Bible has not downloaded yet. Connect to the internet and refresh to load all 31,098 verses. The 12 sample passages are shown for now.';
+  const footer=document.querySelector('.footer');if(footer&&!document.querySelector('.data-notice'))footer.parentNode.insertBefore(notice,footer);
+  chooseVerse();
+ }
+}
 function leftAction(){showExplanation();}
 function rightAction(){chooseVerse();}
 // Tilt sensitivity is intentionally conservative so ordinary hand movement does not
@@ -206,7 +346,7 @@ if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 
-chooseVerse();
+initialiseBible();
 startMotionOnOpen();
 </script>
 </body>

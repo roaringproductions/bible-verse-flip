@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flip-a-verse-v15';
+const CACHE_NAME = 'flip-a-verse-v17';
 const CACHE_PREFIX = 'flip-a-verse-';
 const APP_FILES = [
   './',
@@ -17,7 +17,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== 'flip-a-verse-bible-data-v1')
           .map(key => caches.delete(key))
     ))
   );

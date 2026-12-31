@@ -116,7 +116,7 @@ function getCuratedNote(book,chapter,verse){
 // Public-domain Bible commentary and openly licensed study notes are loaded only
 // when a reader opens an explanation. Each downloaded chapter is cached locally.
 const COMMENTARY_API = 'https://bible.helloao.org/api/c';
-const COMMENTARY_CACHE = 'fave-commentary-v1';
+const COMMENTARY_CACHE = 'fave-commentary-v2';
 const commentaryMemory = new Map();
 const COMMENTARY_SOURCES = [
  {id:'tyndale', name:'Tyndale Open Study Notes', role:'Modern study notes', license:'CC BY-SA 4.0'},
@@ -146,25 +146,33 @@ function getBookApiId(book){
  return BOOK_API_IDS[key] || (/^(?:[1-3])?[A-Z]{2,3}$/i.test(book) ? String(book).toUpperCase() : null);
 }
 function cleanCommentaryText(value){
- if(typeof value==='string') return value.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/[\t ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ if(typeof value==='string'){
+  return value
+   .replace(/<br\s*\/?\s*>/gi,'\n')
+   .replace(/<[^>]*>/g,' ')
+   .replace(/&nbsp;/gi,' ')
+   .replace(/&amp;/gi,'&')
+   .replace(/&quot;/gi,'"')
+   .replace(/&#39;|&apos;/gi,"'")
+   .replace(/[ \t]+\n/g,'\n')
+   .replace(/\n{3,}/g,'\n\n')
+   .trim();
+ }
  if(Array.isArray(value)) return value.map(cleanCommentaryText).filter(Boolean).join('\n\n');
  if(value && typeof value==='object'){
-  if(typeof value.text==='string')return cleanCommentaryText(value.text);
-  if(typeof value.content==='string'||Array.isArray(value.content))return cleanCommentaryText(value.content);
+  if(typeof value.text==='string') return cleanCommentaryText(value.text);
+  if(typeof value.content==='string'||Array.isArray(value.content)) return cleanCommentaryText(value.content);
  }
  return '';
 }
 function extractCommentaryVerse(data, verseNumber){
+ // The API's simplified chapter format stores each verse as a numbered item
+ // whose content is a complete string. Keep that complete note intact.
  const items=data?.chapter?.content || data?.content || [];
- if(!Array.isArray(items))return '';
- const matching=items.filter(item=>{
-  if(!item)return false;
-  if(Number(item.number)===Number(verseNumber))return true;
-  const first=Number(item.firstVerse ?? item.startVerse ?? item.verseStart);
-  const last=Number(item.lastVerse ?? item.endVerse ?? item.verseEnd);
-  return Number.isFinite(first)&&Number.isFinite(last)&&verseNumber>=first&&verseNumber<=last;
- });
- return matching.map(item=>cleanCommentaryText(item.content ?? item.text ?? item)).filter(Boolean).join('\n\n');
+ if(!Array.isArray(items)) return '';
+ const item=items.find(entry => entry && entry.type==='verse' && Number(entry.number)===Number(verseNumber));
+ if(!item) return '';
+ return cleanCommentaryText(item.text ?? item.content ?? '');
 }
 async function fetchCommentaryChapter(source, bookId, chapterNumber){
  const url=`${COMMENTARY_API}/${source.id}/${bookId}/${chapterNumber}.simple.json`;
@@ -187,146 +195,100 @@ async function fetchCommentaryChapter(source, bookId, chapterNumber){
 function getSurroundingPassage(verse){
  const rows=verses.filter(x=>x.bookId===verse.bookId&&x.chapterNumber===verse.chapterNumber);
  const idx=rows.findIndex(x=>x.verseNumber===verse.verseNumber);
- if(idx<0)return '';
+ if(idx<0) return '';
  const before=idx>0?rows[idx-1]:null;
  const after=idx<rows.length-1?rows[idx+1]:null;
- return [before,after].filter(Boolean).map(x=>`${x.ref} — ${x.text}`).join(' ');
+ return [before,after].filter(Boolean).map(x=>`${x.ref} — ${x.text}`).join('\n\n');
 }
-
-// Keep explanations concise for mobile, but NEVER cut a sentence or word mid-stream.
-// These are soft targets: Context 28 words, Meaning 40 words, Application 25 words.
-function wordsIn(text){return (String(text||'').match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length;}
-function sentenceList(text){
- const clean=cleanCommentaryText(text).replace(/\s+/g,' ').trim();
- return clean.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'(])/u)
-  .map(x=>x.trim())
-  .filter(x=>x.length>35&&!/^see also\b/i.test(x)&&!/^cross references?\b/i.test(x));
+function commentaryParagraphs(text){
+ return cleanCommentaryText(text)
+  .replace(/\r/g,'\n')
+  .split(/\n\s*\n+/)
+  .map(p=>p.replace(/[ \t]+/g,' ').trim())
+  .filter(p=>p.length>35)
+  .filter(p=>!/^see also\b/i.test(p))
+  .filter(p=>!/^cross references?\b/i.test(p))
+  .filter(p=>!/^passages? for further study\b/i.test(p));
 }
-function compactNarrative(text,maxWords){
- // Select whole sentences only. maxWords is a soft target, never a truncation
- // point: a complete sentence may take us slightly over the target, but no
- // sentence is cut off and no ellipsis is added to an unfinished thought.
- const sentences=sentenceList(text);
- const selected=[];
- let used=0;
- for(const sentence of sentences){
-  const count=wordsIn(sentence);
-  if(!count)continue;
-  if(selected.length===0){
-   // Always keep at least one complete sentence, even if it exceeds the target.
-   selected.push(sentence);
-   used=count;
-   if(used>=maxWords)break;
-   continue;
-  }
-  if(used+count<=maxWords){
-   selected.push(sentence);
-   used+=count;
-   continue;
-  }
-  // If the section is still very short, allow one more complete sentence.
-  // Otherwise stop cleanly at the preceding sentence boundary.
-  if(used < maxWords*0.55 && count <= maxWords){
-   selected.push(sentence);
-  }
-  break;
+function countWords(text){
+ return (String(text||'').match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length;
+}
+function wholeParagraphSelection(paragraphs,targetWords){
+ const chosen=[]; let total=0;
+ for(const paragraph of paragraphs){
+  const count=countWords(paragraph);
+  if(!count) continue;
+  if(chosen.length===0){chosen.push(paragraph);total=count;continue;}
+  if(total+count>targetWords) break;
+  chosen.push(paragraph);total+=count;
  }
- return selected.join(' ');
+ return chosen.join('\n\n');
 }
-function findVerseCommentary(commentaryResults,verse,preferredIds){
- for(const id of preferredIds){
-  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
-  if(!result)continue;
-  const text=extractCommentaryVerse(result.data,verse.verseNumber);
-  if(text&&wordsIn(text)>8)return {source:result.source,text};
- }
- return null;
-}
-function pickContext(commentaryResults, verse){
- const preferred=['tyndale','matthew-henry','john-gill','jamieson-fausset-brown','adam-clarke'];
- for(const id of preferred){
-  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
-  if(!result)continue;
-  const chapterIntro=cleanCommentaryText(result.data?.chapter?.introduction);
-  const bookIntro=cleanCommentaryText(result.data?.book?.introduction);
-  const intro=chapterIntro||bookIntro;
-  if(intro){
-   const concise=compactNarrative(intro,28);
-   if(concise)return concise;
+function pickContextFromResult(result,verse){
+ if(result?.data){
+  const intro=cleanCommentaryText(result.data.chapter?.introduction || result.data.book?.introduction || '');
+  const paragraphs=commentaryParagraphs(intro);
+  if(paragraphs.length){
+   // Select complete contextual paragraphs; never cut a sentence or splice sources.
+   const shortParagraphs=paragraphs.filter(p=>countWords(p)<=115);
+   if(shortParagraphs.length) return wholeParagraphSelection(shortParagraphs,95);
+   return paragraphs[0];
   }
  }
- const nearby=getSurroundingPassage(verse);
- if(nearby)return compactNarrative(nearby,28)||`This verse appears in ${verse.bookName} ${verse.chapterNumber}, where the surrounding passage gives the immediate setting for its message.`;
- return `This verse appears in ${verse.bookName}, chapter ${verse.chapterNumber}. Read it alongside the surrounding passage to understand the situation being addressed.`;
-}
-function collectMeaning(commentaryResults, verse){
- const preferred=['tyndale','john-gill','matthew-henry','jamieson-fausset-brown','adam-clarke'];
- const selected=findVerseCommentary(commentaryResults,verse,preferred);
- if(!selected)return '';
- // Use one primary verse-specific commentary. Only supplement it when very brief,
- // and never let the combined Meaning section exceed 40 words.
- let text=compactNarrative(selected.text,40);
- if(wordsIn(text)<20){
-  const second=findVerseCommentary(commentaryResults,verse,preferred.filter(id=>id!==selected.source.id));
-  if(second){
-   const remaining=Math.max(0,40-wordsIn(text));
-   const extra=remaining?compactNarrative(second.text,remaining):'';
-   if(extra)text=(text+' '+extra).trim();
-  }
+ const surrounding=getSurroundingPassage(verse);
+ if(surrounding){
+  return `This verse sits within ${verse.bookName} ${verse.chapterNumber}. The verses immediately around it are included here so the passage can be read in its original flow.\n\n${surrounding}`;
  }
- return compactNarrative(text,40);
+ return `This verse is part of ${verse.bookName} ${verse.chapterNumber}. Read the whole chapter to follow the argument and understand how this verse fits its setting.`;
 }
-function buildApplication(commentaryResults, verse){
- const candidateSources=['matthew-henry','tyndale','john-gill','jamieson-fausset-brown','adam-clarke'];
- const actionWords=/\b(let us|we should|we ought|we must|should|ought to|must|take heed|learn|remember|practice|practise|pray|trust|believe|love|forgive|serve|obey|repent|seek|follow|walk in|be faithful|be patient|be humble|give thanks|encourage|warns us|calls us to|invites us to|therefore|let him|let them|let the reader)\b/i;
- const meaning=findVerseCommentary(commentaryResults,verse,['tyndale','john-gill','matthew-henry','jamieson-fausset-brown','adam-clarke']);
- const meaningSentences=new Set(sentenceList(meaning?.text||'').map(x=>x.toLowerCase()));
+function selectVerseCommentary(results,verse){
+ const preference=['tyndale','matthew-henry','john-gill','jamieson-fausset-brown','adam-clarke'];
  const candidates=[];
- for(const id of candidateSources){
-  const result=commentaryResults.find(x=>x.source.id===id&&x.data);
-  if(!result)continue;
+ for(const id of preference){
+  const result=results.find(x=>x.source.id===id&&x.data);
+  if(!result) continue;
   const note=extractCommentaryVerse(result.data,verse.verseNumber);
-  if(!note)continue;
-  const sentences=sentenceList(note).filter(sentence=>actionWords.test(sentence)&&!meaningSentences.has(sentence.toLowerCase()));
-  for(const sentence of sentences){
-   candidates.push(sentence);
-   if(wordsIn(candidates.join(' '))>=25)break;
-  }
-  if(wordsIn(candidates.join(' '))>=25)break;
+  const paragraphs=commentaryParagraphs(note);
+  if(!paragraphs.length) continue;
+  const words=countWords(paragraphs.join(' '));
+  candidates.push({...result,note,paragraphs,words});
+  // Prefer modern Tyndale notes when present and reasonably sized.
+  if(id==='tyndale' && words<=320) return candidates[candidates.length-1];
  }
- let application=compactNarrative(candidates.join(' '),25);
- if(!application){
-  // Use a short concluding observation from the commentary when it contains
-  // no explicit exhortation; do not substitute a generic reflection prompt.
-  for(const id of candidateSources){
-   const result=commentaryResults.find(x=>x.source.id===id&&x.data);
-   if(!result)continue;
-   const note=extractCommentaryVerse(result.data,verse.verseNumber);
-   const sentences=sentenceList(note).filter(x=>!meaningSentences.has(x.toLowerCase()));
-   if(sentences.length){application=compactNarrative(sentences.slice(-2).join(' '),25);if(application)break;}
-  }
- }
- return application||'The available commentary does not provide a separate practical application for this verse.';
+ if(!candidates.length) return null;
+ // If Tyndale has no note, use the shortest complete verse-specific entry
+ // from one source. Do not merge or sentence-slice different commentators.
+ const suitable=candidates.filter(x=>x.words<=360);
+ if(!suitable.length) return null;
+ suitable.sort((a,b)=>a.words-b.words);
+ return suitable[0];
+}
+function selectApplication(selected,meaningText){
+ // Use a complete paragraph from the same commentator as the Meaning section.
+ // Never assemble an application from fragments or a second commentator.
+ const practical=/\b(should|must|ought|we are called|we are to|let us|learn|remember|practice|practise|pray|trust|believe|love|forgive|serve|obey|repent|seek|follow|be faithful|be patient|be humble|give thanks|encourage|warn|invites|calls|urges|apply|application)\b/i;
+ const meaningParagraphs=new Set(String(meaningText||'').split(/\n\s*\n+/).map(p=>p.trim()));
+ const paragraphs=selected.paragraphs.filter(p=>!meaningParagraphs.has(p.trim()));
+ const candidates=paragraphs.filter(p=>practical.test(p)&&countWords(p)<=115);
+ if(candidates.length) return candidates[candidates.length-1];
+ // If the note has no explicit application paragraph, state that honestly.
+ return 'This commentary explains the verse but does not provide a separate practical application.';
 }
 async function loadVerseStudy(verse){
  const bookId=verse.bookId||getBookApiId(verse.bookName);
- if(!bookId)throw new Error(`Book identifier not recognised: ${verse.bookName}`);
+ if(!bookId) throw new Error(`Book identifier not recognised: ${verse.bookName}`);
  const results=await Promise.all(COMMENTARY_SOURCES.map(async source=>{
   try{return {source,data:await fetchCommentaryChapter(source,bookId,verse.chapterNumber)};}
   catch(error){console.info(`Commentary unavailable: ${source.id}`,error);return {source,data:null,error};}
  }));
- const context=pickContext(results,verse);
- const meaning=collectMeaning(results,verse);
- const application=buildApplication(results,verse);
- const available=results.filter(x=>x.data&&extractCommentaryVerse(x.data,verse.verseNumber));
- if(!meaning){
-  const chapterIntro=context;
-  throw new Error(chapterIntro.includes('Surrounding passage')
-   ? 'The selected verse has no verse-specific entry in the available commentary sources.'
-   : 'No commentary could be retrieved for this verse. Please check your connection and try again.');
+ const selected=selectVerseCommentary(results,verse);
+ if(!selected){
+  throw new Error('No concise, verse-specific commentary is available for this passage in the selected sources.');
  }
- const sourceNames=available.slice(0,2).map(x=>x.source.name).join(', ');
- return {context,meaning,application,sourceNames};
+ const context=pickContextFromResult(selected,verse);
+ const meaning=wholeParagraphSelection(selected.paragraphs,190);
+ const application=selectApplication(selected,meaning);
+ return {context,meaning,application,sourceNames:selected.source.name};
 }
 
 function extractVerseRows(data){
@@ -436,7 +398,7 @@ async function showExplanation(){
  $('contextText').textContent='Loading the passage background and surrounding verses…';
  $('meaningText').textContent='Retrieving verse-specific commentary…';
  $('applicationText').textContent='Looking for practical observations in the commentaries…';
- $('commentarySources').textContent='Concise, complete-sentence commentary is retrieved and saved on this device for later reading.';
+ $('commentarySources').textContent='A single verse-specific commentary is being loaded. Complete paragraphs are kept intact and saved on this device for later reading.';
  $('status').textContent='Loading detailed commentary for '+v.ref+'…';
  try{
   const study=await loadVerseStudy(v);
@@ -449,10 +411,15 @@ async function showExplanation(){
  }catch(error){
   console.error('Could not load commentary:',error);
   if(requestId!==explanationRequestId||mode!=='explanation')return;
-  $('contextText').textContent='The verse remains available, but the passage background could not be loaded. Please check your internet connection or reopen an explanation for a previously cached chapter.';
-  $('meaningText').textContent='No verse-specific commentary was retrieved. The app will not replace it with generic study prompts.';
-  $('applicationText').textContent='A separate practical application is not available because the source commentary could not be retrieved.';
-  $('commentarySources').textContent='Commentary service: Free Use Bible API. Previously opened commentary chapters may still be available offline.';
+  const unavailable=/No concise, verse-specific commentary/i.test(String(error?.message||''));
+  $('contextText').textContent=unavailable
+   ? `This verse is from ${v.bookName} ${v.chapterNumber}. A concise, verse-specific study note could not be verified in the available commentary sources.`
+   : 'The verse remains available, but its study note could not be loaded. Check your internet connection and try again.';
+  $('meaningText').textContent=unavailable
+   ? 'No reliable explanation is displayed for this selection. The app will not substitute unrelated commentary or stitched-together text.'
+   : 'The commentary service did not return a readable note. Please try again when connected.';
+  $('applicationText').textContent='No practical application is displayed when the source material does not support one clearly.';
+  $('commentarySources').textContent='Study notes are drawn from identified commentary sources and are cached after they are opened.';
   $('status').textContent='Commentary not available for '+v.ref+'.';
  }
 }

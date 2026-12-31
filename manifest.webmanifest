@@ -1,25 +1,25 @@
 {
-  "id": "./",
+  "id": "https://len2812.github.io/bible-verse-flip/",
   "name": "Flip A Verse",
   "short_name": "Flip A Verse",
   "description": "A new verse. A deeper understanding. Tilt right for a new verse; tilt left for an explanation.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "https://len2812.github.io/bible-verse-flip/",
+  "scope": "https://len2812.github.io/bible-verse-flip/",
   "display": "standalone",
   "background_color": "#f4f1e8",
   "theme_color": "#17251e",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "https://len2812.github.io/bible-verse-flip/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "https://len2812.github.io/bible-verse-flip/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

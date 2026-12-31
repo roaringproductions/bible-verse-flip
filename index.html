@@ -193,8 +193,8 @@ function getSurroundingPassage(verse){
  return [before,after].filter(Boolean).map(x=>`${x.ref} — ${x.text}`).join(' ');
 }
 
-// Keep explanations close to the original curated notes (about 75–95 words total).
-// Per-section caps: Context 28 words, Meaning 40 words, Application 25 words.
+// Keep explanations concise for mobile, but NEVER cut a sentence or word mid-stream.
+// These are soft targets: Context 28 words, Meaning 40 words, Application 25 words.
 function wordsIn(text){return (String(text||'').match(/\b[\p{L}\p{N}’'-]+\b/gu)||[]).length;}
 function sentenceList(text){
  const clean=cleanCommentaryText(text).replace(/\s+/g,' ').trim();
@@ -203,15 +203,31 @@ function sentenceList(text){
   .filter(x=>x.length>35&&!/^see also\b/i.test(x)&&!/^cross references?\b/i.test(x));
 }
 function compactNarrative(text,maxWords){
+ // Select whole sentences only. maxWords is a soft target, never a truncation
+ // point: a complete sentence may take us slightly over the target, but no
+ // sentence is cut off and no ellipsis is added to an unfinished thought.
  const sentences=sentenceList(text);
- const selected=[];let used=0;
+ const selected=[];
+ let used=0;
  for(const sentence of sentences){
   const count=wordsIn(sentence);
   if(!count)continue;
-  if(used+count<=maxWords){selected.push(sentence);used+=count;continue;}
-  if(!selected.length){
-   const words=sentence.split(/\s+/).slice(0,maxWords);
-   selected.push(words.join(' ').replace(/[;,.:!?-]+$/,'')+'…');
+  if(selected.length===0){
+   // Always keep at least one complete sentence, even if it exceeds the target.
+   selected.push(sentence);
+   used=count;
+   if(used>=maxWords)break;
+   continue;
+  }
+  if(used+count<=maxWords){
+   selected.push(sentence);
+   used+=count;
+   continue;
+  }
+  // If the section is still very short, allow one more complete sentence.
+  // Otherwise stop cleanly at the preceding sentence boundary.
+  if(used < maxWords*0.55 && count <= maxWords){
+   selected.push(sentence);
   }
   break;
  }
@@ -420,7 +436,7 @@ async function showExplanation(){
  $('contextText').textContent='Loading the passage background and surrounding verses…';
  $('meaningText').textContent='Retrieving verse-specific commentary…';
  $('applicationText').textContent='Looking for practical observations in the commentaries…';
- $('commentarySources').textContent='Brief, verse-specific notes are retrieved and saved on this device for later reading.';
+ $('commentarySources').textContent='Concise, complete-sentence commentary is retrieved and saved on this device for later reading.';
  $('status').textContent='Loading detailed commentary for '+v.ref+'…';
  try{
   const study=await loadVerseStudy(v);

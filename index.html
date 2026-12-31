@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17251e">
-<meta name="description" content="Swipe to turn Bible verses and explore pastor interpretations.">
+<meta name="description" content="Swipe to explore Bible verses and pastor interpretations.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flip A Verse">
@@ -90,7 +90,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   </div>
 </section>
 <div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Show verse&nbsp;&nbsp; · &nbsp;→ Choose pastors</div>
-<div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
+<div class="hidden" aria-hidden="true"><div id="status" role="status"></div></div>
  <footer class="footer">
 
   <div>The Bible verses are taken from the World English Bible Updated (WEBU). Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations.</div>
@@ -375,7 +375,7 @@ function showPastorInterpretations(){
  if(current<0){chooseVerse();return;}
  const enteringFromVerse=mode!=='interpretations';
  mode='interpretations';const v=verses[current];
- if(enteringFromVerse){ignoreProgrammaticScrollUntil=Date.now()+250;$('interpretations').scrollTop=0;}
+ if(enteringFromVerse){$('interpretations').scrollTop=0;}
  $('verseText').classList.add('hidden');$('reference').classList.add('hidden');$('interpretations').classList.remove('hidden');
  $('interpretationsRef').textContent=v.ref;
  const list=$('pastorInterpretationList');
@@ -427,150 +427,7 @@ async function initialiseBible(){
   const footer=document.querySelector('.footer');if(footer&&!document.querySelector('.data-notice'))footer.parentNode.insertBefore(notice,footer);
  }
 }
-function leftAction(){showPastorInterpretations();}
-function rightAction(){chooseVerse();}
-// Legacy orientation helpers remain unused; navigation is controlled by screen swipes.
-// Only the scroll pause is new: it suppresses accidental movement while the user scrolls,
-// but it does NOT recalibrate the neutral phone angle after every scroll.
-const TILT_TRIGGER_DEG = 22;
-const TILT_RETURN_DEG = 8;
-const TILT_HOLD_MS = 140;
-const RETURN_HOLD_MS = 280;
-const ACTION_COOLDOWN_MS = 650;
-const FILTER_SAMPLES = 5;
-const CALIBRATION_SAMPLES = 8;
-let enabled=false, baseGamma=null, armed=true, lastAction=0, neutralSince=0;
-let gammaSamples=[], candidateDirection=0, candidateSince=0, calibrationSamples=[];
-let scrollActiveUntil=0, ignoreProgrammaticScrollUntil=0;
-function setSensor(on,label){$('sensorDot').classList.toggle('on',on);$('sensorLabel').textContent=label;}
-function normaliseAngle(a){while(a>180)a-=360;while(a< -180)a+=360;return a;}
-function average(values){return values.reduce((sum,value)=>sum+value,0)/values.length;}
-function screenAngle(){
- const raw=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
- return ((raw%360)+360)%360;
-}
-function lateralTiltReading(e){
- const angle=screenAngle();
- // Gamma is the left/right axis in portrait. Beta is the corresponding axis in landscape.
- if(angle===90)return typeof e.beta==='number'?e.beta:e.gamma;
- if(angle===180)return typeof e.gamma==='number'?-e.gamma:e.gamma;
- if(angle===270)return typeof e.beta==='number'?-e.beta:e.gamma;
- return e.gamma;
-}
-function beginTiltCalibration(message='Hold your phone normally for a moment.'){
- baseGamma=null;gammaSamples=[];calibrationSamples=[];
- candidateDirection=0;candidateSince=0;neutralSince=0;armed=true;
- setSensor(true,'Calibrating tilt…');
- $('status').textContent=message;
-}
-function handleOrientation(e){
- if(!enabled||!e)return;
- // Do not trigger while the pastor menu is open.
- if($('pastorPicker')&&$('pastorPicker').open){candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;return;}
- const reading=lateralTiltReading(e);
- if(typeof reading!=='number'||!Number.isFinite(reading))return;
- const now=Date.now();
- // Ignore sensor movement while the interpretation panel is actively scrolling.
- // Keep the original neutral reference; do not recalibrate to a possibly tilted position.
- if(now<scrollActiveUntil){candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;return;}
- if(baseGamma===null){
-  calibrationSamples.push(reading);
-  if(calibrationSamples.length>=CALIBRATION_SAMPLES){
-   baseGamma=average(calibrationSamples.slice(-CALIBRATION_SAMPLES));
-   gammaSamples=[];
-   setSensor(true,'Tilt active');
-   $('status').textContent='Tilt left for selected pastors’ interpretations. Tilt right for a new verse.';
-  }
-  return;
- }
- const rawDelta=normaliseAngle(reading-baseGamma);
- gammaSamples.push(rawDelta);
- if(gammaSamples.length>FILTER_SAMPLES)gammaSamples.shift();
- const delta=average(gammaSamples);
- // Re-arm only after the phone returns near its original neutral position.
- if(Math.abs(delta)<=TILT_RETURN_DEG){
-  candidateDirection=0;candidateSince=0;
-  if(!neutralSince)neutralSince=now;
-  if(now-neutralSince>=RETURN_HOLD_MS)armed=true;
-  return;
- }
- neutralSince=0;
- if(!armed||now-lastAction<ACTION_COOLDOWN_MS)return;
- const direction=delta>=TILT_TRIGGER_DEG?1:(delta<=-TILT_TRIGGER_DEG?-1:0);
- if(direction===0){candidateDirection=0;candidateSince=0;return;}
- if(candidateDirection!==direction){candidateDirection=direction;candidateSince=now;return;}
- if(now-candidateSince<TILT_HOLD_MS)return;
- // Reverse the sensor sign-to-action mapping: positive rotation is clockwise/right on this device.
- if(direction===1)rightAction();else leftAction();
- lastAction=now;armed=false;candidateDirection=0;candidateSince=0;
-}
-async function enableTilt(fromUserGesture=false){
- try{
-  if(!('DeviceOrientationEvent' in window)){
-   setSensor(false,'Motion sensor unavailable');
-   $('status').textContent='This browser does not provide phone orientation readings.';
-   return false;
-  }
-  // iOS Safari requires requestPermission() directly from a user gesture.
-  if(typeof DeviceOrientationEvent.requestPermission==='function'){
-   if(!fromUserGesture){
-    setSensor(false,'Ready — tap anywhere once');
-    $('status').textContent='On iPhone, tap once anywhere and allow motion access when prompted.';
-    return false;
-   }
-   const permission=await DeviceOrientationEvent.requestPermission();
-   if(permission!=='granted'){
-    setSensor(false,'Motion access not granted');
-    $('status').textContent='Motion access was not granted. Tap anywhere to try again, then choose Allow.';
-    return false;
-   }
-  }
-  enabled=true;lastAction=0;
-  window.removeEventListener('deviceorientation',handleOrientation,true);
-  window.addEventListener('deviceorientation',handleOrientation,true);
-  beginTiltCalibration('Hold your phone in your usual upright position briefly. Tilt left for interpretations; tilt right for a new verse.');
-  return true;
- }catch(err){
-  setSensor(false,'Motion access needs a tap');
-  $('status').textContent='Your phone requires a screen tap before motion access can start. Tap anywhere and allow access if asked.';
-  return false;
- }
-}
-
-// Automatically start on Android; iPhone asks for its required one-time user permission.
-function startMotionOnOpen(){
- if(!('DeviceOrientationEvent' in window)){
-  setSensor(false,'Motion sensor unavailable');
-  $('status').textContent='This browser does not provide phone orientation readings.';
-  return;
- }
- if(typeof DeviceOrientationEvent.requestPermission==='function'){
-  setSensor(false,'Ready — tap anywhere once');
-  $('status').textContent='On iPhone, tap once anywhere and allow motion access when prompted.';
-  const firstTap=()=>{if(!enabled)enableTilt(true);};
-  document.addEventListener('pointerdown',firstTap,{capture:true});
- }else{
-  enableTilt(false);
- }
-}
-
-function noteInterpretationScroll(){
- if(!enabled||mode!=='interpretations'||Date.now()<ignoreProgrammaticScrollUntil)return;
- scrollActiveUntil=Date.now()+350;
- candidateDirection=0;candidateSince=0;neutralSince=0;armed=false;
-}
-function attachTiltRecalibration(){
- const picker=$('pastorPicker');
- if(picker)picker.addEventListener('toggle',()=>{
-  if(enabled&&!picker.open)beginTiltCalibration('Pastor selection saved. Hold your phone normally briefly, then tilt.');
- });
- window.addEventListener('orientationchange',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
- if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{if(enabled)beginTiltCalibration('Phone orientation changed. Hold normally while tilt recalibrates.');});
- document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden)beginTiltCalibration('Welcome back. Hold your phone normally briefly, then tilt.');});
- const panel=$('interpretations');
- if(panel)panel.addEventListener('scroll',noteInterpretationScroll,{passive:true});
-}
-
+// Screen swipe gestures provide all navigation; device-tilt controls are removed.
 function setupSwipeGestures(){
  let startX=0,startY=0,startTarget=null,startTime=0;
  // Listen on the document so gestures work anywhere on the screen, not only on the verse card.

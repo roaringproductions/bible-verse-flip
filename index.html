@@ -319,44 +319,50 @@ function escapeHtml(value){
  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-const PASTOR_COUNTRIES={
- // Singapore
- 'Wu Yuzhuang':'Singapore',
- 'Rev. Lek Aik Wee':'Singapore',
- 'Rev. Mark Chen':'Singapore',
- 'Joseph Prince':'Singapore',
+const PASTOR_COUNTRIES = {
+  // Singapore
+  'Wu Yuzhuang': 'SG',
+  'Rev. Lek Aik Wee': 'SG',
+  'Rev. Mark Chen': 'SG',
+  'Joseph Prince': 'SG',
 
- // United Kingdom
- 'Alun Johnson':'UK',
- 'Mike Kirkpatrick':'UK',
- 'Marty Monteith':'UK',
- 'Hedley Clemo':'UK',
+  // United Kingdom
+  'Alun Johnson': 'UK',
+  'Mike Kirkpatrick': 'UK',
+  'Marty Monteith': 'UK',
+  'Hedley Clemo': 'UK',
 
- // United States
- 'Adrian Rogers':'US',
- 'Andy Stanley':'US',
- 'Beth Moore':'US',
- 'Billy Graham':'US',
- 'Bryan Chapell':'US',
- 'Chuck Swindoll':'US',
- 'Chip Ingram':'US',
- 'Craig Groeschel':'US',
- 'David Jeremiah':'US',
- 'David Platt':'US',
- 'Derwin Gray':'US',
- 'Francis Chan':'US',
- 'Gary Hamrick':'US',
- 'J.D. Greear':'US',
- 'John MacArthur':'US',
- 'John Piper':'US',
- 'Josh Howerton':'US',
- 'Joyce Meyer':'US',
- 'Levi Lusko':'US',
- 'Mike Fabarez':'US',
- 'R.C. Sproul':'US',
- 'Rick Warren':'US',
- 'Tim Keller':'US',
- 'Tony Evans':'US'
+  // United States
+  'Adrian Rogers': 'US',
+  'Alistair Begg': 'US',
+  'Andy Stanley': 'US',
+  'Beth Moore': 'US',
+  'BJ Rudge': 'US',
+  'Billy Graham': 'US',
+  'Bryan Chapell': 'US',
+  'Chip Ingram': 'US',
+  'Chuck Swindoll': 'US',
+  'Craig Groeschel': 'US',
+  'Daryl Black': 'US',
+  'David Jeremiah': 'US',
+  'David Platt': 'US',
+  'Derwin Gray': 'US',
+  'Francis Chan': 'US',
+  'Gary Hamrick': 'US',
+  'J.D. Greear': 'US',
+  'John MacArthur': 'US',
+  'John Miller': 'US',
+  'John Piper': 'US',
+  'Josh Howerton': 'US',
+  'Joyce Meyer': 'US',
+  'Levi Lusko': 'US',
+  'Mike Fabarez': 'US',
+  'Pete Scazzero': 'US',
+  'R.C. Sproul': 'US',
+  'Richard Owen': 'US',
+  'Rick Warren': 'US',
+  'Tim Keller': 'US',
+  'Tony Evans': 'US'
 };
 
 function setupPastorMenu(){

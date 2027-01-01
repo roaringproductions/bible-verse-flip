@@ -73,7 +73,7 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
   <div class="brand-quiet">A new verse. A deeper understanding.</div>
   <h1>Flip A Verse</h1>
   <div class="pastor-menu" id="pastorMenu">
-   <details id="pastorPicker">
+   <details id="pastorPicker" open>
     <summary><span>Choose pastors</span><span id="pastorSelectionLabel">All pastors selected</span></summary>
     <div class="pastor-picker-body">
      <div class="pastor-picker-tools"><button type="button" id="selectAllPastors">Select all</button><button type="button" id="clearPastors">Clear all</button></div>
@@ -91,25 +91,23 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
    <div id="pastorInterpretationList"></div>
   </div>
 </section>
-<div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Show verse</div>
+<div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Show verse&nbsp;&nbsp; · &nbsp;Tap “Choose pastors” to filter</div>
 <div class="hidden" aria-hidden="true"><div id="status" role="status"></div></div>
  <footer class="footer">
 
   <div>The Bible verses are taken from the World English Bible Updated (WEBU). Interpretations are attributed summaries of the linked pastors’ teaching, not verbatim quotations.</div>
   <br>
-  <div class="footer-links"><a href="#about" id="aboutLink">About Flip A Verse</a><span aria-hidden="true">·</span><a href="mailto:admin@roaring.trade?subject=Feedback%20on%20Flip%20A%20Verse&body=Hi%20Roaring%20Productions%2C%0A%0AI%27d%20like%20to%20share%20some%20feedback%20about%20Flip%20A%20Verse%3A%0A%0A" id="feedbackLink">Send Feedback</a></div>
-  <div class="copyright">© 2027 Roaring Productions. All rights reserved.</div>
+  <div class="footer-links"><a href="#about" id="aboutLink">About Flip A Verse</a><span aria-hidden="true">·</span><a href="mailto:lion@roaring.trade?subject=Feedback%20on%20Flip%20A%20Verse&body=Hi%20Lion%20Productions%2C%0A%0AI%27d%20like%20to%20share%20some%20feedback%20about%20Flip%20A%20Verse%3A%0A%0A" id="feedbackLink">Send Feedback</a></div>
+  <div class="copyright">© 2026 Lion Productions. All rights reserved.</div>
  </footer>
 </main>
 <div class="modal-backdrop" id="aboutBackdrop" hidden>
  <section class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <h2 id="aboutTitle">About Flip A Verse</h2>
-  
-
-
-  <p>Flip A Verse was created by Roaring Productions to make exploring God's Word an integral part of modern everyday living.</p>
-  <p>Whether you're waiting for your morning coffee, riding a train or winding down for the day, simply swipe to discover a new Bible verse and explore how different Bible teachers bring its message to life.</p>
-  <p>We hope Flip A Verse will become a handy companion in your daily walk of faith and wish you a deeper, richer and more frequent engagement with God's Word.</p>
+  <p>Flip A Verse was designed and developed by <strong>Lion Productions, based in Singapore,</strong> with the aim of making the exploration of Scripture a more engaging and enriching experience.</p>
+  <p>Turn the page to discover a new Bible verse, then explore how different pastors and Bible teachers interpret and explain it.</p>
+  <p>Our aim is to encourage deeper understanding, reflection and personal engagement with God's Word.</p>
+  <p>Bible verses are from the World English Bible Updated (WEBU). Pastor interpretations are attributed summaries of their respective teachings, with links to the original sources.</p>
   <button type="button" class="modal-close" id="closeAbout">Close</button>
  </section>
 </div>
@@ -179,6 +177,11 @@ const MIN_DISTINCT_PASTORS = 2;
 let qualifiedVerseReferences = [];
 const PASTOR_DATA_URL = './pastor-interpretations.json';
 const PASTOR_SELECTION_KEY = 'flip-a-verse-selected-pastors-v27';
+// Country labels describe each pastor's primary ministry base, not nationality.
+const PASTOR_COUNTRIES = {
+ 'Joseph Prince':'Singapore',
+ 'Alun Johnson':'UK'
+};
 let pastorData = null;
 let pastorInterpretations = [];
 let selectedPastors = new Set();
@@ -285,7 +288,7 @@ function setupPastorMenu(){
    if(mode==='interpretations')showPastorInterpretations();
    else if(current>=0&&!verseHasSelectedPastor(verses[current]))chooseVerse();
   });
-  const span=document.createElement('span');span.textContent=name;
+  const span=document.createElement('span');span.textContent=`${name} (${PASTOR_COUNTRIES[name]||'USA'})`;
   label.append(input,span);options.appendChild(label);
  });
  $('selectAllPastors').addEventListener('click',()=>{
@@ -401,9 +404,7 @@ function showPastorInterpretations(){
   list.innerHTML='<div class="no-pastors">No indexed interpretation from your selected pastors is available for this verse. Select more pastors or swipe left for another verse.</div>';
  }else{
   list.innerHTML=matches.map(item=>{
-   const support=Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length
-  ?`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${escapeHtml(item.supportingScriptures.join('; '))}</div>`
-  :'';
+   const support=`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length?escapeHtml(item.supportingScriptures.join('; ')):'Not separately listed in the available source.'}</div>`;
    const time=item.timestampSeconds!==null&&item.timestampSeconds!==undefined
      ?`<div class="pastor-meta">Video timestamp: ${Math.floor(item.timestampSeconds/60)}:${String(item.timestampSeconds%60).padStart(2,'0')}</div>`
      :'<div class="pastor-meta">No verified timestamp listed; open the source at its beginning.</div>';
@@ -415,7 +416,7 @@ function showPastorInterpretations(){
    const link2=pageUrl?`<a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer">Sermon notes / transcript</a>`:'';
    const sourceNote=item.sourceNote?`<div class="pastor-meta">${escapeHtml(item.sourceNote)}</div>`:'';
    const sourceKind=item.sourceKind?`<div class="pastor-meta">Source type: ${escapeHtml(item.sourceKind)}</div>`:'';
-   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p><div class="pastor-links">${link1}${link2}</div>${support}${time}${sourceKind}${sourceNote}</article>`;
+   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}${sourceKind}${sourceNote}<div class="pastor-links">${link1}${link2}</div></article>`;
   }).join('');
  }
  $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}. Swipe down to return to this verse.`;
@@ -437,6 +438,8 @@ async function initialiseBible(){
   chooseVerse();
  }catch(error){
   console.error('Flip A Verse could not initialise:',error);
+  const pastorOptions=$('pastorOptions');
+  if(pastorOptions)pastorOptions.innerHTML='<span class="selection-note">Pastor list could not be loaded. Check that pastor-interpretations.json is uploaded beside index.html, then refresh.</span>';
   $('verseText').textContent='The verse library could not be loaded.';
   $('reference').textContent='Connect to the internet and reopen the app. The Bible text and pastor source list must load first.';
   $('status').textContent='The verse library or pastor source file is unavailable.';

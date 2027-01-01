@@ -401,7 +401,9 @@ function showPastorInterpretations(){
   list.innerHTML='<div class="no-pastors">No indexed interpretation from your selected pastors is available for this verse. Select more pastors or swipe left for another verse.</div>';
  }else{
   list.innerHTML=matches.map(item=>{
-   const support=`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length?escapeHtml(item.supportingScriptures.join('; ')):'Not separately listed in the available source.'}</div>`;
+   const support=Array.isArray(item.supportingScriptures)&&item.supportingScriptures.length
+  ?`<div class="pastor-meta"><strong>Supporting Scriptures mentioned:</strong> ${escapeHtml(item.supportingScriptures.join('; '))}</div>`
+  :'';
    const time=item.timestampSeconds!==null&&item.timestampSeconds!==undefined
      ?`<div class="pastor-meta">Video timestamp: ${Math.floor(item.timestampSeconds/60)}:${String(item.timestampSeconds%60).padStart(2,'0')}</div>`
      :'<div class="pastor-meta">No verified timestamp listed; open the source at its beginning.</div>';
@@ -413,7 +415,7 @@ function showPastorInterpretations(){
    const link2=pageUrl?`<a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener noreferrer">Sermon notes / transcript</a>`:'';
    const sourceNote=item.sourceNote?`<div class="pastor-meta">${escapeHtml(item.sourceNote)}</div>`:'';
    const sourceKind=item.sourceKind?`<div class="pastor-meta">Source type: ${escapeHtml(item.sourceKind)}</div>`:'';
-   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p>${support}${time}${sourceKind}${sourceNote}<div class="pastor-links">${link1}${link2}</div></article>`;
+   return `<article class="pastor-record"><h3 class="pastor-name">${escapeHtml(item.pastor)}</h3><div class="pastor-ministry">${escapeHtml(item.ministry||'Ministry not identified in source')}</div><p class="pastor-sermon">${escapeHtml(item.sermonTitle||'Teaching on '+v.ref)} · discusses ${escapeHtml(item.passageDiscussed||v.ref)}</p><p class="pastor-summary">${escapeHtml(item.summary)}</p><div class="pastor-links">${link1}${link2}</div>${support}${time}${sourceKind}${sourceNote}</article>`;
   }).join('');
  }
  $('status').textContent=`Showing ${matches.length} selected pastor interpretation${matches.length===1?'':'s'} for ${v.ref}. Swipe down to return to this verse.`;

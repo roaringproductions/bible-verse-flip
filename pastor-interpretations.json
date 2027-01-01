@@ -1,43 +1,161 @@
-
 {
   "schemaVersion": 1,
   "collectionTitle": "Flip A Verse – Pastor Insights (multiple-pastor verses)",
-  "selectionNote": "The app includes only references with at least two distinct pastor interpretations in the current indexed source collection. 12 references qualify. Verse order follows the user-supplied popularity-ordered index; it is not claimed to be a statistically verified ranking of interpretation frequency.",
-  "editorialNote": "Each pastor entry is shown separately. Summaries are concise, attributed paraphrases of the linked source, not verbatim quotations and not a combined theological interpretation. YouTube video links and timestamps are shown where verified. Non-video sources are explicitly labelled. No unsupported source or timestamp is invented.",
+  "selectionNote": "Verses are shown only when at least two distinct pastors have qualifying interpretations. Singapore- and UK-based contributors have been added where a sermon, transcript or church-published notes could be verified.",
+  "editorialNote": "Each pastor entry is shown separately. Summaries are concise, attributed paraphrases of the linked source, not verbatim quotations and not a combined theological interpretation. YouTube video links and timestamps are shown where verified. Non-video sources are explicitly labelled. No unsupported source or timestamp is invented. Additional Singapore- and UK-based pastor records are concise attributed summaries of the linked source material. Where a source is a sermon listing or notes rather than a full transcript, that source type is stated explicitly.",
   "pastors": [
-    {"name": "Adrian Rogers", "ministry": "Love Worth Finding Ministries"},
-    {"name": "Alistair Begg", "ministry": "Truth For Life"},
-    {"name": "Andy Stanley", "ministry": "North Point Community Church"},
-    {"name": "Beth Moore", "ministry": "Living Proof Ministries"},
-    {"name": "BJ Rudge", "ministry": "Truth & Grace Fellowship"},
-    {"name": "Bryan Chapell", "ministry": "Ministry not separately identified in source"},
-    {"name": "Chip Ingram", "ministry": "Living on the Edge"},
-    {"name": "Christine Caine", "ministry": "Equip and Empower"},
-    {"name": "Craig Groeschel", "ministry": "Life.Church"},
-    {"name": "Daryl Black", "ministry": "Grace Family Church"},
-    {"name": "David Jeremiah", "ministry": "Turning Point Ministries"},
-    {"name": "David Platt", "ministry": "McLean Bible Church"},
-    {"name": "Derwin Gray", "ministry": "Transformation Church"},
-    {"name": "Francis Chan", "ministry": "Crazy Love Ministries"},
-    {"name": "Gary Hamrick", "ministry": "Cornerstone Chapel"},
-    {"name": "J.D. Greear", "ministry": "Summit Church"},
-    {"name": "John Miller", "ministry": "Revival Christian Fellowship"},
-    {"name": "John Piper", "ministry": "Desiring God"},
-    {"name": "Josh Howerton", "ministry": "Lakepointe Church"},
-    {"name": "Levi Lusko", "ministry": "Fresh Life Church"},
-    {"name": "Mike Fabarez", "ministry": "Focal Point Ministries / Ask Pastor Mike"},
-    {"name": "Pete Scazzero", "ministry": "Emotionally Healthy Discipleship"},
-    {"name": "Richard Owen", "ministry": "Midway Bible Baptist Church"},
-    {"name": "Rick Warren", "ministry": "Saddleback Church"},
-    {"name": "Tim Keller", "ministry": "Redeemer Presbyterian Church"},
-    {"name": "Billy Graham", "ministry": "Billy Graham Evangelistic Association"},
-    {"name": "R.C. Sproul", "ministry": "Ligonier Ministries / Saint Andrew’s Chapel"},
-    {"name": "John MacArthur", "ministry": "Grace to You"},
-    {"name": "Joyce Meyer", "ministry": "Joyce Meyer Ministries"},
-    {"name": "Tony Evans", "ministry": "The Urban Alternative"},
-    {"name": "Chuck Swindoll", "ministry": "Insight for Living"},
-    {"name": "Alun Johnson", "ministry": "Penuel Baptist Chapel, Wales"},
-    {"name": "Joseph Prince", "ministry": "New Creation Church, Singapore"}
+    {
+      "name": "Adrian Rogers",
+      "ministry": "Love Worth Finding Ministries"
+    },
+    {
+      "name": "Alistair Begg",
+      "ministry": "Truth For Life"
+    },
+    {
+      "name": "Andy Stanley",
+      "ministry": "North Point Community Church"
+    },
+    {
+      "name": "Beth Moore",
+      "ministry": "Living Proof Ministries"
+    },
+    {
+      "name": "BJ Rudge",
+      "ministry": "Truth & Grace Fellowship"
+    },
+    {
+      "name": "Bryan Chapell",
+      "ministry": "Ministry not separately identified in source"
+    },
+    {
+      "name": "Chip Ingram",
+      "ministry": "Living on the Edge"
+    },
+    {
+      "name": "Craig Groeschel",
+      "ministry": "Life.Church"
+    },
+    {
+      "name": "Daryl Black",
+      "ministry": "Grace Family Church"
+    },
+    {
+      "name": "David Jeremiah",
+      "ministry": "Turning Point Ministries"
+    },
+    {
+      "name": "David Platt",
+      "ministry": "McLean Bible Church"
+    },
+    {
+      "name": "Derwin Gray",
+      "ministry": "Transformation Church"
+    },
+    {
+      "name": "Francis Chan",
+      "ministry": "Crazy Love Ministries"
+    },
+    {
+      "name": "Gary Hamrick",
+      "ministry": "Cornerstone Chapel"
+    },
+    {
+      "name": "J.D. Greear",
+      "ministry": "Summit Church"
+    },
+    {
+      "name": "John Miller",
+      "ministry": "Revival Christian Fellowship"
+    },
+    {
+      "name": "John Piper",
+      "ministry": "Desiring God"
+    },
+    {
+      "name": "Josh Howerton",
+      "ministry": "Lakepointe Church"
+    },
+    {
+      "name": "Levi Lusko",
+      "ministry": "Fresh Life Church"
+    },
+    {
+      "name": "Mike Fabarez",
+      "ministry": "Focal Point Ministries / Ask Pastor Mike"
+    },
+    {
+      "name": "Pete Scazzero",
+      "ministry": "Emotionally Healthy Discipleship"
+    },
+    {
+      "name": "Richard Owen",
+      "ministry": "Midway Bible Baptist Church"
+    },
+    {
+      "name": "Rick Warren",
+      "ministry": "Saddleback Church"
+    },
+    {
+      "name": "Tim Keller",
+      "ministry": "Redeemer Presbyterian Church"
+    },
+    {
+      "name": "Billy Graham",
+      "ministry": "Billy Graham Evangelistic Association"
+    },
+    {
+      "name": "R.C. Sproul",
+      "ministry": "Ligonier Ministries / Saint Andrew’s Chapel"
+    },
+    {
+      "name": "John MacArthur",
+      "ministry": "Grace to You"
+    },
+    {
+      "name": "Joyce Meyer",
+      "ministry": "Joyce Meyer Ministries"
+    },
+    {
+      "name": "Tony Evans",
+      "ministry": "The Urban Alternative"
+    },
+    {
+      "name": "Chuck Swindoll",
+      "ministry": "Insight for Living"
+    },
+    {
+      "name": "Wu Yuzhuang",
+      "ministry": "City Harvest Church, Singapore"
+    },
+    {
+      "name": "Rev. Lek Aik Wee",
+      "ministry": "Blessed Hope Bible-Presbyterian Church, Singapore"
+    },
+    {
+      "name": "Rev. Mark Chen",
+      "ministry": "First Evangelical Reformed Church, Singapore"
+    },
+    {
+      "name": "Joseph Prince",
+      "ministry": "New Creation Church, Singapore"
+    },
+    {
+      "name": "Alun Johnson",
+      "ministry": "Penuel Baptist Chapel, Wales, UK"
+    },
+    {
+      "name": "Mike Kirkpatrick",
+      "ministry": "Surrey Reformed Baptist Church, UK"
+    },
+    {
+      "name": "Marty Monteith",
+      "ministry": "Christ Church Balham, London, UK"
+    },
+    {
+      "name": "Hedley Clemo",
+      "ministry": "Thatcham Evangelical Church, UK"
+    }
   ],
   "interpretations": [
     {
@@ -112,7 +230,9 @@
       "sermonTitle": "John 3:16 – The Love of God",
       "passageDiscussed": "John 3:16",
       "summary": "Jeremiah breaks the verse into its central claims: the extent of God’s love, the gift of His Son, the invitation to believe and the promise of eternal life. His teaching emphasises that the verse describes both the generosity of God’s love and the response of faith.",
-      "supportingScriptures": ["John 3:14–18"],
+      "supportingScriptures": [
+        "John 3:14–18"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=ytgHJAwWCKg",
       "sourcePage": null,
       "timestampSeconds": 584,
@@ -125,7 +245,9 @@
       "sermonTitle": "All Things Work Together for Good",
       "passageDiscussed": "Romans 8:28",
       "summary": "Hamrick cautions against treating the verse as a promise that every event will produce the outcome a person wants. He directs attention to the larger picture and to God’s purpose for those who love Him and are called according to His purpose.",
-      "supportingScriptures": ["Romans 8:18–30"],
+      "supportingScriptures": [
+        "Romans 8:18–30"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=lglb8Z8MitA",
       "sourcePage": null,
       "timestampSeconds": 834,
@@ -138,7 +260,9 @@
       "sermonTitle": "Teaching on Matthew 6:33",
       "passageDiscussed": "Matthew 6:25–34",
       "summary": "Rogers addresses Jesus’ teaching about priorities and worry. Seeking God’s kingdom and righteousness comes before being consumed by material needs; Jesus calls His hearers to place the Father’s rule first and trust Him with what they need.",
-      "supportingScriptures": ["Matthew 6:25–34"],
+      "supportingScriptures": [
+        "Matthew 6:25–34"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=udb8cpM4mWA",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -151,7 +275,9 @@
       "sermonTitle": "Be Strong And Fear Not",
       "passageDiscussed": "Joshua 1:1–9",
       "summary": "Miller teaches Joshua 1:1–9 as a charge to a new leader facing a demanding assignment. The command to be strong and courageous is grounded in God’s presence and in the instruction to remain attentive to God’s Word, not in Joshua’s personality or self-confidence.",
-      "supportingScriptures": ["Joshua 1:1–9"],
+      "supportingScriptures": [
+        "Joshua 1:1–9"
+      ],
       "sourceUrl": "https://www.revival.tv/sermons/joshua/strong-fear/",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -164,7 +290,9 @@
       "sermonTitle": "I Can Do All Things",
       "passageDiscussed": "Philippians 4:10–13",
       "summary": "Owen reads the verse with Paul’s statements in verses 11–12 about having plenty and experiencing need. The strength Christ provides is the strength to remain faithful and content in changing circumstances, not a promise that every ambition or desired achievement will succeed.",
-      "supportingScriptures": ["Philippians 4:11–12"],
+      "supportingScriptures": [
+        "Philippians 4:11–12"
+      ],
       "sourceUrl": "https://www.sermonaudio.com/sermons/2323164154795",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -177,7 +305,9 @@
       "sermonTitle": "Jesus Is the Way, the Truth and the Life",
       "passageDiscussed": "John 14:1–14",
       "summary": "Black focuses on Jesus’ direct claim about His identity and the way to the Father. The verse presents Jesus not simply as one guide among many, but as the way, truth and life; the surrounding conversation is Jesus preparing His disciples for His departure.",
-      "supportingScriptures": ["John 14:1–14"],
+      "supportingScriptures": [
+        "John 14:1–14"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=FDoYHTvcdMo",
       "sourcePage": null,
       "timestampSeconds": 75,
@@ -190,7 +320,9 @@
       "sermonTitle": "Casting All Your Cares",
       "passageDiscussed": "1 Peter 5:6–7",
       "summary": "Begg explains that Peter does not tell believers to deny anxiety, ignore it or run from it. The instruction is to cast their cares on God because He cares for them. Begg connects this with the preceding call to humility and with the pressures faced by the letter’s first readers.",
-      "supportingScriptures": ["1 Peter 5:6–7"],
+      "supportingScriptures": [
+        "1 Peter 5:6–7"
+      ],
       "sourceUrl": "https://www.truthforlife.org/resources/sermon/casting-all-your-cares/",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -749,7 +881,9 @@
       "sermonTitle": "God Did Not Spare His Own Son",
       "passageDiscussed": "Romans 8:28–32",
       "summary": "Piper reads the promise of Romans 8:28 within Paul’s larger argument about God’s saving purpose. He connects the believer’s present circumstances with God’s work of conforming His people to Christ and bringing them to glory. The surrounding verses provide the foundation for trusting God’s purpose when present events are hard to understand.",
-      "supportingScriptures": ["Romans 8:29–32"],
+      "supportingScriptures": [
+        "Romans 8:29–32"
+      ],
       "sourceUrl": "https://www.desiringgod.org/messages/god-did-not-spare-his-own-son",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -763,7 +897,9 @@
       "sermonTitle": "All Things for Good (Romans 8:28)",
       "passageDiscussed": "Romans 8:28–30",
       "summary": "Sproul explains that Paul is not saying every event is good in itself. Rather, God works through all things for the good of those who love Him and are called according to His purpose. Sproul places the promise within the wider passage about suffering, God’s providence and the future glory promised to believers.",
-      "supportingScriptures": ["Romans 8:18–30"],
+      "supportingScriptures": [
+        "Romans 8:18–30"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=_hyvK01OJh4",
       "sourcePage": "https://learn.ligonier.org/sermons/suffering-glory-part-2",
       "timestampSeconds": null,
@@ -777,7 +913,9 @@
       "sermonTitle": "The Extent of the Believer’s Security, Part B",
       "passageDiscussed": "Romans 8:28",
       "summary": "MacArthur addresses the promise that God works all things for the good of those who love Him, including the painful trials believers experience. The sermon examines the verse in relation to the security of the believer and asks how hardship can serve God’s good purpose rather than proving that He has abandoned His people.",
-      "supportingScriptures": ["Romans 8:28"],
+      "supportingScriptures": [
+        "Romans 8:28"
+      ],
       "sourceUrl": "https://www.sermonaudio.com/sermons/41715124136",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -819,7 +957,9 @@
       "sermonTitle": "Joshua – Message 7 of 40",
       "passageDiscussed": "Joshua 1:9",
       "summary": "Swindoll presents Joshua as a leader carrying the responsibility of guiding Israel into the land God had promised. The command to be strong and courageous is connected with God’s promise to accomplish what He has spoken. Swindoll draws attention to faithful obedience and trusting God’s provision despite the fears and uncertainties that accompany leadership.",
-      "supportingScriptures": ["Joshua 1"],
+      "supportingScriptures": [
+        "Joshua 1"
+      ],
       "sourceUrl": "https://www.youtube.com/watch?v=TuMjzOSplf0",
       "sourcePage": null,
       "timestampSeconds": null,
@@ -828,29 +968,115 @@
     },
     {
       "ref": "Psalm 23:4",
-      "pastor": "Joseph Prince",
-      "ministry": "New Creation Church",
-      "sermonTitle": "Present Help in Times of Trouble",
-      "passageDiscussed": "Psalm 23:4–6",
-      "summary": "Prince emphasises the words “walk through”: the valley is a season of trouble, not a permanent destination. The believer is not alone in the darkness. He encourages Christians to meditate on God's Word and see the Shepherd's presence as their source of hope. He also connects the table prepared in the presence of enemies with the Lord's Supper.",
-      "supportingScriptures": [],
-      "sourceUrl": "https://www.josephprince.com/sermon-notes/present-help-in-times-of-trouble",
+      "pastor": "Wu Yuzhuang",
+      "ministry": "City Harvest Church, Singapore",
+      "sermonTitle": "My Shepherd Protects Me",
+      "passageDiscussed": "Psalm 23:4–5",
+      "summary": "Wu explains the valley as a real experience of pain and difficulty, but not a place where the believer is abandoned. He presents the Shepherd’s rod and staff as pictures of Christ’s protection from dangers, and the prepared table as God’s sustaining provision even while opposition remains.",
+      "supportingScriptures": [
+        "John 10:11",
+        "Hosea 2:15"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Expa3r-nbX4",
       "sourcePage": null,
       "timestampSeconds": null,
-      "sourceKind": "Official sermon notes (not video)"
+      "sourceKind": "City Harvest Church sermon video; source description summarises the teaching"
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Rev. Lek Aik Wee",
+      "ministry": "Blessed Hope Bible-Presbyterian Church, Singapore",
+      "sermonTitle": "The LORD Is My Shepherd",
+      "passageDiscussed": "Psalm 23:1–6",
+      "summary": "Lek presents Psalm 23 as a picture of the Lord’s complete care. His outline identifies protection as a central part of that care, alongside provision, restoration, preservation and the Lord’s continuing presence.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.blessedhope.sg/2017/09/13/the-lord-is-my-shepherd-2/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Church sermon notes and linked audio"
+    },
+    {
+      "ref": "Psalm 23:1",
+      "pastor": "Rev. Mark Chen",
+      "ministry": "First Evangelical Reformed Church, Singapore",
+      "sermonTitle": "The Good Shepherd",
+      "passageDiscussed": "Psalm 23:1–6",
+      "summary": "Chen presents Psalm 23 as a beloved song because it reveals how deeply Christ loves and cares for His people. His sermon frames the Shepherd image as an expression of God’s providential care for the believer.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://theseed.info/sermon.php?id=2571",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Full church sermon manuscript"
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "Joseph Prince",
+      "ministry": "New Creation Church, Singapore",
+      "sermonTitle": "Protection From Deadly Viruses—Answers From Psalm 91",
+      "passageDiscussed": "Psalm 91:1–16",
+      "summary": "Prince teaches that the believer’s security begins with resting in Jesus’ finished work rather than living in fear. He connects dwelling in the Most High with receiving God’s peace and protection, and presents Psalm 91 as a promise to be meditated on in every area of life.",
+      "supportingScriptures": [
+        "Judges 6"
+      ],
+      "sourceUrl": "https://www.josephprince.com/index.php/sermon-notes/protection-from-deadly-viruses-answers-from-psalm-91",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Official sermon notes for a sermon preached in Singapore"
     },
     {
       "ref": "Psalm 23:4",
       "pastor": "Alun Johnson",
-      "ministry": "Penuel Baptist Chapel, Wales",
+      "ministry": "Penuel Baptist Chapel, Wales, UK",
       "sermonTitle": "Psalm 23",
       "passageDiscussed": "Psalm 23:3–4",
-      "summary": "Johnson explains that God's shepherding care is not limited to green pastures but extends into the darkest valleys. He emphasises the personal relationship between God and David, and explains the rod and staff as pictures of divine protection, provision and discipline. He connects this assurance with Jesus as the Good Shepherd in John 10.",
-      "supportingScriptures": ["John 10:10–11", "Exodus 34:6"],
+      "summary": "Johnson emphasises that the Shepherd’s care continues into the darkest valley. He explains the rod and staff as images of God’s protection, provision and discipline, and connects the psalm’s assurance with Jesus’ teaching about Himself as the Good Shepherd.",
+      "supportingScriptures": [
+        "John 10:10–11",
+        "Exodus 34:6"
+      ],
       "sourceUrl": "https://penuel-chapel-roch.wales/2022/06/13/june-5th-2022-alun-johnson/",
       "sourcePage": null,
       "timestampSeconds": null,
       "sourceKind": "Church sermon notes and transcript"
+    },
+    {
+      "ref": "Psalm 23:4",
+      "pastor": "Mike Kirkpatrick",
+      "ministry": "Surrey Reformed Baptist Church, UK",
+      "sermonTitle": "The LORD Is My Shepherd",
+      "passageDiscussed": "Psalm 23:1–6",
+      "summary": "Kirkpatrick explains that the Lord leads and protects His people in both prosperous and perilous seasons. The comfort of the valley is not the absence of danger, but the Shepherd’s presence with His sheep and His faithful guidance through it.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.sermonaudio.com/sermons/812191635285769",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Full sermon transcript"
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "Marty Monteith",
+      "ministry": "Christ Church Balham, London, UK",
+      "sermonTitle": "Dwelling in God’s Shelter",
+      "passageDiscussed": "Psalm 91:1–16",
+      "summary": "Monteith explains that dwelling in the Most High means finding safety in the Lord. He is careful to distinguish this assurance from a promise that Christians will never suffer: Jesus is the believer’s refuge in the midst of suffering, and trust in Him gives confidence in God’s deliverance and honour.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://www.christchurchbalham.org.uk/sermons/dwelling-in-gods-shelter-psalm-91/",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Church sermon notes and recording"
+    },
+    {
+      "ref": "Psalm 91:1",
+      "pastor": "Hedley Clemo",
+      "ministry": "Thatcham Evangelical Church, UK",
+      "sermonTitle": "My Refuge, Your Refuge, The Refuge",
+      "passageDiscussed": "Psalm 91:1–16",
+      "summary": "Clemo’s sermon considers Psalm 91 as a declaration that the Lord is the believer’s great refuge, ultimately pointing to the Lord Jesus Christ.",
+      "supportingScriptures": [],
+      "sourceUrl": "https://thatchamevangelical.org.uk/sermons/?sermonoriginalterms=Psalms&sermonpassage=Ps.0.0-Ps.999.999",
+      "sourcePage": null,
+      "timestampSeconds": null,
+      "sourceKind": "Church sermon listing and published sermon summary"
     }
   ]
 }

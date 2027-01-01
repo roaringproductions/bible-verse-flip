@@ -1,4 +1,4 @@
-Flip A Verse – Swipe Navigation v32
+Flip A Verse – Swipe Navigation v36
 
 Contents:
 - index.html: application
@@ -25,3 +25,15 @@ Swipe behaviour:
 Editorial note:
 - Each pastor entry is a concise attributed summary, not a verbatim quotation or combined theological interpretation.
 - Source types are identified honestly; non-video sources are labelled. Timestamps are included only where verified.
+
+Pastor additions in v35:
+- Singapore: Wu Yuzhuang, Rev. Lek Aik Wee, Rev. Mark Chen, Joseph Prince.
+- United Kingdom: Alun Johnson, Mike Kirkpatrick, Marty Monteith, Hedley Clemo.
+- The pastor selector labels these eight contributors by ministry country; other contributors are not assigned an assumed country.
+
+
+Version 36 changes:
+- Copyright updated to © 2027 Roaring Productions.
+- Added a Send Feedback email link addressed to admin@roaring.trade. Its prefilled email text identifies Roaring Productions and includes the 2027 copyright.
+- Moved each interpretation's external source link(s) directly below its interpretation summary, before supporting Scripture, timestamp, source type and other source notes.
+- Updated the service-worker cache name to v36.

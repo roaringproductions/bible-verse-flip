@@ -63,6 +63,30 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
 
 .hidden{display:none!important}
 @media(min-height:780px){.app{padding-top:26px}.card{min-height:360px}}
+ .about-section {
+  margin: 18px auto;
+  width: min(90%, 560px);
+  color: var(--muted, #777);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.about-section summary {
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  padding: 10px;
+  color: var(--text, inherit);
+}
+
+.about-section .about-content {
+  padding: 8px 12px 14px;
+}
+
+.about-section .about-content p {
+  margin: 0 0 12px;
+}
 </style>
 </head>
 <body>
@@ -89,6 +113,16 @@ h1{font-size:clamp(32px,8.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:
    <div id="pastorInterpretationList"></div>
   </div>
 </section>
+ <details class="about-section">
+  <summary>About Flip A Verse</summary>
+  <div class="about-content">
+    <p>Flip A Verse was created by Roaring Productions to make exploring God's Word an integral part of modern everyday living.</p>
+
+    <p>Whether you're waiting for your morning coffee, travelling on a train or winding down for the day, simply swipe to discover a new Bible verse, then explore how different pastors and Bible teachers interpret, explain and bring its message to life.</p>
+
+    <p>We hope Flip A Verse will become a handy companion in your daily walk of faith, encouraging a deeper, richer and more frequent engagement with God's Word.</p>
+  </div>
+</details>
 <div class="swipe-hint" aria-label="Swipe instructions">← New verse&nbsp;&nbsp; · &nbsp;↑ Pastor interpretations&nbsp;&nbsp; · &nbsp;↓ Same verse&nbsp;&nbsp; · &nbsp;→ Choose pastors</div>
 <div class="hidden" aria-hidden="true"><i class="dot" id="sensorDot"></i><span id="sensorLabel">Starting motion sensor…</span><div id="status" role="status"></div></div>
  <footer class="footer">
